@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 07:** [Convolutional Neural Networks & Vision](./README.md)
+- **Topic:** Vision Transformers (ViT) & Patch Embeddings
+- **Previous Chapter:** [Classic to Modern ConvNets (LeNet, AlexNet, VGG, ResNet, ConvNeXt)](./03_classic_to_modern_convnets.md)
+- **Next Chapter:** [Sequence Processing, Autoregressive Models & Vanilla RNN (BPTT)](../08_recurrent_networks/01_sequence_processing_and_vanilla_rnn.md)
+- **Companion Code:** [04_vision_transformers_and_patch_embeddings.py](./code/04_vision_transformers_and_patch_embeddings.py)
+- **Prerequisites:** [Classic to Modern ConvNets (LeNet, AlexNet, VGG, ResNet, ConvNeXt)](./03_classic_to_modern_convnets.md) · [Module 06: Deep Learning Foundations](../06_deep_learning_foundations/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~20 min read):** This chapter covers **Vision Transformers (ViT) & Patch Embeddings** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 For over a decade, computer vision was anchored on the conviction that translation equivariance and local connectivity (the core inductive biases of convolutions) were indispensable prerequisites for visual processing.
 
@@ -56,7 +70,7 @@ Instead of sliding small convolutional kernels across pixel grids:
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 Patch Extraction & Linear Projection
 
@@ -295,7 +309,7 @@ This quadratic barrier mathematically proves why Vanilla ViT cannot be directly 
 
 ---
 
-## 3. Geometric & Algebraic Interpretation
+## Part 3: Geometric & Algebraic Interpretation
 
 ### Graph Geometry: CNN vs. ViT
 
@@ -311,7 +325,7 @@ In a ViT, the head and tail attend to each other in a single hop at layer 1.
 
 ---
 
-## 4. Real-World Analogy
+## Part 4: Real-World Analogy
 
 ### The Magnifying Glass Inspector vs. The Puzzle Assembly Board
 - **CNN (Magnifying Glass Inspector):** An investigator inspects a massive mural by peering through a $3 \times 3$ inch magnifying glass, sliding it methodically across every inch of the wall. To understand the whole scene, they must synthesize notes across multiple passes.
@@ -319,7 +333,7 @@ In a ViT, the head and tail attend to each other in a single hop at layer 1.
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us trace patch projection, sequence construction, and self-attention on a concrete toy example.
 
@@ -448,7 +462,7 @@ This $(5, 2)$ matrix enters the Transformer encoder. Every token now carries bot
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Quadratic Complexity Scaling ($N$ vs. $P$)
 
@@ -673,7 +687,7 @@ Prepending the un-interpolated `[CLS]` position embedding completes the adapted 
 
 ---
 
-## 7. Deep Learning Connection & Application
+## Part 7: Deep Learning Connection & Application
 
 ### 1. Vision Foundation Models
 The ViT architecture is the computational bedrock of modern multimodal and computer vision foundation models:
@@ -684,7 +698,7 @@ The ViT architecture is the computational bedrock of modern multimodal and compu
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying verification script implements:
 1. `PatchEmbedding`: Pure PyTorch module implementing patch flattening and linear projection via both `nn.Conv2d` and `torch.nn.functional.unfold`, proving mathematical equivalence.
@@ -694,3 +708,17 @@ The accompanying verification script implements:
 
 See implementation in:
 [`07_convolutional_networks/code/04_vision_transformers_and_patch_embeddings.py`](./code/04_vision_transformers_and_patch_embeddings.py)
+
+---
+
+## Chapter Summary & Review Checklist
+
+- [ ] Can you explain **The Inductive Bias Trade-off: CNN vs. ViT** from first principles?
+- [ ] Can you explain **Patch Extraction & Linear Projection** from first principles?
+- [ ] Can you explain **Class Token (`[CLS]`) & Position Embeddings** from first principles?
+- [ ] Can you explain **Transformer Encoder Equations (Pre-LN Formulation)** from first principles?
+- [ ] Have you traced the Part 5 visual grid by hand and verified the Part 8 Python tests?
+
+---
+
+**Bottom Navigation:** [← Classic to Modern ConvNets (LeNet, AlexNet, VGG, ResNet, ConvNeXt)](./03_classic_to_modern_convnets.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Sequence Processing, Autoregressive Models & Vanilla RNN (BPTT) →](../08_recurrent_networks/01_sequence_processing_and_vanilla_rnn.md)

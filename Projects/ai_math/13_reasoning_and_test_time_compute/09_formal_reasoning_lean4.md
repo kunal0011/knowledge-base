@@ -2,7 +2,20 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 13:** [Frontier Reasoning & Inference-Time Compute from Scratch](./README.md)
+- **Topic:** Formal Reasoning & Interactive Theorem Proving (Lean 4, AlphaProof & Autoformalization)
+- **Previous Chapter:** [Self-Correction, Backtracking & External Verification Loops (Python Sandboxes & Lean 4)](./08_self_correction_and_backtracking.md)
+- **Companion Code:** [09_formal_reasoning_lean4.py](./code/09_formal_reasoning_lean4.py)
+- **Prerequisites:** [Self-Correction, Backtracking & External Verification Loops (Python Sandboxes & Lean 4)](./08_self_correction_and_backtracking.md) · [9.6 Alignment](../09_transformers_and_llms/06_alignment_sft_rlhf_dpo.md), [11.23 MCTS](../11_reinforcement_learning/23_mcts_and_alphazero.md), [11.28 GRPO](../11_reinforcement_learning/28_grpo_deepseek_r1.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~11 min read):** This chapter covers **Formal Reasoning & Interactive Theorem Proving (Lean 4, AlphaProof & Autoformalization)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 Even with Chain-of-Thought, Process Reward Models, and test-time search, natural language mathematical reasoning remains vulnerable to subtle errors:
 - **Hand-Wavy Leaps:** Phrases like *"It is obvious that..."* or *"By symmetry, it easily follows..."* often disguise logical fallacies.
@@ -44,7 +57,7 @@ In July 2024, Google DeepMind achieved a historic milestone at the International
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The Curry-Howard Isomorphism (Propositions as Types)
 
@@ -108,7 +121,7 @@ If the declaration throws a type error (e.g., using undefined mathematical symbo
 
 ---
 
-## 3. Geometric & Physical Interpretation
+## Part 3: Geometric & Physical Interpretation
 
 ### 3.1 The Tactic Hypergraph
 In standard games (chess, Go), each move transitions state $s_t$ to exactly one next state $s_{t+1}$ (a standard graph).
@@ -134,14 +147,14 @@ The state space forms a **Directed AND/OR Hypergraph**:
 
 ---
 
-## 4. Real-World Analogy: The Legal Contract and the Compiler
+## Part 4: Real-World Analogy: The Legal Contract and the Compiler
 
 - **Natural Language Proof:** An oral agreement between two business partners over lunch. Everyone smiles and nods ("It is obvious we share the profits"). Months later, a lawsuit occurs because neither defined what happens if revenue is negative.
 - **Formal Proof in Lean 4:** A computer-verified smart contract on a strict compiler. Every possible variable type, integer overflow, and edge case is rigidly checked. The contract will literally not compile unless every logical loophole is sealed.
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us execute a complete, step-by-step trace of:
 1. **Curry-Howard Goal Formulation**
@@ -239,7 +252,7 @@ Total parent visits $N = 10 + 5 + 2 = 17$. $C_{\text{PUCT}} = 1.5$.
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Autoformalization Ambiguity & Grounding
 **Problem:**
@@ -348,7 +361,7 @@ Evaluate the autoformalization accuracy across statements of varying complexity.
 
 ---
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 - **Google DeepMind AlphaProof (IMO 2024):**
   Paired a fine-tuned Gemini model for autoformalization with AlphaZero search in Lean 4 to solve two algebra problems and one number theory problem, securing **28/42 points** (Silver Medal tier).
@@ -356,7 +369,7 @@ Evaluate the autoformalization accuracy across statements of varying complexity.
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements:
 1. **Part 5 'AI by Hand' Numerical Verification:**
@@ -370,3 +383,7 @@ The accompanying Python script implements:
 
 See implementation in:
 [`13_reasoning_and_test_time_compute/code/09_formal_reasoning_lean4.py`](./code/09_formal_reasoning_lean4.py)
+
+---
+
+**Bottom Navigation:** [← Self-Correction, Backtracking & External Verification Loops (Python Sandboxes & Lean 4)](./08_self_correction_and_backtracking.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md)

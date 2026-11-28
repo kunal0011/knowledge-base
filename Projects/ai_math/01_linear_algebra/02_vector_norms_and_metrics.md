@@ -2,6 +2,20 @@
 
 ---
 
+## Pedagogical Navigation
+- **Module 01:** [Linear Algebra for Machine Learning](./README.md)
+- **Topic:** Vector Norms, Metrics & Inner Products
+- **Previous Chapter:** [Vector Spaces, Subspaces & Basis](./01_vector_spaces_and_subspaces.md)
+- **Next Chapter:** [Matrix Algebra, Column Spaces & Systems of Linear Equations](./03_matrix_algebra_and_systems.md)
+- **Companion Code:** [02_vector_norms_and_metrics.py](./code/02_vector_norms_and_metrics.py)
+- **Prerequisites:** [Vector Spaces, Subspaces & Basis](./01_vector_spaces_and_subspaces.md) · High-school algebra & coordinate geometry
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~15 min read):** This chapter covers **Vector Norms, Metrics & Inner Products** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
 ## Part 1: Intuition & 101 Motivation
 
 In Deep Learning, vectors represent features, weights, token embeddings, and gradient updates. But representations are meaningless unless we can answer three fundamental geometric questions:
@@ -517,3 +531,7 @@ The accompanying Python script [`code/02_vector_norms_and_metrics.py`](./code/02
 - [x] Under what condition does the Cauchy-Schwarz inequality $|\langle u, v \rangle| \le \|u\| \|v\|$ hold with strict equality?
 - [x] Why is $L_{0.5}$ not a valid norm?
 - [x] How does gradient clipping by norm modify the gradient vector without altering its direction?
+
+---
+
+**Bottom Navigation:** [← Vector Spaces, Subspaces & Basis](./01_vector_spaces_and_subspaces.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Matrix Algebra, Column Spaces & Systems of Linear Equations →](./03_matrix_algebra_and_systems.md)

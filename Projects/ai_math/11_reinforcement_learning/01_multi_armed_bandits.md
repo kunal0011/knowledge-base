@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 11:** [Reinforcement Learning: Foundations to Frontier Reasoning](./README.md)
+- **Topic:** Multi-Armed Bandits & The Exploration-Exploitation Dilemma
+- **Previous Chapter:** [Flow Matching Models & Continuous Normalizing Flows (CNFs)](../10_generative_models/05_flow_matching_and_continuous_normalizing_flows.md)
+- **Next Chapter:** [Markov Decision Processes (MDPs) & Formal Definitions](./02_markov_decision_processes.md)
+- **Companion Code:** [01_multi_armed_bandits.py](./code/01_multi_armed_bandits.py)
+- **Prerequisites:** [3.1 Probability](../03_probability_theory/01_probability_foundations_and_bayes.md), [3.3 Expectation](../03_probability_theory/03_expectation_variance_covariance.md), [5.4 First-Order Optimization](../05_optimization/04_first_order_algorithms.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~22 min read):** This chapter covers **Multi-Armed Bandits & The Exploration-Exploitation Dilemma** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 ### The Fundamental Dilemma of Decision-Making Under Uncertainty
 At the core of all reinforcement learning lies a foundational conflict:
@@ -32,7 +46,7 @@ The **Multi-Armed Bandit** is the simplest mathematical formulation of this prob
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The $K$-Armed Bandit Problem Setup
 Let there be $K$ discrete actions $\mathcal{A} = \{1, 2, \dots, K\}$.
@@ -342,7 +356,7 @@ This is the mathematical origin of the **REINFORCE policy gradient algorithm** i
 
 ---
 
-## 3. Geometric & Physical Interpretation
+## Part 3: Geometric & Physical Interpretation
 
 ### Uncertainty Ellipsoids & The Shrinking Confidence Horizon
 In parameter space, each action's true mean $q_*(a)$ is bounded within a 1D confidence interval:
@@ -353,7 +367,7 @@ $$\mathcal{I}_t(a) = \left[ Q_t(a) - c \sqrt{\frac{\ln t}{N_t(a)}}, \, Q_t(a) + 
 
 ---
 
-## 4. Real-World Analogy
+## Part 4: Real-World Analogy
 
 ### The Clinical Drug Trial & The Restaurant Dilemma
 - **The Restaurant Dilemma:** You move to a new city with 10 restaurants. On day 1, you eat at Restaurant A and have an amazing pasta (Reward = 9/10).
@@ -363,7 +377,7 @@ $$\mathcal{I}_t(a) = \left[ Q_t(a) - c \sqrt{\frac{\ln t}{N_t(a)}}, \, Q_t(a) + 
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us trace an exact multi-armed bandit with $K = 3$ arms running UCB1 with exploration coefficient $c = \sqrt{2} \approx 1.4142$ through exact hand arithmetic.
 
@@ -477,7 +491,7 @@ Every single arithmetic step is completely transparent and verified by code!
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Mathematical Proof of Linear Regret for Constant $\epsilon$-Greedy
 **Problem:** Prove that an $\epsilon$-greedy algorithm with constant $\epsilon > 0$ inevitably suffers linear cumulative regret $L_T = \Omega(T)$, violating the Lai-Robbins bound.
@@ -716,7 +730,7 @@ Arm 1 is selected again with high confidence: although its uncertainty shrunk fr
 
 ---
 
-## 7. Deep Learning Connection & Application
+## Part 7: Deep Learning Connection & Application
 
 ### 1. Recommender Systems (TikTok, YouTube, Netflix)
 Modern recommendation systems cannot afford pure A/B testing (which wastes millions of impressions on losing models). They use **Contextual Bandits** (e.g., LinUCB):
@@ -731,7 +745,7 @@ This is mathematically identical to UCB1, modulated by prior policy probability 
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying verification script implements:
 1. Exact numerical verification of the Part 5 hand arithmetic (UCB scores, decisions, rewards, and incremental $Q$-value updates matching hand calculations to $< 10^{-6}$).
@@ -745,3 +759,7 @@ The accompanying verification script implements:
 
 See implementation in:
 [`11_reinforcement_learning/code/01_multi_armed_bandits.py`](./code/01_multi_armed_bandits.py)
+
+---
+
+**Bottom Navigation:** [← Flow Matching Models & Continuous Normalizing Flows (CNFs)](../10_generative_models/05_flow_matching_and_continuous_normalizing_flows.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Markov Decision Processes (MDPs) & Formal Definitions →](./02_markov_decision_processes.md)

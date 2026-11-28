@@ -3,13 +3,18 @@
 ---
 
 ## Pedagogical Navigation
-- **Module 03:** Probability Theory for Deep Learning
-- **Previous Chapter:** [Chapter 3.1: Probability Foundations, Axioms & Bayes' Theorem](./01_probability_foundations_and_bayes.md)
-- **Next Chapter:** [Chapter 3.3: Expectation, Variance, Covariance & Covariance Matrices](./03_expectation_variance_covariance.md)
+- **Module 03:** [Probability Theory for Deep Learning](./README.md)
+- **Topic:** Random Variables (Discrete vs. Continuous), PMF, PDF, CDF
+- **Previous Chapter:** [Probability Foundations, Axioms & Bayes' Theorem](./01_probability_foundations_and_bayes.md)
+- **Next Chapter:** [Expectation, Variance, Covariance & Covariance Matrices](./03_expectation_variance_covariance.md)
 - **Companion Code:** [02_random_variables_pmf_pdf_cdf.py](./code/02_random_variables_pmf_pdf_cdf.py)
+- **Prerequisites:** [Probability Foundations, Axioms & Bayes' Theorem](./01_probability_foundations_and_bayes.md) · [Module 01: Linear Algebra](../01_linear_algebra/README.md), [Module 02: Multivariable Calculus](../02_multivariable_calculus/README.md)
 - **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
 
 ---
+
+> [!TIP]
+> **At a Glance (~14 min read):** This chapter covers **Random Variables (Discrete vs. Continuous), PMF, PDF, CDF** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
 
 ## Part 1: Intuition & 101 Motivation
 
@@ -468,3 +473,7 @@ The companion Python module [02_random_variables_pmf_pdf_cdf.py](./code/02_rando
 2. **Change of Variables Numerical Test:** Compares transformed density $f_Y(y)$ against empirical histogram of $1{,}000{,}000$ transformed samples.
 3. **Inverse Transform Sampling Engine:** Implements Exponential sampling from Uniform$(0, 1)$ and performs a Kolmogorov-Smirnov goodness-of-fit test.
 4. **PyTorch VAE Reparameterization Trick:** Implements the forward and backward passes of the reparameterization trick, validating analytical gradients against `torch.autograd`.
+
+---
+
+**Bottom Navigation:** [← Probability Foundations, Axioms & Bayes' Theorem](./01_probability_foundations_and_bayes.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Expectation, Variance, Covariance & Covariance Matrices →](./03_expectation_variance_covariance.md)

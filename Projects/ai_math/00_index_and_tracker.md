@@ -29,8 +29,8 @@ Every topic is authored in an uncompromised 8-part pedagogical framework:
 | **Module 06** | [Deep Learning Foundations (NumPy & PyTorch)](./06_deep_learning_foundations) | 8 Chapters | 🟢 Completed |
 | **Module 07** | [Convolutional Neural Networks & Vision](./07_convolutional_networks) | 4 Chapters | 🟢 Completed |
 | **Module 08** | [Recurrent Networks & Sequence Modeling](./08_recurrent_networks) | 4 Chapters | 🟢 Completed |
-| **Module 09** | [Transformers, Large Language Models & Alignment](./09_transformers_and_llms) | 8 Chapters | 🟢 Completed |
-| **Module 10** | [Generative Modeling (VAEs, GANs, Diffusion)](./10_generative_models) | 4 Chapters | 🟢 Completed |
+| **Module 09** | [Transformers, Large Language Models & Alignment](./09_transformers_and_llms) | 6 Chapters | 🟢 Completed |
+| **Module 10** | [Generative Modeling (VAEs, GANs, Diffusion, Flow Matching)](./10_generative_models) | 5 Chapters | 🟢 Completed |
 | **Module 11** | [Reinforcement Learning: Foundations to Frontier Reasoning](./11_reinforcement_learning) | 28 Chapters | 🟢 Completed |
 | **Module 12** | [Modern LLM Architectures & Engineering from Scratch](./12_modern_llm_architectures) | 12 Chapters | 🟢 Completed |
 | **Module 13** | [Frontier Reasoning & Inference-Time Compute from Scratch](./13_reasoning_and_test_time_compute) | 9 Chapters | 🟢 Completed |
@@ -123,6 +123,8 @@ Every topic is authored in an uncompromised 8-part pedagogical framework:
 - [x] **10.5 [Flow Matching & Continuous Normalizing Flows (OT-CFM, CNFs & Rectified Flow)](./10_generative_models/05_flow_matching_and_continuous_normalizing_flows.md)**
 
 #### Module 11: Reinforcement Learning (Foundations to Frontier Reasoning)
+> Syllabus & Architecture Map: [Reinforcement Learning Master Curriculum](./reinforcement_learning_curriculum.md)
+
 - [x] **11.1 [Multi-Armed Bandits & Exploration-Exploitation Dilemma](./11_reinforcement_learning/01_multi_armed_bandits.md)**
 - [x] **11.2 [Markov Decision Processes (MDPs) & Formal Definitions](./11_reinforcement_learning/02_markov_decision_processes.md)**
 - [x] **11.3 [The Bellman Equations: State-Value and Action-Value Functions](./11_reinforcement_learning/03_bellman_equations.md)**

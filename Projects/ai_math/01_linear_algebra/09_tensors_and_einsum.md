@@ -2,6 +2,20 @@
 
 ---
 
+## Pedagogical Navigation
+- **Module 01:** [Linear Algebra for Machine Learning](./README.md)
+- **Topic:** Tensors, Contractions & Einstein Summation Notation
+- **Previous Chapter:** [Quadratic Forms & Positive Semi-Definite (PSD) Matrices](./08_quadratic_forms_and_psd.md)
+- **Next Chapter:** [Differential Calculus Foundations & Taylor Expansions](../02_multivariable_calculus/01_differential_calculus_and_taylor.md)
+- **Companion Code:** [09_tensors_and_einsum.py](./code/09_tensors_and_einsum.py)
+- **Prerequisites:** [Quadratic Forms & Positive Semi-Definite (PSD) Matrices](./08_quadratic_forms_and_psd.md) · High-school algebra & coordinate geometry
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~13 min read):** This chapter covers **Tensors, Contractions & Einstein Summation Notation** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
 ## Part 1: Intuition & 101 Motivation
 
 In modern Deep Learning, data is rarely confined to 1D vectors or 2D matrices:
@@ -432,3 +446,7 @@ The accompanying Python script [`code/09_tensors_and_einsum.py`](./code/09_tenso
 - [x] How do you write matrix multiplication, trace, and transpose in `einsum` notation?
 - [x] Why is `torch.einsum('b h i d, b h j d -> b h i j', Q, K)` superior to nested loops or `.permute().view().bmm()` chains?
 - [x] How does tensor contraction generalize the dot product to multidimensional arrays?
+
+---
+
+**Bottom Navigation:** [← Quadratic Forms & Positive Semi-Definite (PSD) Matrices](./08_quadratic_forms_and_psd.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Differential Calculus Foundations & Taylor Expansions →](../02_multivariable_calculus/01_differential_calculus_and_taylor.md)

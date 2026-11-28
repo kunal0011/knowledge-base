@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 12:** [Modern LLM Architectures & Engineering from Scratch](./README.md)
+- **Topic:** Diffusion Transformers (DiT): Replacing UNet with Transformers for Generative Modeling
+- **Previous Chapter:** [Post-Training II: Direct Preference Alignment (DPO, ORPO & SimPO)](./10_preference_alignment_dpo.md)
+- **Next Chapter:** [Multimodal Vision-Language Architectures (Vision Encoders, Cross-Attention & Linear Projections)](./12_multimodal_vision_language.md)
+- **Companion Code:** [11_diffusion_transformers_dit.py](./code/11_diffusion_transformers_dit.py)
+- **Prerequisites:** [Post-Training II: Direct Preference Alignment (DPO, ORPO & SimPO)](./10_preference_alignment_dpo.md) · [Module 09: Transformers & LLMs](../09_transformers_and_llms/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~11 min read):** This chapter covers **Diffusion Transformers (DiT): Replacing UNet with Transformers for Generative Modeling** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 For the first five years of the diffusion revolution (DDPM, Latent Diffusion, Stable Diffusion 1.5/2.1), generative modeling was dominated by **convolutional UNets** augmented with intermittent cross-attention layers. While UNets provided local inductive biases suitable for pixel grids, they suffered from fundamental limitations:
 1. **Poor Scaling Laws:** Increasing UNet capacity resulted in diminishing returns and severe training instabilities.
@@ -33,7 +47,7 @@ Today, DiT is the undisputed backbone of frontier visual generative AI, powering
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 The DiT pipeline consists of three sequential stages:
 1. **Patchification & Linear Embedding**
@@ -119,7 +133,7 @@ The tokens are reshaped back to the latent grid $\mathbb{R}^{C \times H \times W
 
 ---
 
-## 3. Geometric & Physical Interpretation
+## Part 3: Geometric & Physical Interpretation
 
 ### 3.1 Global Receptive Field from Layer 1
 In a convolutional UNet, pixel $(0, 0)$ can only communicate with pixel $(255, 255)$ after passing through multiple downsampling stages (the bottleneck).
@@ -134,7 +148,7 @@ In DiT, every spatial patch $i$ attends to every other patch $j$ in **Layer 1** 
 
 ---
 
-## 4. Real-World Analogy: The Movie Studio Lighting Rig
+## Part 4: Real-World Analogy: The Movie Studio Lighting Rig
 
 Imagine a film studio where 100 actors (patch tokens) are performing on stage:
 - **Convolutional UNet:** Each actor can only whisper to their immediate neighbor on stage. Information takes 5 minutes to travel from stage left to stage right.
@@ -143,7 +157,7 @@ Imagine a film studio where 100 actors (patch tokens) are performing on stage:
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us execute a complete, step-by-step numerical trace of:
 1. **LayerNorm Normalization Statistics**
@@ -242,7 +256,7 @@ $$x'_{\text{init}} = x + \Delta x_{\text{init}} = \begin{bmatrix} 2.0 \\ 4.0 \en
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Patchification Arithmetic for Latent Space
 **Problem:**
@@ -339,14 +353,14 @@ Hyperparameters: patch\_size = 2, img\_size = 256, embedding\_dim $d = 1152$, de
 
 ---
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 - **OpenAI Sora & LTX-Video:** Rather than 2D spatial patches, Sora uses **3D Space-Time Patches** ($p_t \times p_h \times p_w$). A video volume $C \times T \times H \times W$ is flattened into spatio-temporal tokens, allowing DiT to generate consistent physical motion over time.
 - **Flux.1 (Black Forest Labs):** Employs a 12-billion parameter hybrid Flow-Matching DiT with dual-stream attention blocks for text and visual tokens, surpassing Midjourney v6 in photorealism and typography rendering.
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements:
 1. **Part 5 'AI by Hand' Numerical Verification:**
@@ -361,3 +375,7 @@ The accompanying Python script implements:
 
 See implementation in:
 [`12_modern_llm_architectures/code/11_diffusion_transformers_dit.py`](./code/11_diffusion_transformers_dit.py)
+
+---
+
+**Bottom Navigation:** [← Post-Training II: Direct Preference Alignment (DPO, ORPO & SimPO)](./10_preference_alignment_dpo.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Multimodal Vision-Language Architectures (Vision Encoders, Cross-Attention & Linear Projections) →](./12_multimodal_vision_language.md)

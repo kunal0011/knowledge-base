@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 11:** [Reinforcement Learning: Foundations to Frontier Reasoning](./README.md)
+- **Topic:** Module 11.26: Decision Transformer
+- **Previous Chapter:** [Offline (Batch) RL & Conservative Q-Learning (CQL)](./25_offline_rl_cql.md)
+- **Next Chapter:** [27_rlhf_ppo.md](./27_rlhf_ppo.md)
+- **Companion Code:** [26_decision_transformer.py](./code/26_decision_transformer.py)
+- **Prerequisites:** [Offline (Batch) RL & Conservative Q-Learning (CQL)](./25_offline_rl_cql.md) · [3.1 Probability](../03_probability_theory/01_probability_foundations_and_bayes.md), [3.3 Expectation](../03_probability_theory/03_expectation_variance_covariance.md), [5.4 First-Order Optimization](../05_optimization/04_first_order_algorithms.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~36 min read):** This chapter covers **Module 11.26: Decision Transformer** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 
 
@@ -82,7 +96,7 @@ Why does this work? By conditioning on the desired return, the Decision Transfor
 
 
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 
 
@@ -504,7 +518,7 @@ At inference time, we simply discard all policies where $R$ is low by fixing the
 
 
 
-## 3. Geometric & Physical Interpretation
+## Part 3: Geometric & Physical Interpretation
 
 
 
@@ -548,7 +562,7 @@ Conditioning on $\hat{R} = 100$ physically lifts the model's attention entirely 
 
 
 
-## 4. Real-World Analogy
+## Part 4: Real-World Analogy
 
 
 
@@ -566,7 +580,7 @@ Consider asking a taxi driver for a ride.
 
 
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 
 
@@ -736,7 +750,7 @@ Notice how row $s_1$ (index 2) has `0` for $a_1$ (index 3). This perfectly preve
 
 
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 
 
@@ -1208,7 +1222,7 @@ $\blacksquare$
 
 
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 
 
@@ -1232,7 +1246,7 @@ DeepMind's Gato takes the sequence formulation to its logical extreme. It tokeni
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 
 
@@ -1240,3 +1254,6 @@ For a complete PyTorch implementation of the Decision Transformer, including cau
 
 `code/26_decision_transformer.py`
 
+---
+
+**Bottom Navigation:** [← Offline (Batch) RL & Conservative Q-Learning (CQL)](./25_offline_rl_cql.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [27_rlhf_ppo.md →](./27_rlhf_ppo.md)

@@ -3,13 +3,18 @@
 ---
 
 ## Pedagogical Navigation
-- **Module 02:** Multivariable Calculus & Automatic Differentiation
+- **Module 02:** [Multivariable Calculus & Automatic Differentiation](./README.md)
 - **Topic:** Differential Calculus Foundations & Taylor Expansions
-- **Next Chapter:** [Chapter 2.2: Directional Derivatives & Gradients](./02_directional_derivatives_and_gradients.md)
+- **Previous Chapter:** [Tensors, Contractions & Einstein Summation Notation](../01_linear_algebra/09_tensors_and_einsum.md)
+- **Next Chapter:** [Directional Derivatives & Gradients](./02_directional_derivatives_and_gradients.md)
 - **Companion Code:** [01_differential_calculus_and_taylor.py](./code/01_differential_calculus_and_taylor.py)
+- **Prerequisites:** [Module 01: Linear Algebra](../01_linear_algebra/README.md)
 - **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
 
 ---
+
+> [!TIP]
+> **At a Glance (~16 min read):** This chapter covers **Differential Calculus Foundations & Taylor Expansions** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
 
 ## Part 1: Intuition & 101 Motivation
 
@@ -554,3 +559,7 @@ The companion Python module [01_differential_calculus_and_taylor.py](./code/01_d
 2. **Taylor Asymptotic Error Verification:** Measures approximation errors as displacement $\|h\| \to 0$ to empirically prove $\mathcal{O}(\|h\|^2)$ convergence for 1st-order and $\mathcal{O}(\|h\|^3)$ for 2nd-order.
 3. **Newton vs. Gradient Descent:** Compares convergence speed on anisotropic quadratic bowls.
 4. **Subgradient Verification for ReLU:** Demonstrates validity of subgradient supporting hyperplanes.
+
+---
+
+**Bottom Navigation:** [← Tensors, Contractions & Einstein Summation Notation](../01_linear_algebra/09_tensors_and_einsum.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Directional Derivatives & Gradients →](./02_directional_derivatives_and_gradients.md)

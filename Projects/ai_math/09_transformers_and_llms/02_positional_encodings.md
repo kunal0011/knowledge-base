@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 09:** [Transformers, Large Language Models & Alignment](./README.md)
+- **Topic:** Positional Encodings (Sinusoidal, Learned, RoPE, ALiBi)
+- **Previous Chapter:** [Scaled Dot-Product & Multi-Head Attention (MHA)](./01_scaled_dot_product_and_mha.md)
+- **Next Chapter:** [Transformer Architectures (BERT, GPT, T5)](./03_transformer_architectures.md)
+- **Companion Code:** [02_positional_encodings.py](./code/02_positional_encodings.py)
+- **Prerequisites:** [Scaled Dot-Product & Multi-Head Attention (MHA)](./01_scaled_dot_product_and_mha.md) · [1.2 Vector Norms](../01_linear_algebra/02_vector_norms_and_metrics.md), [6.4 Backprop](../06_deep_learning_foundations/04_backpropagation_and_scratch_autograd.md), [8.4 Seq2Seq & Attention](../08_recurrent_networks/04_seq2seq_and_attention.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~19 min read):** This chapter covers **Positional Encodings (Sinusoidal, Learned, RoPE, ALiBi)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 The standard scaled dot-product attention operation $\text{Attention}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \text{softmax}(\mathbf{Q}\mathbf{K}^T / \sqrt{d_k})\mathbf{V}$ exhibits a fundamental algebraic property: **Permutation Equivariance**.
 
@@ -34,7 +48,7 @@ Because natural syntax and semantics are strictly ordered, spatial coordinates m
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 Sinusoidal Positional Encoding (Vaswani et al., 2017)
 
@@ -249,7 +263,7 @@ YaRN delivers superior context extension with minimal perplexity degradation. $\
 
 ---
 
-## 3. Geometric & Algebraic Interpretation
+## Part 3: Geometric & Algebraic Interpretation
 
 ```
               ROPE ROTATION IN 2D SUBSPACE (SO(2))
@@ -273,7 +287,7 @@ Tokens naturally attend most strongly to nearby syntactic neighbors, while retai
 
 ---
 
-## 4. Real-World Analogy
+## Part 4: Real-World Analogy
 
 ### The Analog Clock Face (RoPE)
 - Imagine a massive 12-hour analog clock face.
@@ -287,7 +301,7 @@ Tokens naturally attend most strongly to nearby syntactic neighbors, while retai
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us trace a complete 2D RoPE calculation with concrete hand arithmetic.
 
@@ -363,7 +377,7 @@ $$\tilde{\mathbf{q}}_1^T \tilde{\mathbf{k}}_2 \equiv \mathbf{q}^T \mathbf{R}_{n 
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: RoPE Base Frequency Scaling for Long Context (YaRN & NTK-Aware)
 
@@ -637,7 +651,7 @@ Linear Position Interpolation stretches all frequencies uniformly, destroying th
 
 ---
 
-## 7. Deep Learning Connection & Application
+## Part 7: Deep Learning Connection & Application
 
 ### 1. Vectorized Implementation of RoPE Without Explicit Matrices
 In frameworks like PyTorch and Triton, one never creates full block-diagonal matrices $\mathbf{R}_{\Theta, m} \in \mathbb{R}^{d \times d}$.
@@ -651,7 +665,7 @@ This requires only **two element-wise multiplications and one addition**, execut
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying verification script implements:
 1. `SinusoidalPositionalEncoding`: Pure PyTorch module implementing Vaswani's formula.
@@ -664,3 +678,7 @@ The accompanying verification script implements:
 
 See implementation in:
 [`09_transformers_and_llms/code/02_positional_encodings.py`](./code/02_positional_encodings.py)
+
+---
+
+**Bottom Navigation:** [← Scaled Dot-Product & Multi-Head Attention (MHA)](./01_scaled_dot_product_and_mha.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Transformer Architectures (BERT, GPT, T5) →](./03_transformer_architectures.md)

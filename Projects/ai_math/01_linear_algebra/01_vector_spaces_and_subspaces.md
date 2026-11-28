@@ -2,6 +2,19 @@
 
 ---
 
+## Pedagogical Navigation
+- **Module 01:** [Linear Algebra for Machine Learning](./README.md)
+- **Topic:** Vector Spaces, Subspaces & Basis
+- **Next Chapter:** [Vector Norms, Metrics & Inner Products](./02_vector_norms_and_metrics.md)
+- **Companion Code:** [01_vector_spaces_and_subspaces.py](./code/01_vector_spaces_and_subspaces.py)
+- **Prerequisites:** High-school algebra & coordinate geometry
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~19 min read):** This chapter covers **Vector Spaces, Subspaces & Basis** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
 ## Part 1: Intuition & 101 Motivation
 
 In modern Artificial Intelligence and Deep Learning, **every entity is converted into a vector**:
@@ -653,3 +666,7 @@ The accompanying Python script [`code/01_vector_spaces_and_subspaces.py`](./code
 - [x] Why does any hyperplane $a_1 x_1 + \dots + a_n x_n = c$ fail to be a subspace if $c \neq 0$?
 - [x] If a set of $k$ vectors in $\mathbb{R}^n$ has $k > n$, why is it guaranteed to be linearly dependent?
 - [x] How does LoRA use subspace theory to fine-tune 70B parameter models efficiently?
+
+---
+
+**Bottom Navigation:** [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Vector Norms, Metrics & Inner Products →](./02_vector_norms_and_metrics.md)

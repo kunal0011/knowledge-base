@@ -3,13 +3,18 @@
 ---
 
 ## Pedagogical Navigation
-- **Module 03:** Probability Theory for Deep Learning
-- **Previous Chapter:** [Chapter 3.4: Parametric Distributions (Bernoulli, Categorical, Gaussian, Beta, Dirichlet)](./04_parametric_distributions.md)
-- **Next Chapter:** [Chapter 3.6: Asymptotic Theorems (LLN, CLT) & Inequalities](./06_asymptotic_theorems_and_inequalities.md)
+- **Module 03:** [Probability Theory for Deep Learning](./README.md)
+- **Topic:** Joint, Marginal & Conditional Distributions
+- **Previous Chapter:** [Parametric Distributions (Bernoulli, Categorical, Gaussian, Beta, Dirichlet)](./04_parametric_distributions.md)
+- **Next Chapter:** [Asymptotic Theorems (LLN, CLT) & Inequalities](./06_asymptotic_theorems_and_inequalities.md)
 - **Companion Code:** [05_joint_marginal_conditional.py](./code/05_joint_marginal_conditional.py)
+- **Prerequisites:** [Parametric Distributions (Bernoulli, Categorical, Gaussian, Beta, Dirichlet)](./04_parametric_distributions.md) · [Module 01: Linear Algebra](../01_linear_algebra/README.md), [Module 02: Multivariable Calculus](../02_multivariable_calculus/README.md)
 - **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
 
 ---
+
+> [!TIP]
+> **At a Glance (~15 min read):** This chapter covers **Joint, Marginal & Conditional Distributions** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
 
 ## Part 1: Intuition & 101 Motivation
 
@@ -524,3 +529,7 @@ The companion Python module [05_joint_marginal_conditional.py](./code/05_joint_m
 2. **Tower Property (Law of Total Expectation):** Verifies that $\mathbb{E}[Y] = \mathbb{E}_X[\mathbb{E}[Y \mid X]] = 8/15$ via Monte Carlo sampling.
 3. **Eve's Law (Law of Total Variance):** Verifies the variance decomposition $\text{Var}(Y) = \mathbb{E}[\text{Var}(Y \mid X)] + \text{Var}(\mathbb{E}[Y \mid X]) = 11/225$.
 4. **Bivariate Gaussian Conditioning vs. Marginalization:** Numerical comparison of marginal slicing vs. conditioning.
+
+---
+
+**Bottom Navigation:** [← Parametric Distributions (Bernoulli, Categorical, Gaussian, Beta, Dirichlet)](./04_parametric_distributions.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Asymptotic Theorems (LLN, CLT) & Inequalities →](./06_asymptotic_theorems_and_inequalities.md)

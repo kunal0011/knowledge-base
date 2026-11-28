@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 11:** [Reinforcement Learning: Foundations to Frontier Reasoning](./README.md)
+- **Topic:** Monte Carlo Methods for Prediction and Control
+- **Previous Chapter:** [Dynamic Programming & The Banach Contraction Mapping Theorem](./04_dynamic_programming_and_contraction.md)
+- **Next Chapter:** [Module 11.6: Temporal-Difference Learning (TD(0))](./06_temporal_difference_learning.md)
+- **Companion Code:** [05_monte_carlo_methods.py](./code/05_monte_carlo_methods.py)
+- **Prerequisites:** [Dynamic Programming & The Banach Contraction Mapping Theorem](./04_dynamic_programming_and_contraction.md) · [3.1 Probability](../03_probability_theory/01_probability_foundations_and_bayes.md), [3.3 Expectation](../03_probability_theory/03_expectation_variance_covariance.md), [5.4 First-Order Optimization](../05_optimization/04_first_order_algorithms.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~18 min read):** This chapter covers **Monte Carlo Methods for Prediction and Control** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 ### Breaking Free from the Environment Model
 In Dynamic Programming (Chapter 11.4), we assumed full, omniscient knowledge of the environment: the transition probability tensor $\mathcal{P}(s' \mid s, a)$ and reward function $\mathcal{R}(s, a)$.
@@ -33,7 +47,7 @@ In practice, this assumption is almost never satisfied:
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 First-Visit vs. Every-Visit Monte Carlo Prediction
 
@@ -333,7 +347,7 @@ $$\lim_{M \to \infty} \mathbb{E}[\hat{V}_{\text{WIS}}] = V^\pi(S_0) \quad \black
 
 ---
 
-## 3. Geometric & Physical Interpretation
+## Part 3: Geometric & Physical Interpretation
 
 ### Trajectory Measure Warping
 Consider the space of all possible trajectory paths $\Omega$:
@@ -343,7 +357,7 @@ Consider the space of all possible trajectory paths $\Omega$:
 
 ---
 
-## 4. Real-World Analogy
+## Part 4: Real-World Analogy
 
 ### The Flight Simulator vs. The Formula 1 Pilot
 - **Dynamic Programming:** A mechanical engineer with the full Blueprint CAD file of an engine calculating optimal fuel flow on paper using thermodynamic formulas.
@@ -352,7 +366,7 @@ Consider the space of all possible trajectory paths $\Omega$:
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us trace First-Visit MC, Every-Visit MC, and Ordinary vs. Weighted Importance Sampling by hand with concrete toy numbers.
 
@@ -444,7 +458,7 @@ Every single number is exact and matches code execution to machine precision!
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Infinite Variance of Ordinary Importance Sampling
 **Problem (Sutton & Barto Counterexample):**
@@ -608,7 +622,7 @@ PDIS strictly purges all non-causal future noise, achieving massive variance red
 
 ---
 
-## 7. Deep Learning Connection & Application
+## Part 7: Deep Learning Connection & Application
 
 ### 1. AlphaGo & MCTS Monte Carlo Rollouts (Silver et al., Nature 2016)
 In the original AlphaGo, the leaf evaluation of Monte Carlo Tree Search used a hybrid:
@@ -622,7 +636,7 @@ It uses full episodic Monte Carlo returns $G_t$ to compute unbiased gradient est
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying verification script implements:
 1. Exact numerical verification of Part 5 hand calculations ($V_{\text{OIS}} = 12.0$, $V_{\text{WIS}} = 6.0$, $\rho_1 = 4.0$, $\rho_2 = 0.0$ matching hand arithmetic to $< 10^{-14}$).
@@ -632,3 +646,7 @@ The accompanying verification script implements:
 
 See implementation in:
 [`11_reinforcement_learning/code/05_monte_carlo_methods.py`](./code/05_monte_carlo_methods.py)
+
+---
+
+**Bottom Navigation:** [← Dynamic Programming & The Banach Contraction Mapping Theorem](./04_dynamic_programming_and_contraction.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Module 11.6: Temporal-Difference Learning (TD(0)) →](./06_temporal_difference_learning.md)

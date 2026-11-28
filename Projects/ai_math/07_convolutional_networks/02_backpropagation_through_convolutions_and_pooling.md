@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 07:** [Convolutional Neural Networks & Vision](./README.md)
+- **Topic:** Backpropagation Through Convolutions and Pooling Layers
+- **Previous Chapter:** [The Convolution Operation (Strides, Padding, Dilation, Receptive Field)](./01_convolution_operation_and_receptive_field.md)
+- **Next Chapter:** [Classic to Modern ConvNets (LeNet, AlexNet, VGG, ResNet, ConvNeXt)](./03_classic_to_modern_convnets.md)
+- **Companion Code:** [02_backpropagation_through_convolutions_and_pooling.py](./code/02_backpropagation_through_convolutions_and_pooling.py)
+- **Prerequisites:** [The Convolution Operation (Strides, Padding, Dilation, Receptive Field)](./01_convolution_operation_and_receptive_field.md) · [Module 06: Deep Learning Foundations](../06_deep_learning_foundations/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~23 min read):** This chapter covers **Backpropagation Through Convolutions and Pooling Layers** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 In dense multilayer perceptrons, every scalar weight connects exactly one input neuron to one output neuron. Deriving backpropagation for a dense layer reduces to standard vector-matrix calculus: upstream gradients multiply the weight transpose $\mathbf{W}^T$.
 
@@ -21,7 +35,7 @@ The central insights of this chapter are:
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 Let the forward cross-correlation (standard deep learning convolution) for a single input channel and single kernel be defined over spatial coordinates $(h, w)$ as:
 $$Y_{h, w} = \sum_{u=0}^{K_H - 1} \sum_{v=0}^{K_W - 1} X_{h \cdot s + u, \, w \cdot s + v} \, K_{u, v} + b$$
@@ -318,7 +332,7 @@ This proves why models avoiding checkerboards set $K$ to an exact multiple of $s
 
 ---
 
-## 3. Geometric & Algebraic Interpretation
+## Part 3: Geometric & Algebraic Interpretation
 
 ### The Adjoint Matrix View of Convolution
 
@@ -351,7 +365,7 @@ The $180^\circ$ rotation is not an arbitrary rule—it is the algebraic necessit
 
 ---
 
-## 4. Real-World Analogy
+## Part 4: Real-World Analogy
 
 ### 1. The Stage Spotlight vs. The Shadow Traceback
 - **Forward Convolution (Spotlight):** A conical spotlight (the kernel) sweeps across a stage floor (input pixels). At each position, it integrates whatever actors/props stand within its beam into a single light intensity reading on an overhead camera sensor (output feature map).
@@ -363,7 +377,7 @@ The $180^\circ$ rotation is not an arbitrary rule—it is the algebraic necessit
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us trace a complete numerical example with verified hand arithmetic.
 
@@ -518,7 +532,7 @@ $$\frac{\partial \mathcal{L}}{\partial \mathbf{Z}} = \begin{bmatrix}
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Multi-Channel Gradient Accumulation
 
@@ -762,7 +776,7 @@ This precisely reproduces the first row $[2, 1, 4, 2]$, confirming the exact alg
 
 ---
 
-## 7. Deep Learning Connection & Application
+## Part 7: Deep Learning Connection & Application
 
 ### 1. High-Performance Implementations in cuDNN
 In production deep learning frameworks (PyTorch, TensorFlow, JAX), convolution backward passes are not implemented as nested Python loops. NVIDIA cuDNN provides specialized primitives:
@@ -780,7 +794,7 @@ If kernel size is not divisible by the stride (e.g., $3 \times 3$ kernel with st
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying verification script implements:
 1. Pure NumPy convolution backward pass for weights, biases, and inputs using vectorized im2col and col2im.
@@ -791,3 +805,17 @@ The accompanying verification script implements:
 
 See implementation in:
 [`07_convolutional_networks/code/02_backpropagation_through_convolutions_and_pooling.py`](./code/02_backpropagation_through_convolutions_and_pooling.py)
+
+---
+
+## Chapter Summary & Review Checklist
+
+- [ ] Can you explain **Gradient with Respect to Kernel Weights ($\frac{\partial \mathcal{L}}{\partial \mathbf{K}}$)** from first principles?
+- [ ] Can you explain **Gradient with Respect to Bias ($\frac{\partial \mathcal{L}}{\partial b}$)** from first principles?
+- [ ] Can you explain **Gradient with Respect to Input Feature Map ($\frac{\partial \mathcal{L}}{\partial \mathbf{X}}$)** from first principles?
+- [ ] Can you explain **Strided Convolutions and Transposed Convolutions** from first principles?
+- [ ] Have you traced the Part 5 visual grid by hand and verified the Part 8 Python tests?
+
+---
+
+**Bottom Navigation:** [← The Convolution Operation (Strides, Padding, Dilation, Receptive Field)](./01_convolution_operation_and_receptive_field.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Classic to Modern ConvNets (LeNet, AlexNet, VGG, ResNet, ConvNeXt) →](./03_classic_to_modern_convnets.md)

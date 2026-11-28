@@ -95,31 +95,18 @@ You may return the answer in **any order**.
 
 Let `s = "(123)"`, digits `S = "123"`:
 
+Possible Splits & Coordinate Decision Tree (`S = "123"`):
 ```
-Possible Splits:
-1. Split at i = 1: X = "1", Y = "23"
-   - get_valid("1"):
-     - No dot: "1" (valid)
-     -> ["1"]
-   - get_valid("23"):
-     - No dot: "23" (valid)
-     - Dot at 1: "2.3" (left="2", right="3" != '0' -> valid)
-     -> ["23", "2.3"]
-   Cross product:
-     "(1, 23)", "(1, 2.3)"
-
-2. Split at i = 2: X = "12", Y = "3"
-   - get_valid("12"):
-     - No dot: "12"
-     - Dot at 1: "1.2"
-     -> ["12", "1.2"]
-   - get_valid("3"):
-     -> ["3"]
-   Cross product:
-     "(12, 3)", "(1.2, 3)"
-
-Final Results: ["(1, 23)", "(1, 2.3)", "(12, 3)", "(1.2, 3)"]
+                   S = "123"
+                  /         \
+       i=1: ("1", "23")    i=2: ("12", "3")
+        /         \          /         \
+    X=["1"]   Y=["23","2.3"] X=["12","1.2"] Y=["3"]
+        \         /          \         /
+   "(1, 23)", "(1, 2.3)"  "(12, 3)", "(1.2, 3)"
 ```
+
+Final Results: `["(1, 23)", "(1, 2.3)", "(12, 3)", "(1.2, 3)"]`
 
 ---
 

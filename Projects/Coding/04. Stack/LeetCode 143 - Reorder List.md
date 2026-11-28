@@ -214,6 +214,8 @@ class Solution:
 
 ##### Stack-Based Implementation ($\mathcal{O}(N)$ Space)
 ```python
+from typing import Optional
+
 class SolutionStack:
     def reorderList(self, head: Optional[ListNode]) -> None:
         if not head or not head.next:

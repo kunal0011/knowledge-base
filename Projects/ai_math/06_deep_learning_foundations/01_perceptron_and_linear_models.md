@@ -2,6 +2,20 @@
 
 ---
 
+## Pedagogical Navigation
+- **Module 06:** [Deep Learning Foundations (NumPy & PyTorch)](./README.md)
+- **Topic:** The Perceptron, Linear Models & Perceptron Convergence Theorem
+- **Previous Chapter:** [Second-Order Optimization & Natural Gradients (Newton, BFGS, Fisher Information)](../05_optimization/07_second_order_and_natural_gradients.md)
+- **Next Chapter:** [Activation Functions & Gradient Flow (Sigmoid, Tanh, ReLU, GELU, Swish, Softmax)](./02_activation_functions_and_gradient_flow.md)
+- **Companion Code:** [01_perceptron_and_linear_models.py](./code/01_perceptron_and_linear_models.py)
+- **Prerequisites:** [Module 01](../01_linear_algebra/README.md), [Module 02](../02_multivariable_calculus/README.md), [Module 05: Optimization](../05_optimization/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~21 min read):** This chapter covers **The Perceptron, Linear Models & Perceptron Convergence Theorem** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
 ## Part 1: Intuition & 101 Motivation
 
 At the core of every modern neural network—from a tiny multilayer perceptron to a trillion-parameter Large Language Model—lies an elementary computational unit: the **artificial neuron**.
@@ -725,3 +739,17 @@ Below is the verified, standalone test suite `06_deep_learning_foundations/code/
 4. An explicit 2-layer perceptron solving XOR in NumPy and PyTorch.
 
 Save the code and run it directly in Python 3.
+
+---
+
+## Chapter Summary & Review Checklist
+
+- [ ] Can you explain **The Perceptron Model** from first principles?
+- [ ] Can you explain **The Perceptron Learning Algorithm (PLA)** from first principles?
+- [ ] Can you explain **Novikoff's Perceptron Convergence Theorem (1962)** from first principles?
+- [ ] Can you explain **Deep Mathematical Derivations** from first principles?
+- [ ] Have you traced the Part 5 visual grid by hand and verified the Part 8 Python tests?
+
+---
+
+**Bottom Navigation:** [← Second-Order Optimization & Natural Gradients (Newton, BFGS, Fisher Information)](../05_optimization/07_second_order_and_natural_gradients.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Activation Functions & Gradient Flow (Sigmoid, Tanh, ReLU, GELU, Swish, Softmax) →](./02_activation_functions_and_gradient_flow.md)

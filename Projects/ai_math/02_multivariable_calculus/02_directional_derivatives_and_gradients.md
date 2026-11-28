@@ -3,13 +3,18 @@
 ---
 
 ## Pedagogical Navigation
-- **Module 02:** Multivariable Calculus & Automatic Differentiation
-- **Previous Chapter:** [Chapter 2.1: Differential Calculus Foundations & Taylor Expansions](./01_differential_calculus_and_taylor.md)
-- **Next Chapter:** [Chapter 2.3: The Jacobian Matrix](./03_the_jacobian_matrix.md)
+- **Module 02:** [Multivariable Calculus & Automatic Differentiation](./README.md)
+- **Topic:** Directional Derivatives & Gradients
+- **Previous Chapter:** [Differential Calculus Foundations & Taylor Expansions](./01_differential_calculus_and_taylor.md)
+- **Next Chapter:** [The Jacobian Matrix](./03_the_jacobian_matrix.md)
 - **Companion Code:** [02_directional_derivatives_and_gradients.py](./code/02_directional_derivatives_and_gradients.py)
+- **Prerequisites:** [Differential Calculus Foundations & Taylor Expansions](./01_differential_calculus_and_taylor.md) · [Module 01: Linear Algebra](../01_linear_algebra/README.md)
 - **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
 
 ---
+
+> [!TIP]
+> **At a Glance (~15 min read):** This chapter covers **Directional Derivatives & Gradients** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
 
 ## Part 1: Intuition & 101 Motivation
 
@@ -509,3 +514,7 @@ The companion Python module [02_directional_derivatives_and_gradients.py](./code
 3. **Cauchy-Schwarz Inequality Bound:** Confirms that $|D_u f(x)| \le \|\nabla f(x)\|_2$ with equality if and only if $u = \pm \nabla f / \|\nabla f\|$.
 4. **Contour Orthogonality Test:** Generates points on an elliptical contour and proves $\langle \nabla f, v_{\text{tangent}} \rangle = 0$ everywhere.
 5. **BCE Loss Directional Derivative Test:** Replicates Case A classification model.
+
+---
+
+**Bottom Navigation:** [← Differential Calculus Foundations & Taylor Expansions](./01_differential_calculus_and_taylor.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [The Jacobian Matrix →](./03_the_jacobian_matrix.md)

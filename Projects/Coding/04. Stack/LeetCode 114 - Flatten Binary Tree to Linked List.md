@@ -242,6 +242,8 @@ class Solution:
 
 ##### Stack-Based Approach ($\mathcal{O}(H)$ Space)
 ```python
+from typing import Optional
+
 class SolutionStack:
     def flatten(self, root: Optional[TreeNode]) -> None:
         if not root:

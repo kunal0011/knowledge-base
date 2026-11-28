@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 11:** [Reinforcement Learning: Foundations to Frontier Reasoning](./README.md)
+- **Topic:** Offline (Batch) RL & Conservative Q-Learning (CQL)
+- **Previous Chapter:** [World Models & Dreamer (Latent Dynamics & Imagination)](./24_world_models_and_dreamer.md)
+- **Next Chapter:** [Module 11.26: Decision Transformer](./26_decision_transformer.md)
+- **Companion Code:** [25_offline_rl_cql.py](./code/25_offline_rl_cql.py)
+- **Prerequisites:** [World Models & Dreamer (Latent Dynamics & Imagination)](./24_world_models_and_dreamer.md) · [3.1 Probability](../03_probability_theory/01_probability_foundations_and_bayes.md), [3.3 Expectation](../03_probability_theory/03_expectation_variance_covariance.md), [5.4 First-Order Optimization](../05_optimization/04_first_order_algorithms.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~28 min read):** This chapter covers **Offline (Batch) RL & Conservative Q-Learning (CQL)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 Throughout this curriculum, every reinforcement learning algorithm we examined—from Q-learning and DQN to PPO and SAC—relied on **online interaction**: the agent gathers experience in an environment, updates its parameters, and immediately tries out its new policy.
 
@@ -43,7 +57,7 @@ Instead of trusting unconstrained function approximation, CQL introduces an expl
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The Offline RL Formulation & Distributional Shift
 
@@ -529,7 +543,7 @@ This completes the end-to-end first-principles derivation. $\blacksquare$
 
 ---
 
-## 3. Geometric & Physical Interpretation
+## Part 3: Geometric & Physical Interpretation
 
 ### 3.1 The Energy Basin of In-Distribution Data
 Think of the action-value space as an energy surface over actions:
@@ -553,7 +567,7 @@ Action Value Q(s, a)
 
 ---
 
-## 4. Real-World Analogy: Medical Prescription AI
+## Part 4: Real-World Analogy: Medical Prescription AI
 
 Consider an AI physician analyzing clinical hospital records:
 - **Patient State:** Stage-2 Hypertension.
@@ -564,7 +578,7 @@ Consider an AI physician analyzing clinical hospital records:
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us trace a complete numerical gradient step of **Conservative Q-Learning (CQL)** by hand on a concrete 1-state, 2-action problem.
 
@@ -637,7 +651,7 @@ With learning rate $\eta = 0.5000$ and $\alpha = 1.0000$:
 
 ---
 
-## 6. Solved Numerical Illustrations
+## Part 6: Solved Numerical Illustrations
 
 ### Illustration 1: Asymptotic Limits of Conservatism Parameter $\alpha$ and Regularization Spectrum
 **Problem:**
@@ -940,7 +954,7 @@ $$\nabla_a \mathcal{J}_{\text{unnorm}} = 1.0000 \times \begin{bmatrix} 40.0000 \
 
 ---
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 ### 1. D4RL Benchmarks & IQL: The Offline RL Evaluation Standard (Fu et al., 2020)
 CQL's influence is measured through the D4RL (Datasets for Deep Data-Driven RL) benchmark suite:
@@ -962,7 +976,7 @@ CQL represents the Q-learning approach to offline RL. The Decision Transformer (
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements:
 1. **Part 5 'AI by Hand' Numerical Verification:**
@@ -975,3 +989,7 @@ The accompanying Python script implements:
 
 See implementation in:
 [`11_reinforcement_learning/code/25_offline_rl_cql.py`](./code/25_offline_rl_cql.py)
+
+---
+
+**Bottom Navigation:** [← World Models & Dreamer (Latent Dynamics & Imagination)](./24_world_models_and_dreamer.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Module 11.26: Decision Transformer →](./26_decision_transformer.md)

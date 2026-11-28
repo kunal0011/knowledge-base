@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 11:** [Reinforcement Learning: Foundations to Frontier Reasoning](./README.md)
+- **Topic:** The Bellman Equations: State-Value & Action-Value Functions
+- **Previous Chapter:** [Markov Decision Processes (MDPs) & Formal Definitions](./02_markov_decision_processes.md)
+- **Next Chapter:** [Dynamic Programming & The Banach Contraction Mapping Theorem](./04_dynamic_programming_and_contraction.md)
+- **Companion Code:** [03_bellman_equations.py](./code/03_bellman_equations.py)
+- **Prerequisites:** [Markov Decision Processes (MDPs) & Formal Definitions](./02_markov_decision_processes.md) · [3.1 Probability](../03_probability_theory/01_probability_foundations_and_bayes.md), [3.3 Expectation](../03_probability_theory/03_expectation_variance_covariance.md), [5.4 First-Order Optimization](../05_optimization/04_first_order_algorithms.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~20 min read):** This chapter covers **The Bellman Equations: State-Value & Action-Value Functions** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 ### Richard Bellman's Principle of Optimality (1957)
 In sequential decision-making, computing the value of a state by explicitly unrolling every possible future trajectory to infinity is mathematically and computationally impossible. A branching tree of depth $T$ with $|\mathcal{A}|$ actions explodes exponentially as $\mathcal{O}(|\mathcal{A}|^T)$.
@@ -28,7 +42,7 @@ $$\text{Value of Current State} = \text{Immediate Reward} + \text{Discounted Val
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 Formal Definitions of Value Functions
 
@@ -330,7 +344,7 @@ This matches the unique Bellman Optimality Equation $V = \mathcal{T}^* V$. By un
 
 ---
 
-## 3. Geometric & Algebraic Interpretation
+## Part 3: Geometric & Algebraic Interpretation
 
 ### Hyperplanes & The Upper Convex Envelope in Value Space
 Consider the space of all value vectors $\mathbf{v} \in \mathbb{R}^{|\mathcal{S}|}$:
@@ -357,7 +371,7 @@ Consider the space of all value vectors $\mathbf{v} \in \mathbb{R}^{|\mathcal{S}
 
 ---
 
-## 4. Real-World Analogy
+## Part 4: Real-World Analogy
 
 ### The Compound Interest Bank Account vs. The Stock Portfolio
 - **Bellman Expectation (Fixed Deposit / Fixed Policy):**
@@ -367,7 +381,7 @@ Consider the space of all value vectors $\mathbf{v} \in \mathbb{R}^{|\mathcal{S}
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us compute exact Bellman expectation matrix inversion, value vector recovery, action-value verification, and a Bellman optimality step by hand with concrete numbers.
 
@@ -485,7 +499,7 @@ Every single cell and calculation is exact to unlimited precision!
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Neumann Series Power Expansion
 **Problem:** For the $2 \times 2$ matrix from Part 5 ($\gamma = 0.5, \mathbf{P}^\pi = \begin{bmatrix} 0.5 & 0.5 \\ 0 & 1 \end{bmatrix}$), approximate the inverse $(\mathbf{I} - \gamma \mathbf{P}^\pi)^{-1}$ using the first 3 terms of the Neumann series $\sum_{k=0}^2 (\gamma \mathbf{P}^\pi)^k$ and measure error to the analytical inverse $\begin{bmatrix} 4/3 & 2/3 \\ 0 & 2 \end{bmatrix}$.
@@ -661,7 +675,7 @@ When Value Iteration is terminated once the maximum value change between iterati
 
 ---
 
-## 7. Deep Learning Connection & Application
+## Part 7: Deep Learning Connection & Application
 
 ### 1. The Bellman Error Loss in Deep Q-Networks (DQN)
 In deep reinforcement learning, we cannot store a table of $Q(s, a)$. We approximate it with a deep neural network $Q(s, a; \theta)$.
@@ -675,7 +689,7 @@ The quantity $\delta = r + \gamma V(s') - V(s)$ is the local **Bellman residual 
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying verification script implements:
 1. Exact numerical verification of Part 5 hand calculations:
@@ -689,3 +703,17 @@ The accompanying verification script implements:
 
 See implementation in:
 [`11_reinforcement_learning/code/03_bellman_equations.py`](./code/03_bellman_equations.py)
+
+---
+
+## Chapter Summary & Review Checklist
+
+- [ ] Can you explain **Richard Bellman's Principle of Optimality (1957)** from first principles?
+- [ ] Can you explain **Formal Definitions of Value Functions** from first principles?
+- [ ] Can you explain **First-Principles Derivation of the Bellman Expectation Equations** from first principles?
+- [ ] Can you explain **Linear Algebraic Matrix Solution of Bellman Expectation** from first principles?
+- [ ] Have you traced the Part 5 visual grid by hand and verified the Part 8 Python tests?
+
+---
+
+**Bottom Navigation:** [← Markov Decision Processes (MDPs) & Formal Definitions](./02_markov_decision_processes.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Dynamic Programming & The Banach Contraction Mapping Theorem →](./04_dynamic_programming_and_contraction.md)

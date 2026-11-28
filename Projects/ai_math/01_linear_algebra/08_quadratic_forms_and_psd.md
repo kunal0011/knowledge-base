@@ -2,6 +2,20 @@
 
 ---
 
+## Pedagogical Navigation
+- **Module 01:** [Linear Algebra for Machine Learning](./README.md)
+- **Topic:** Quadratic Forms & Positive Semi-Definite (PSD) Matrices
+- **Previous Chapter:** [Singular Value Decomposition (SVD)](./07_singular_value_decomposition.md)
+- **Next Chapter:** [Tensors, Contractions & Einstein Summation Notation](./09_tensors_and_einsum.md)
+- **Companion Code:** [08_quadratic_forms_and_psd.py](./code/08_quadratic_forms_and_psd.py)
+- **Prerequisites:** [Singular Value Decomposition (SVD)](./07_singular_value_decomposition.md) · High-school algebra & coordinate geometry
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~12 min read):** This chapter covers **Quadratic Forms & Positive Semi-Definite (PSD) Matrices** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
 ## Part 1: Intuition & 101 Motivation
 
 In deep learning, we constantly optimize loss functions $\mathcal{L}(\theta)$.
@@ -412,3 +426,7 @@ The accompanying Python script [`code/08_quadratic_forms_and_psd.py`](./code/08_
 - [x] Why is every Gram matrix $X^T X$ guaranteed to be Positive Semi-Definite?
 - [x] How does Cholesky decomposition enable the VAE reparameterization trick?
 - [x] Why does an indefinite Hessian cause standard Newton's method to fail near saddle points?
+
+---
+
+**Bottom Navigation:** [← Singular Value Decomposition (SVD)](./07_singular_value_decomposition.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Tensors, Contractions & Einstein Summation Notation →](./09_tensors_and_einsum.md)

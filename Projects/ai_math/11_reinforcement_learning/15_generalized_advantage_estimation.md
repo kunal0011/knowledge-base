@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 11:** [Reinforcement Learning: Foundations to Frontier Reasoning](./README.md)
+- **Topic:** Module 11.15: Generalized Advantage Estimation (GAE)
+- **Previous Chapter:** [Module 11.14: Advantage Actor-Critic (A2C & A3C)](./14_advantage_actor_critic.md)
+- **Next Chapter:** [Module 11.16: Continuous Action Spaces: DDPG & TD3](./16_continuous_action_spaces_ddpg_td3.md)
+- **Companion Code:** [15_generalized_advantage_estimation.py](./code/15_generalized_advantage_estimation.py)
+- **Prerequisites:** [Module 11.14: Advantage Actor-Critic (A2C & A3C)](./14_advantage_actor_critic.md) · [3.1 Probability](../03_probability_theory/01_probability_foundations_and_bayes.md), [3.3 Expectation](../03_probability_theory/03_expectation_variance_covariance.md), [5.4 First-Order Optimization](../05_optimization/04_first_order_algorithms.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~26 min read):** This chapter covers **Module 11.15: Generalized Advantage Estimation (GAE)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 In policy gradient and actor-critic algorithms, the parameter update is driven by the policy gradient theorem:
 $$g = \mathbb{E} \left[ \nabla_{\theta} \log \pi_{\theta}(a_t \mid s_t) \hat{A}_t \right]$$
@@ -35,7 +49,7 @@ GAE is arguably the single most important advantage estimation technique in mode
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 Multi-Step Advantage Estimators
 
@@ -416,7 +430,7 @@ $$G_{t:T}^\lambda - V(s_t) = \sum_{l=0}^{T - t - 1} \gamma^l \lambda^l \delta_{t
 
 ---
 
-## 3. Geometric & Physical Interpretation: Attenuated Shockwave
+## Part 3: Geometric & Physical Interpretation: Attenuated Shockwave
 
 Think of a reinforcement learning episode as an **elastic string or transmission wire**:
 - At each step $t$, an unexpected reward or state transition strikes the wire, generating a local physical vibration $\delta_t^V$ (a TD shock).
@@ -439,7 +453,7 @@ Think of a reinforcement learning episode as an **elastic string or transmission
 
 ---
 
-## 4. Real-World Analogy: The Flight Simulator Debrief
+## Part 4: Real-World Analogy: The Flight Simulator Debrief
 
 Imagine a flight student performing a simulated cross-country flight:
 - At 2:00 PM ($t = 0$), the student adjusts the rudder trim.
@@ -453,7 +467,7 @@ How should the flight instructor evaluate the rudder trim adjustment at 2:00 PM?
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 ### 5.1 Problem Setup: 3-Step Trajectory
 Let us compute GAE step-by-step by hand on a concrete 3-step episode terminating at step $T = 3$:
@@ -554,7 +568,7 @@ Every single arithmetic step is exact to machine precision!
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 This section presents 5 complete, solved numerical illustrations covering the mathematical mechanics, backward recursions, parameter sweeps, batch normalization, and boundary truncation dynamics of Generalized Advantage Estimation.
 
@@ -868,7 +882,7 @@ Failing to distinguish between termination and truncation causes severe learning
 
 ---
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 ### 1. The Universal Advantage Estimator: PPO Standard Hyperparameters
 GAE with $\gamma = 0.99, \lambda = 0.95$ is the near-universal standard across all modern policy gradient systems:
@@ -888,7 +902,7 @@ This eliminates GAE's learned critic dependency (saving $\sim$40% of compute), b
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements:
 1. Exact numerical verification of Part 5 GAE hand calculations:
@@ -900,3 +914,7 @@ The accompanying Python script implements:
 
 See implementation in:
 [`11_reinforcement_learning/code/15_generalized_advantage_estimation.py`](./code/15_generalized_advantage_estimation.py)
+
+---
+
+**Bottom Navigation:** [← Module 11.14: Advantage Actor-Critic (A2C & A3C)](./14_advantage_actor_critic.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Module 11.16: Continuous Action Spaces: DDPG & TD3 →](./16_continuous_action_spaces_ddpg_td3.md)

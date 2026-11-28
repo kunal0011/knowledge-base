@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 13:** [Frontier Reasoning & Inference-Time Compute from Scratch](./README.md)
+- **Topic:** Process Reward Models (PRMs) & Step-Level Value Estimation (PRM800K & Math-Shepherd)
+- **Previous Chapter:** [Test-Time Compute & Inference Scaling Laws (Best-of-N, Beam Search & Budget Allocation)](./03_test_time_compute_scaling.md)
+- **Next Chapter:** [Tree Search & Monte Carlo Tree Search (MCTS) for Language Models (Tree of Thoughts & PUCT)](./05_mcts_tree_search.md)
+- **Companion Code:** [04_process_reward_models_prm.py](./code/04_process_reward_models_prm.py)
+- **Prerequisites:** [Test-Time Compute & Inference Scaling Laws (Best-of-N, Beam Search & Budget Allocation)](./03_test_time_compute_scaling.md) · [9.6 Alignment](../09_transformers_and_llms/06_alignment_sft_rlhf_dpo.md), [11.23 MCTS](../11_reinforcement_learning/23_mcts_and_alphazero.md), [11.28 GRPO](../11_reinforcement_learning/28_grpo_deepseek_r1.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~10 min read):** This chapter covers **Process Reward Models (PRMs) & Step-Level Value Estimation (PRM800K & Math-Shepherd)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 In traditional reinforcement learning and alignment (RLHF, DPO, Best-of-$N$), reward models are **Outcome-based Reward Models (ORMs)**. An ORM inspects only the final answer at the very end of a generation, assigning a single scalar reward ($R \in \{0, 1\}$ or $R \in \mathbb{R}$) to the entire trajectory.
 
@@ -33,7 +47,7 @@ To overcome the human annotation bottleneck (OpenAI's PRM800K required 800,000 h
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The Reasoning Process as a Markov Decision Process (MDP)
 
@@ -93,7 +107,7 @@ If even a single step has $p_t < 0.5$, the proof is invalid regardless of how br
 
 ---
 
-## 3. Geometric & Physical Interpretation
+## Part 3: Geometric & Physical Interpretation
 
 ### 3.1 Potential Flow and the Error Cliff
 In the geometry of reasoning search trees, the empirical value $V(s_t)$ acts as a conserved potential function.
@@ -114,7 +128,7 @@ The PRM detects this sharp negative spatial gradient $\nabla_t V(s_t) \ll 0$, ac
 
 ---
 
-## 4. Real-World Analogy: The Flying Lesson
+## Part 4: Real-World Analogy: The Flying Lesson
 
 - **Outcome Supervision (ORM):**
   A student pilot flies a solo cross-country flight. The flight instructor waits at the destination runway. If the plane lands safely on the runway, the instructor gives an A+. (The student may have stalled the engine twice, violated restricted airspace, and flown upside down, but survived by pure luck).
@@ -127,7 +141,7 @@ The PRM detects this sharp negative spatial gradient $\nabla_t V(s_t) \ll 0$, ac
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us execute a complete, step-by-step numerical trace of:
 1. **Monte Carlo Step Value Estimation across a 3-Step Derivation**
@@ -228,7 +242,7 @@ Both metrics correctly identify the trajectory as completely rejected ($< 0.15$)
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Why Min Aggregation Outperforms Product Aggregation on Long Proofs
 **Problem:**
@@ -324,14 +338,14 @@ Compute the probability of an unguided generation getting the whole problem corr
 
 ---
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 - **OpenAI PRM800K:** Trained on 800,000 human step-level annotations on the MATH dataset, proving that process supervision beats outcome supervision by over 15% on competition problems.
 - **Qwen2.5-Math-PRM & Math-Shepherd:** Open-weights process reward models that power Monte Carlo Tree Search and step-level Best-of-$N$ selection in state-of-the-art mathematical agents.
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements:
 1. **Part 5 'AI by Hand' Numerical Verification:**
@@ -345,3 +359,7 @@ The accompanying Python script implements:
 
 See implementation in:
 [`13_reasoning_and_test_time_compute/code/04_process_reward_models_prm.py`](./code/04_process_reward_models_prm.py)
+
+---
+
+**Bottom Navigation:** [← Test-Time Compute & Inference Scaling Laws (Best-of-N, Beam Search & Budget Allocation)](./03_test_time_compute_scaling.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Tree Search & Monte Carlo Tree Search (MCTS) for Language Models (Tree of Thoughts & PUCT) →](./05_mcts_tree_search.md)

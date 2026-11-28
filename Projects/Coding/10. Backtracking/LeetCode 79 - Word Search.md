@@ -100,15 +100,19 @@ Let `board` =
 word = "ABCCED"
 ```
 
-Execution steps:
+Execution Recursion Tree from `(0,0) = 'A'`:
 ```
-1. (0,0) matches 'A' -> mark '#'
-   - Neighbor (0,1) matches 'B' -> mark '#'
-     - Neighbor (0,2) matches 'C' -> mark '#'
-       - Neighbor (1,2) matches 'C' -> mark '#'
-         - Neighbor (2,2) matches 'E' -> mark '#'
-           - Neighbor (2,1) matches 'D' -> idx == 5 == len(word)-1!
-             MATCH FOUND! Returns True up call stack!
+dfs(0,0, idx=0, 'A') [mark '#']
+├── (1,0) 'S' != 'B'                                  [PRUNED]
+└── (0,1) 'B' == 'B' [mark '#']
+    ├── (1,1) 'F' != 'C'                              [PRUNED]
+    └── (0,2) 'C' == 'C' [mark '#']
+        ├── (0,3) 'E' != 'C'                          [PRUNED]
+        └── (1,2) 'C' == 'C' [mark '#']
+            ├── (1,3) 'S' != 'E'                      [PRUNED]
+            └── (2,2) 'E' == 'E' [mark '#']
+                ├── (2,3) 'E' != 'D'                  [PRUNED]
+                └── (2,1) 'D' == 'D' (idx == 5)       [MATCH FOUND -> True!]
 ```
 
 ---

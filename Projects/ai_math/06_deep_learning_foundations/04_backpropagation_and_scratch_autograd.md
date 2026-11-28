@@ -2,6 +2,20 @@
 
 ---
 
+## Pedagogical Navigation
+- **Module 06:** [Deep Learning Foundations (NumPy & PyTorch)](./README.md)
+- **Topic:** Full Backpropagation Derivation & Scratch Autograd Engine
+- **Previous Chapter:** [Multilayer Perceptron (MLP) & Universal Approximation Theorem](./03_multilayer_perceptron_and_universal_approximation.md)
+- **Next Chapter:** [Loss Functions Deep-Dive (MSE, BCE, Cross-Entropy, Focal, Triplet Loss)](./05_loss_functions_deep_dive.md)
+- **Companion Code:** [04_backpropagation_and_scratch_autograd.py](./code/04_backpropagation_and_scratch_autograd.py)
+- **Prerequisites:** [Multilayer Perceptron (MLP) & Universal Approximation Theorem](./03_multilayer_perceptron_and_universal_approximation.md) · [Module 01](../01_linear_algebra/README.md), [Module 02](../02_multivariable_calculus/README.md), [Module 05: Optimization](../05_optimization/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~25 min read):** This chapter covers **Full Backpropagation Derivation & Scratch Autograd Engine** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
 ## Part 1: Intuition & 101 Motivation
 
 At the beating heart of all modern deep learning is an algorithm: **Backpropagation** (Rumelhart, Hinton, & Williams 1986).
@@ -867,3 +881,17 @@ Below is the verified, standalone test suite `06_deep_learning_foundations/code/
 4. Strict parity check between scratch autograd gradients and PyTorch C++ autograd gradients to machine precision ($< 10^{-7}$).
 
 Save the code and run it directly in Python 3.
+
+---
+
+## Chapter Summary & Review Checklist
+
+- [ ] Can you explain **Why Numerical Differentiation Is Impossible** from first principles?
+- [ ] Can you explain **The Magic of Reverse-Mode Automatic Differentiation** from first principles?
+- [ ] Can you explain **Forward Pass Recurrence** from first principles?
+- [ ] Can you explain **Definition of Error Sensitivity (The Adjoint / $\delta$)** from first principles?
+- [ ] Have you traced the Part 5 visual grid by hand and verified the Part 8 Python tests?
+
+---
+
+**Bottom Navigation:** [← Multilayer Perceptron (MLP) & Universal Approximation Theorem](./03_multilayer_perceptron_and_universal_approximation.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Loss Functions Deep-Dive (MSE, BCE, Cross-Entropy, Focal, Triplet Loss) →](./05_loss_functions_deep_dive.md)

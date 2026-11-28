@@ -127,6 +127,16 @@ Postorder Traversal:
 Global Max Path Sum = 42 (Path: 15 -> 20 -> 7).
 ```
 
+Bottom-Up Tree-DP State Table (Postorder):
+
+| Node | `left_gain` | `right_gain` | Arch Sum (`val + L + R`) | Return Gain (`val + max(L, R)`) | Global `max_sum` |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| **`9`** | `0` | `0` | `9` | `9` | `9` |
+| **`15`** | `0` | `0` | `15` | `15` | `15` |
+| **`7`** | `0` | `0` | `7` | `7` | `15` |
+| **`20`** | `15` | `7` | **`42`** | `35` | **`42`** |
+| **`-10`** | `9` | `35` | `34` | `25` | **`42`** |
+
 ---
 
 ### Solved Examples with Multiple Inputs

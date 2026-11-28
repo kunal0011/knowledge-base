@@ -2,6 +2,20 @@
 
 ---
 
+## Pedagogical Navigation
+- **Module 04:** [Mathematical Statistics & Estimation](./README.md)
+- **Topic:** Maximum Likelihood Estimation (MLE) & Loss Function Derivations
+- **Previous Chapter:** [Properties of Estimators (Bias, Variance, Consistency, Cramér-Rao)](./02_properties_of_estimators.md)
+- **Next Chapter:** [Maximum A Posteriori (MAP) & Regularization Links (L1/L2)](./04_maximum_a_posteriori.md)
+- **Companion Code:** [03_maximum_likelihood_estimation.py](./code/03_maximum_likelihood_estimation.py)
+- **Prerequisites:** [Properties of Estimators (Bias, Variance, Consistency, Cramér-Rao)](./02_properties_of_estimators.md) · [Module 03: Probability Theory](../03_probability_theory/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~14 min read):** This chapter covers **Maximum Likelihood Estimation (MLE) & Loss Function Derivations** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
 ## Part 1: Intuition & 101 Motivation
 
 Why is **Maximum Likelihood Estimation (MLE)** the beating heart of modern deep learning?
@@ -467,3 +481,7 @@ The companion Python module [03_maximum_likelihood_estimation.py](./code/03_maxi
 3. **Bernoulli MLE & Cross-Entropy Equivalence:** Verifies that minimizing PyTorch `BCELoss` matches the closed-form MLE frequency $\hat{p} = \frac{1}{N}\sum y_i$.
 4. **Separable Logistic Regression Weight Explosion:** Simulates training on linearly separable data to demonstrate gradient descent weights diverging ($\|w\| \to \infty$) unless $L_2$ regularization is added.
 5. **Heteroscedastic Aleatoric Loss PyTorch Module:** Implements a toy neural network predicting both mean and variance, trained using the heteroscedastic Gaussian NLL loss.
+
+---
+
+**Bottom Navigation:** [← Properties of Estimators (Bias, Variance, Consistency, Cramér-Rao)](./02_properties_of_estimators.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Maximum A Posteriori (MAP) & Regularization Links (L1/L2) →](./04_maximum_a_posteriori.md)

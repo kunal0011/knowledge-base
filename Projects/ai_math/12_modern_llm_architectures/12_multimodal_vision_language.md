@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 12:** [Modern LLM Architectures & Engineering from Scratch](./README.md)
+- **Topic:** Multimodal Vision-Language Architectures (Vision Encoders, Cross-Attention & Linear Projections)
+- **Previous Chapter:** [Diffusion Transformers (DiT): Replacing UNet with Transformers for Generative Modeling](./11_diffusion_transformers_dit.md)
+- **Next Chapter:** [Foundations of LLM Reasoning: System 1 vs. System 2 & Chain-of-Thought Dynamics](../13_reasoning_and_test_time_compute/01_reasoning_foundations_cot.md)
+- **Companion Code:** [12_multimodal_vision_language.py](./code/12_multimodal_vision_language.py)
+- **Prerequisites:** [Diffusion Transformers (DiT): Replacing UNet with Transformers for Generative Modeling](./11_diffusion_transformers_dit.md) · [Module 09: Transformers & LLMs](../09_transformers_and_llms/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~11 min read):** This chapter covers **Multimodal Vision-Language Architectures (Vision Encoders, Cross-Attention & Linear Projections)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 Human intelligence does not operate on pure text in isolation; it integrates sensory perception (vision, audio) with cognitive reasoning and language. The earliest attempts at multimodal AI attempted to train unified multimodal networks from scratch, requiring exorbitant datasets and often degrading text reasoning performance.
 
@@ -35,7 +49,7 @@ Three dominant cross-modal bridging architectures define the state of the art:
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 Vision Feature Extraction (ViT / CLIP)
 
@@ -115,7 +129,7 @@ Training an MLLM proceeds in two distinct stages:
 
 ---
 
-## 3. Geometric & Physical Interpretation
+## Part 3: Geometric & Physical Interpretation
 
 ### 3.1 Manifold Alignment
 The visual representation space $\mathcal{M}_v \subset \mathbb{R}^{d_v}$ and text representation space $\mathcal{M}_t \subset \mathbb{R}^{d_{\text{text}}}$ are disjoint manifolds with completely different geometric metrics.
@@ -132,7 +146,7 @@ The MLP projector acts as an **affine homeomorphic bridge**: it translates clust
 
 ---
 
-## 4. Real-World Analogy: The Scientist and the Diplomatic Translator
+## Part 4: Real-World Analogy: The Scientist and the Diplomatic Translator
 
 - **Vision Encoder (ViT):** An astrophysicist who speaks only in raw mathematical formulas and spectral diagrams ($Z_v$).
 - **LLM:** A world leader who only speaks English ($H_t$).
@@ -140,7 +154,7 @@ The MLP projector acts as an **affine homeomorphic bridge**: it translates clust
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us trace a complete, step-by-step numerical example of:
 1. **Visual Patch Feature Projection through a 2-Layer MLP**
@@ -245,7 +259,7 @@ $$M = \begin{bmatrix}
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Context Window Consumption: Fixed vs. Dynamic Patches
 **Problem:**
@@ -345,14 +359,14 @@ What percentage of the full 7B model parameters does the projector represent?
 
 ---
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 - **LLaVA-1.5 & LLaVA-NeXT:** Open-source standard demonstrating that a frozen CLIP ViT-L/14 coupled with a 2-layer MLP projector to Vicuna/LLaMA achieves state-of-the-art visual instruction following with under \$1,000 in compute training cost!
 - **Qwen2-VL & NaViT:** Implements dynamic aspect ratio native resolution patchification (AnyRes), eliminating the need to resize and distort images into square grids.
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements:
 1. **Part 5 'AI by Hand' Numerical Verification:**
@@ -365,3 +379,7 @@ The accompanying Python script implements:
 
 See implementation in:
 [`12_modern_llm_architectures/code/12_multimodal_vision_language.py`](./code/12_multimodal_vision_language.py)
+
+---
+
+**Bottom Navigation:** [← Diffusion Transformers (DiT): Replacing UNet with Transformers for Generative Modeling](./11_diffusion_transformers_dit.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Foundations of LLM Reasoning: System 1 vs. System 2 & Chain-of-Thought Dynamics →](../13_reasoning_and_test_time_compute/01_reasoning_foundations_cot.md)

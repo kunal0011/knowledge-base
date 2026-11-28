@@ -2,6 +2,20 @@
 
 ---
 
+## Pedagogical Navigation
+- **Module 05:** [Optimization & Convex Analysis](./README.md)
+- **Topic:** Convex Sets, Convex Functions & Jensen's Inequality
+- **Previous Chapter:** [Monte Carlo Methods & Importance Sampling](../04_mathematical_statistics/06_monte_carlo_and_importance_sampling.md)
+- **Next Chapter:** [Unconstrained Optimization, Stationary Points & Saddle Points](./02_unconstrained_optimization_and_saddles.md)
+- **Companion Code:** [01_convexity_and_jensens_inequality.py](./code/01_convexity_and_jensens_inequality.py)
+- **Prerequisites:** [Module 01: Linear Algebra](../01_linear_algebra/README.md), [Module 02: Multivariable Calculus](../02_multivariable_calculus/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~15 min read):** This chapter covers **Convex Sets, Convex Functions & Jensen's Inequality** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
 ## Part 1: Intuition & 101 Motivation
 
 In 1993, the mathematician R. Tyrrell Rockafellar made one of the most famous observations in the history of applied mathematics:
@@ -507,3 +521,7 @@ The companion Python module [01_convexity_and_jensens_inequality.py](./code/01_c
 3. **AM-GM Inequality Monte Carlo Test:** Validates that Arithmetic Mean $\ge$ Geometric Mean across random positive vectors.
 4. **VAE ELBO Variational Gap Verification:** Numerically computes the Jensen gap between true log-marginal $\ln p(x)$ and $\mathcal{L}_{\text{ELBO}}$, verifying $\mathcal{L}_{\text{ELBO}} \le \ln p(x)$ with slack equal to $D_{\text{KL}}(q(z \mid x) \parallel p(z \mid x))$.
 5. **Permutation Symmetry Non-Convexity Proof in PyTorch:** Implements an MLP, permutes hidden layer weights, and verifies that the midpoint parameter vector has higher loss than the permuted endpoints!
+
+---
+
+**Bottom Navigation:** [← Monte Carlo Methods & Importance Sampling](../04_mathematical_statistics/06_monte_carlo_and_importance_sampling.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Unconstrained Optimization, Stationary Points & Saddle Points →](./02_unconstrained_optimization_and_saddles.md)

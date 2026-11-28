@@ -2,6 +2,20 @@
 
 ---
 
+## Pedagogical Navigation
+- **Module 06:** [Deep Learning Foundations (NumPy & PyTorch)](./README.md)
+- **Topic:** Regularization Techniques (Weight Decay, Dropout, Label Smoothing)
+- **Previous Chapter:** [Weight Initialization Schemes (Xavier/Glorot, He/Kaiming, Orthogonal)](./06_weight_initialization_schemes.md)
+- **Next Chapter:** [Normalization Techniques (BatchNorm, LayerNorm, RMSNorm)](./08_normalization_techniques.md)
+- **Companion Code:** [07_regularization_techniques.py](./code/07_regularization_techniques.py)
+- **Prerequisites:** [Weight Initialization Schemes (Xavier/Glorot, He/Kaiming, Orthogonal)](./06_weight_initialization_schemes.md) · [Module 01](../01_linear_algebra/README.md), [Module 02](../02_multivariable_calculus/README.md), [Module 05: Optimization](../05_optimization/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~19 min read):** This chapter covers **Regularization Techniques (Weight Decay, Dropout, Label Smoothing)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
 ## Part 1: Intuition & 101 Motivation
 
 Modern deep neural networks operate in the **massively overparameterized regime**: the number of trainable parameters $P$ often dwarfs the number of available training samples $N$ ($P \gg N$).
@@ -652,3 +666,7 @@ Below is the verified, standalone test suite `06_deep_learning_foundations/code/
    - Regularized MLP (Weight Decay + Dropout + Label Smoothing) prevents memorization and achieves 84% test accuracy!
 
 Save the code and run it directly in Python 3.
+
+---
+
+**Bottom Navigation:** [← Weight Initialization Schemes (Xavier/Glorot, He/Kaiming, Orthogonal)](./06_weight_initialization_schemes.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Normalization Techniques (BatchNorm, LayerNorm, RMSNorm) →](./08_normalization_techniques.md)

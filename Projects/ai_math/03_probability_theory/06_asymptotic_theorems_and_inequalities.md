@@ -3,13 +3,18 @@
 ---
 
 ## Pedagogical Navigation
-- **Module 03:** Probability Theory for Deep Learning
-- **Previous Chapter:** [Chapter 3.5: Joint, Marginal & Conditional Distributions](./05_joint_marginal_conditional.md)
-- **Next Chapter:** [Chapter 3.7: Information Theory (Entropy, Cross-Entropy, KL Divergence, Mutual Information)](./07_information_theory.md)
+- **Module 03:** [Probability Theory for Deep Learning](./README.md)
+- **Topic:** Asymptotic Theorems (LLN, CLT) & Inequalities
+- **Previous Chapter:** [Joint, Marginal & Conditional Distributions](./05_joint_marginal_conditional.md)
+- **Next Chapter:** [Information Theory (Entropy, Cross-Entropy, KL Divergence, Mutual Information)](./07_information_theory.md)
 - **Companion Code:** [06_asymptotic_theorems_and_inequalities.py](./code/06_asymptotic_theorems_and_inequalities.py)
+- **Prerequisites:** [Joint, Marginal & Conditional Distributions](./05_joint_marginal_conditional.md) · [Module 01: Linear Algebra](../01_linear_algebra/README.md), [Module 02: Multivariable Calculus](../02_multivariable_calculus/README.md)
 - **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
 
 ---
+
+> [!TIP]
+> **At a Glance (~13 min read):** This chapter covers **Asymptotic Theorems (LLN, CLT) & Inequalities** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
 
 ## Part 1: Intuition & 101 Motivation
 
@@ -464,3 +469,7 @@ The companion Python module [06_asymptotic_theorems_and_inequalities.py](./code/
 3. **Central Limit Theorem Visualization:** Sums $n$ Uniform$[0, 1]$ samples to show rapid Gaussian convergence (Irwin-Hall test).
 4. **Cauchy Failure Test:** Demonstrates failure of LLN and CLT on heavy-tailed Cauchy samples.
 5. **PAC Learning Sample Complexity Verification:** Tests empirical generalization gap against Hoeffding's bound across varying sample sizes $N$.
+
+---
+
+**Bottom Navigation:** [← Joint, Marginal & Conditional Distributions](./05_joint_marginal_conditional.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Information Theory (Entropy, Cross-Entropy, KL Divergence, Mutual Information) →](./07_information_theory.md)

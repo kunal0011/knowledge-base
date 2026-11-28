@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 13:** [Frontier Reasoning & Inference-Time Compute from Scratch](./README.md)
+- **Topic:** Test-Time Compute & Inference Scaling Laws (Best-of-N, Beam Search & Budget Allocation)
+- **Previous Chapter:** [Rationale Bootstrapping: The Self-Taught Reasoner (STaR) & Quiet-STaR](./02_rationale_bootstrapping_star.md)
+- **Next Chapter:** [Process Reward Models (PRMs) & Step-Level Value Estimation (PRM800K & Math-Shepherd)](./04_process_reward_models_prm.md)
+- **Companion Code:** [03_test_time_compute_scaling.py](./code/03_test_time_compute_scaling.py)
+- **Prerequisites:** [Rationale Bootstrapping: The Self-Taught Reasoner (STaR) & Quiet-STaR](./02_rationale_bootstrapping_star.md) · [9.6 Alignment](../09_transformers_and_llms/06_alignment_sft_rlhf_dpo.md), [11.23 MCTS](../11_reinforcement_learning/23_mcts_and_alphazero.md), [11.28 GRPO](../11_reinforcement_learning/28_grpo_deepseek_r1.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~11 min read):** This chapter covers **Test-Time Compute & Inference Scaling Laws (Best-of-N, Beam Search & Budget Allocation)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 From 2020 to 2024, the primary path to increasing artificial intelligence capabilities was governed by **pre-training scaling laws** (Kaplan et al., Hoffmann et al.): train larger models with more parameters ($N$) on more tokens ($D$). However, this paradigm faces severe structural headwinds:
 1. **Capital & Energy Walls:** Training a trillion-parameter foundation model requires tens of thousands of GPUs consuming hundreds of megawatts and costing hundreds of millions of dollars.
@@ -32,7 +46,7 @@ On challenging reasoning benchmarks (e.g. American Invitational Mathematics Exam
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The Test-Time Compute Formulation
 
@@ -110,7 +124,7 @@ Given a fixed total FLOP budget $C_{\text{total}} = C_{\text{train}} + C_{\text{
 
 ---
 
-## 3. Geometric & Physical Interpretation
+## Part 3: Geometric & Physical Interpretation
 
 ### 3.1 Monte Carlo Volume Probing
 In high-dimensional solution space, correct answers form a tiny attractor basin $\mathcal{A}_{\text{correct}} \subset \mathcal{Y}$.
@@ -119,7 +133,7 @@ In high-dimensional solution space, correct answers form a tiny attractor basin 
 
 ---
 
-## 4. Real-World Analogy: The Speed Chess Player vs. The Clock
+## Part 4: Real-World Analogy: The Speed Chess Player vs. The Clock
 
 Imagine a competitive chess match:
 - **Zero Test-Time Compute (Bullet Chess - 1 minute total):** Even a grandmaster blunders frequently because they can only rely on immediate visual intuition (System 1).
@@ -127,7 +141,7 @@ Imagine a competitive chess match:
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us execute a complete, cell-by-cell numerical trace of:
 1. **Coverage Probability $P_{\text{coverage}}(N) = 1 - (1 - p)^N$ across $N \in \{1, 2, 4, 8\}$**
@@ -218,7 +232,7 @@ Since Candidate 2 is the correct answer, the Best-of-3 selection is **$100\%$ su
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Diminishing Returns & Marginal Cost of Compute
 **Problem:**
@@ -334,14 +348,14 @@ Assuming sequential attempts are independent, compare them. Then show why sequen
 
 ---
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 - **OpenAI o1 & o3 ("Strawberry"):** Users can select the reasoning effort: Low ($N \approx 1\text{--}4$), Medium ($N \approx 8\text{--}16$), High ($N \ge 32$). Compute is dynamically allocated based on problem difficulty.
 - **DeepSeek-R1 Dynamic Thinking:** Rather than fixed sampling budgets, R1 internally decides whether to stop thinking at 500 tokens or continue exploring up to 32,768 tokens depending on confidence and internal backtrack verifications.
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements:
 1. **Part 5 'AI by Hand' Numerical Verification:**
@@ -355,3 +369,7 @@ The accompanying Python script implements:
 
 See implementation in:
 [`13_reasoning_and_test_time_compute/code/03_test_time_compute_scaling.py`](./code/03_test_time_compute_scaling.py)
+
+---
+
+**Bottom Navigation:** [← Rationale Bootstrapping: The Self-Taught Reasoner (STaR) & Quiet-STaR](./02_rationale_bootstrapping_star.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Process Reward Models (PRMs) & Step-Level Value Estimation (PRM800K & Math-Shepherd) →](./04_process_reward_models_prm.md)

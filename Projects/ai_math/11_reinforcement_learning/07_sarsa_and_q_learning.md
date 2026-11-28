@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 11:** [Reinforcement Learning: Foundations to Frontier Reasoning](./README.md)
+- **Topic:** Module 11.7: On-Policy vs. Off-Policy Control: SARSA, Q-Learning & Expected SARSA
+- **Previous Chapter:** [Module 11.6: Temporal-Difference Learning (TD(0))](./06_temporal_difference_learning.md)
+- **Next Chapter:** [Module 11.8: Multi-Step Bootstrapping & Eligibility Traces: TD(λ)](./08_multi_step_and_eligibility_traces.md)
+- **Companion Code:** [07_sarsa_and_q_learning.py](./code/07_sarsa_and_q_learning.py)
+- **Prerequisites:** [Module 11.6: Temporal-Difference Learning (TD(0))](./06_temporal_difference_learning.md) · [3.1 Probability](../03_probability_theory/01_probability_foundations_and_bayes.md), [3.3 Expectation](../03_probability_theory/03_expectation_variance_covariance.md), [5.4 First-Order Optimization](../05_optimization/04_first_order_algorithms.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~19 min read):** This chapter covers **Module 11.7: On-Policy vs. Off-Policy Control: SARSA, Q-Learning & Expected SARSA** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 In Chapter 11.6, we studied Temporal-Difference learning for **policy evaluation** (estimating $V^\pi(s)$ for a fixed policy $\pi$). To solve the full reinforcement learning problem—finding the **optimal policy** $\pi^*$ without a transition model—we must extend TD methods to estimate **action-values** $Q(s, a)$.
 
@@ -26,7 +40,7 @@ When moving from prediction to control, a fundamental fork in algorithm design e
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 Let $\mathcal{S}$ be the finite state space, $\mathcal{A}$ the finite action space, $\gamma \in [0, 1)$ the discount factor, and $\alpha \in (0, 1]$ the step-size parameter.
 
@@ -302,7 +316,7 @@ with strict inequality whenever the action-values at successor states are non-id
 
 ---
 
-## 3. Geometric & Physical Interpretation: The Cliff Walking Dilemma
+## Part 3: Geometric & Physical Interpretation: The Cliff Walking Dilemma
 
 Consider the canonical **Cliff Walking** gridworld:
 
@@ -338,7 +352,7 @@ Consider the canonical **Cliff Walking** gridworld:
 
 ---
 
-## 4. Real-World Analogy: Formula 1 Racing vs. Autonomous Safety
+## Part 4: Real-World Analogy: Formula 1 Racing vs. Autonomous Safety
 
 - **Q-Learning is the Formula 1 Telemetry Analysis:**
   It calculates the absolute fastest possible lap time assuming the driver hits the racing line with mathematical perfection. It ignores human error, fatigue, or wet patches off-line.
@@ -347,7 +361,7 @@ Consider the canonical **Cliff Walking** gridworld:
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 ### 5.1 Problem Setup: 2-State, 2-Action MDP
 Let us compare **SARSA**, **Q-Learning**, and **Expected SARSA** on the exact same transition!
@@ -449,7 +463,7 @@ Every single arithmetic operation is crystal clear, rigorous, and exact.
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Maximization Bias (Sutton Example 6.7)
 **Problem:**
@@ -644,7 +658,7 @@ Expected SARSA achieves complete $100\%$ elimination of target action-sampling v
 
 ---
 
-## 7. Deep Learning Connection & Application
+## Part 7: Deep Learning Connection & Application
 
 ### 1. Deep Q-Networks (DQN - Mnih et al., Nature 2015)
 DQN is the deep function approximation form of Watkins Q-learning:
@@ -659,7 +673,7 @@ This simple one-line modification eliminated massive overestimation spikes in At
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements:
 1. Exact numerical verification of Part 5 hand calculations for SARSA ($5.4000$), Q-Learning ($7.0000$), and Expected SARSA ($6.8400$) to $< 10^{-14}$ machine precision.
@@ -668,3 +682,7 @@ The accompanying Python script implements:
 
 See implementation in:
 [`11_reinforcement_learning/code/07_sarsa_and_q_learning.py`](./code/07_sarsa_and_q_learning.py)
+
+---
+
+**Bottom Navigation:** [← Module 11.6: Temporal-Difference Learning (TD(0))](./06_temporal_difference_learning.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Module 11.8: Multi-Step Bootstrapping & Eligibility Traces: TD(λ) →](./08_multi_step_and_eligibility_traces.md)

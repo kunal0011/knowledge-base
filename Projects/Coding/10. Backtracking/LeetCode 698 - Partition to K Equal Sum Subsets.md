@@ -89,23 +89,17 @@ Let `nums = [4, 3, 2, 3, 5, 2, 1]`, `k = 4`.
 - Sorted descending: `[5, 4, 3, 3, 2, 2, 1]`.
 - Buckets: `B0=0, B1=0, B2=0, B3=0`.
 
+Backtracking Recursion Tree (with Symmetry Pruning):
 ```
-1. Place 5: fits in B0 -> B0 = 5.
-2. Place 4: cannot fit in B0 (5+4 > 5). Fits in B1 -> B1 = 4.
-3. Place 3: cannot fit in B0 (full) or B1 (4+3 > 5). Fits in B2 -> B2 = 3.
-4. Place 3: cannot fit in B0, B1, B2. Fits in B3 -> B3 = 3.
-5. Place 2:
-   - Try B0 (full)
-   - Try B1 (4+2 > 5)
-   - Try B2: fits! (3+2 = 5) -> B2 = 5.
-6. Place 2:
-   - Try B3: fits! (3+2 = 5) -> B3 = 5.
-7. Place 1:
-   - Try B1: fits! (4+1 = 5) -> B1 = 5.
-All elements placed! All 4 buckets sum to 5:
-B0: [5], B1: [4, 1], B2: [3, 2], B3: [3, 2].
-Return True!
+backtrack(idx=0, num=5, B=[0,0,0,0])
+├── B0+=5 -> B=[5,0,0,0] -> idx=1 (num=4)
+│   ├── B0: 5+4>5 [PRUNED]
+│   └── B1+=4 -> B=[5,4,0,0] -> idx=2 (num=3) -> B2+=3 -> idx=3 (num=3) -> B3+=3
+│       └── idx=4 (num=2) -> B2+=2 (full) -> idx=5 (num=2) -> B3+=2 (full)
+│           └── idx=6 (num=1) -> B1+=1 -> B=[5,5,5,5] [VALID -> True!]
+└── B1..B3: B[1]==0 after B[0] failed [SYMMETRY PRUNED]
 ```
+All 4 buckets sum to 5: `B0: [5]`, `B1: [4, 1]`, `B2: [3, 2]`, `B3: [3, 2]`. Return `True`!
 
 ---
 

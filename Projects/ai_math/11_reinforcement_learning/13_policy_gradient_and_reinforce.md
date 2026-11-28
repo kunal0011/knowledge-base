@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 11:** [Reinforcement Learning: Foundations to Frontier Reasoning](./README.md)
+- **Topic:** Module 11.13: The Policy Gradient Theorem & REINFORCE
+- **Previous Chapter:** [Module 11.12: Distributional Reinforcement Learning (C51 & QR-DQN)](./12_distributional_reinforcement_learning.md)
+- **Next Chapter:** [Module 11.14: Advantage Actor-Critic (A2C & A3C)](./14_advantage_actor_critic.md)
+- **Companion Code:** [13_policy_gradient_and_reinforce.py](./code/13_policy_gradient_and_reinforce.py)
+- **Prerequisites:** [Module 11.12: Distributional Reinforcement Learning (C51 & QR-DQN)](./12_distributional_reinforcement_learning.md) · [3.1 Probability](../03_probability_theory/01_probability_foundations_and_bayes.md), [3.3 Expectation](../03_probability_theory/03_expectation_variance_covariance.md), [5.4 First-Order Optimization](../05_optimization/04_first_order_algorithms.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~20 min read):** This chapter covers **Module 11.13: The Policy Gradient Theorem & REINFORCE** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 In Sub-Modules 2 and 3, we studied **value-based reinforcement learning** (Q-learning, DQN), where the agent learns the expected return $Q(s, a)$ and selects actions greedily:
 $$\pi(s) = \arg\max_{a \in \mathcal{A}} Q(s, a)$$
@@ -35,7 +49,7 @@ The profound answer is provided by the **Policy Gradient Theorem** (Sutton et al
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The Objective Function
 
@@ -310,7 +324,7 @@ When an action delivers a positive advantage ($A > 0$):
 
 ---
 
-## 3. Geometric & Physical Interpretation: Probability Simplex Flow
+## Part 3: Geometric & Physical Interpretation: Probability Simplex Flow
 
 In the $|\mathcal{A}|$-dimensional probability simplex $\Delta^{|\mathcal{A}|}$:
 - The score function $\nabla_{\theta} \log \pi_{\theta}(a \mid s)$ points in the direction that **increases the probability of action $a$** while simultaneously decreasing the probabilities of all competing actions (since probabilities must sum to 1).
@@ -332,7 +346,7 @@ In the $|\mathcal{A}|$-dimensional probability simplex $\Delta^{|\mathcal{A}|}$:
 
 ---
 
-## 4. Real-World Analogy: The Theater Audition
+## Part 4: Real-World Analogy: The Theater Audition
 
 Imagine a theater director coaching an actor:
 - **Value-Based Approach:** The director tries to assign a numerical score to every possible muscle twitch of the actor's face in advance. This is exhausting and rigid.
@@ -343,7 +357,7 @@ Imagine a theater director coaching an actor:
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 ### 5.1 Problem Setup: Softmax Policy on a 2-Action Problem
 Consider a bandit / state with 2 discrete actions: $\mathcal{A} = \{a_0, a_1\}$.
@@ -463,7 +477,7 @@ Because action $a_0$ delivered an above-average return ($A_0 = +5.0$), its selec
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Continuous Action Gaussian Policy Gradient
 **Problem:**
@@ -670,7 +684,7 @@ $$\mathbf{g}_2 = \hat{A}_2 \nabla_\theta \log \pi_\theta(w_{\text{err}} \mid x) 
 
 ---
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 ### 1. The Mathematical Foundation of RLHF (OpenAI InstructGPT, 2022)
 REINFORCE is the direct ancestor of modern LLM alignment. The RLHF policy gradient update is:
@@ -689,7 +703,7 @@ Sampling a group of $G = 8$ to $G = 64$ rollouts per prompt and computing group-
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements:
 1. Exact numerical reproduction of Part 5 Softmax Policy hand calculations:
@@ -701,3 +715,7 @@ The accompanying Python script implements:
 
 See implementation in:
 [`11_reinforcement_learning/code/13_policy_gradient_and_reinforce.py`](./code/13_policy_gradient_and_reinforce.py)
+
+---
+
+**Bottom Navigation:** [← Module 11.12: Distributional Reinforcement Learning (C51 & QR-DQN)](./12_distributional_reinforcement_learning.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Module 11.14: Advantage Actor-Critic (A2C & A3C) →](./14_advantage_actor_critic.md)

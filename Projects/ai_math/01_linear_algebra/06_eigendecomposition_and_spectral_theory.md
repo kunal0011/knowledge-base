@@ -2,6 +2,20 @@
 
 ---
 
+## Pedagogical Navigation
+- **Module 01:** [Linear Algebra for Machine Learning](./README.md)
+- **Topic:** Eigendecomposition & Spectral Theory
+- **Previous Chapter:** [Orthogonality, Projections & Least Squares](./05_orthogonality_projections_and_least_squares.md)
+- **Next Chapter:** [Singular Value Decomposition (SVD)](./07_singular_value_decomposition.md)
+- **Companion Code:** [06_eigendecomposition_and_spectral_theory.py](./code/06_eigendecomposition_and_spectral_theory.py)
+- **Prerequisites:** [Orthogonality, Projections & Least Squares](./05_orthogonality_projections_and_least_squares.md) · High-school algebra & coordinate geometry
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~13 min read):** This chapter covers **Eigendecomposition & Spectral Theory** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
 ## Part 1: Intuition & 101 Motivation
 
 In Deep Learning, we repeatedly apply matrix transformations:
@@ -456,3 +470,7 @@ The accompanying Python script [`code/06_eigendecomposition_and_spectral_theory.
 - [x] What four guarantees does the Spectral Theorem provide for real symmetric matrices?
 - [x] How does the spectral radius $\rho(W_{hh})$ dictate vanishing vs exploding gradients in RNNs?
 - [x] Why does the maximum eigenvalue of the Hessian $\lambda_{\max}(H)$ limit the maximum stable learning rate?
+
+---
+
+**Bottom Navigation:** [← Orthogonality, Projections & Least Squares](./05_orthogonality_projections_and_least_squares.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Singular Value Decomposition (SVD) →](./07_singular_value_decomposition.md)

@@ -2,6 +2,20 @@
 
 ---
 
+## Pedagogical Navigation
+- **Module 06:** [Deep Learning Foundations (NumPy & PyTorch)](./README.md)
+- **Topic:** Weight Initialization Schemes (Xavier/Glorot, He/Kaiming, Orthogonal)
+- **Previous Chapter:** [Loss Functions Deep-Dive (MSE, BCE, Cross-Entropy, Focal, Triplet Loss)](./05_loss_functions_deep_dive.md)
+- **Next Chapter:** [Regularization Techniques (Weight Decay, Dropout, Label Smoothing)](./07_regularization_techniques.md)
+- **Companion Code:** [06_weight_initialization_schemes.py](./code/06_weight_initialization_schemes.py)
+- **Prerequisites:** [Loss Functions Deep-Dive (MSE, BCE, Cross-Entropy, Focal, Triplet Loss)](./05_loss_functions_deep_dive.md) · [Module 01](../01_linear_algebra/README.md), [Module 02](../02_multivariable_calculus/README.md), [Module 05: Optimization](../05_optimization/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~18 min read):** This chapter covers **Weight Initialization Schemes (Xavier/Glorot, He/Kaiming, Orthogonal)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
 ## Part 1: Intuition & 101 Motivation
 
 Before a neural network sees its very first training sample, its parameters must be assigned starting numerical values.
@@ -630,3 +644,7 @@ Below is the verified, standalone test suite `06_deep_learning_foundations/code/
 4. Orthogonal initialization singular value spectrum verification ($\sigma_i \equiv 1.0$).
 
 Save the code and run it directly in Python 3.
+
+---
+
+**Bottom Navigation:** [← Loss Functions Deep-Dive (MSE, BCE, Cross-Entropy, Focal, Triplet Loss)](./05_loss_functions_deep_dive.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Regularization Techniques (Weight Decay, Dropout, Label Smoothing) →](./07_regularization_techniques.md)

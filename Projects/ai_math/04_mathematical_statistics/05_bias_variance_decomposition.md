@@ -2,6 +2,20 @@
 
 ---
 
+## Pedagogical Navigation
+- **Module 04:** [Mathematical Statistics & Estimation](./README.md)
+- **Topic:** The Bias-Variance Decomposition (Mathematical Derivation)
+- **Previous Chapter:** [Maximum A Posteriori (MAP) & Regularization Links (L1/L2)](./04_maximum_a_posteriori.md)
+- **Next Chapter:** [Monte Carlo Methods & Importance Sampling](./06_monte_carlo_and_importance_sampling.md)
+- **Companion Code:** [05_bias_variance_decomposition.py](./code/05_bias_variance_decomposition.py)
+- **Prerequisites:** [Maximum A Posteriori (MAP) & Regularization Links (L1/L2)](./04_maximum_a_posteriori.md) · [Module 03: Probability Theory](../03_probability_theory/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~17 min read):** This chapter covers **The Bias-Variance Decomposition (Mathematical Derivation)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
 ## Part 1: Intuition & 101 Motivation
 
 Every machine learning engineer encounters this puzzle:
@@ -574,3 +588,7 @@ The companion Python module [05_bias_variance_decomposition.py](./code/05_bias_v
 2. **Polynomial Regression Bias-Variance Curve:** Simulates 500 independent training runs across polynomial degrees $d \in [1, 10]$, empirically plotting the classic U-shaped curve.
 3. **Bagging Ensemble Variance Reduction:** Validates the theoretical formula $\text{Var}_{\text{ens}} = \rho V + \frac{1 - \rho}{K} V$ across varying ensemble sizes $K$.
 4. **Double Descent Demonstration:** Demonstrates test MSE peaking at $P = N$ and decaying again in the overparameterized regime ($P \gg N$) using minimum-norm least squares.
+
+---
+
+**Bottom Navigation:** [← Maximum A Posteriori (MAP) & Regularization Links (L1/L2)](./04_maximum_a_posteriori.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Monte Carlo Methods & Importance Sampling →](./06_monte_carlo_and_importance_sampling.md)

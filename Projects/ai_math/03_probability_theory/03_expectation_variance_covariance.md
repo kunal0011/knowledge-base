@@ -3,13 +3,18 @@
 ---
 
 ## Pedagogical Navigation
-- **Module 03:** Probability Theory for Deep Learning
-- **Previous Chapter:** [Chapter 3.2: Random Variables (Discrete vs. Continuous), PMF, PDF, CDF](./02_random_variables_pmf_pdf_cdf.md)
-- **Next Chapter:** [Chapter 3.4: Parametric Distributions (Bernoulli, Categorical, Gaussian, Beta, Dirichlet)](./04_parametric_distributions.md)
+- **Module 03:** [Probability Theory for Deep Learning](./README.md)
+- **Topic:** Expectation, Variance, Covariance & Covariance Matrices
+- **Previous Chapter:** [Random Variables (Discrete vs. Continuous), PMF, PDF, CDF](./02_random_variables_pmf_pdf_cdf.md)
+- **Next Chapter:** [Parametric Distributions (Bernoulli, Categorical, Gaussian, Beta, Dirichlet)](./04_parametric_distributions.md)
 - **Companion Code:** [03_expectation_variance_covariance.py](./code/03_expectation_variance_covariance.py)
+- **Prerequisites:** [Random Variables (Discrete vs. Continuous), PMF, PDF, CDF](./02_random_variables_pmf_pdf_cdf.md) · [Module 01: Linear Algebra](../01_linear_algebra/README.md), [Module 02: Multivariable Calculus](../02_multivariable_calculus/README.md)
 - **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
 
 ---
+
+> [!TIP]
+> **At a Glance (~14 min read):** This chapter covers **Expectation, Variance, Covariance & Covariance Matrices** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
 
 ## Part 1: Intuition & 101 Motivation
 
@@ -490,3 +495,7 @@ The companion Python module [03_expectation_variance_covariance.py](./code/03_ex
 2. **Uncorrelated but Non-Linear Dependent Test:** Generates $X \sim \mathcal{U}[-1, 1], Y = X^2$ and confirms $\text{Cov}(X, Y) \approx 0$ despite $R^2 = 1$.
 3. **ZCA Whitening Verification:** Computes $\Sigma^{-1/2} (X - \mu)$ on synthetic correlated data and asserts that the resulting covariance matrix is strictly the identity matrix $I$.
 4. **Kaiming vs. Xavier Variance Propagation:** Simulates a 30-layer deep network forward pass, proving that improper initialization variance causes exponential activation collapse.
+
+---
+
+**Bottom Navigation:** [← Random Variables (Discrete vs. Continuous), PMF, PDF, CDF](./02_random_variables_pmf_pdf_cdf.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Parametric Distributions (Bernoulli, Categorical, Gaussian, Beta, Dirichlet) →](./04_parametric_distributions.md)

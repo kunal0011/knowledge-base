@@ -3,13 +3,18 @@
 ---
 
 ## Pedagogical Navigation
-- **Module 02:** Multivariable Calculus & Automatic Differentiation
-- **Previous Chapter:** [Chapter 2.3: The Jacobian Matrix](./03_the_jacobian_matrix.md)
-- **Next Chapter:** [Chapter 2.5: Multivariate Chain Rule](./05_multivariate_chain_rule.md)
+- **Module 02:** [Multivariable Calculus & Automatic Differentiation](./README.md)
+- **Topic:** The Hessian Matrix & Curvature Analysis
+- **Previous Chapter:** [The Jacobian Matrix](./03_the_jacobian_matrix.md)
+- **Next Chapter:** [Multivariate Chain Rule](./05_multivariate_chain_rule.md)
 - **Companion Code:** [04_the_hessian_matrix.py](./code/04_the_hessian_matrix.py)
+- **Prerequisites:** [The Jacobian Matrix](./03_the_jacobian_matrix.md) · [Module 01: Linear Algebra](../01_linear_algebra/README.md)
 - **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
 
 ---
+
+> [!TIP]
+> **At a Glance (~14 min read):** This chapter covers **The Hessian Matrix & Curvature Analysis** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
 
 ## Part 1: Intuition & 101 Motivation
 
@@ -493,3 +498,7 @@ The companion Python module [04_the_hessian_matrix.py](./code/04_the_hessian_mat
 3. **Pearlmutter's HVP Trick Verification:** Tests exact equality between matrix multiplication $H v$ and finite-difference gradient differentiation.
 4. **Ill-Conditioned Ravine Simulation:** Proves gradient divergence when $\eta > 2/\lambda_{\max}$.
 5. **PyTorch Functional Hessian Cross-Check:** Verifies exact agreement with `torch.autograd.functional.hessian`.
+
+---
+
+**Bottom Navigation:** [← The Jacobian Matrix](./03_the_jacobian_matrix.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Multivariate Chain Rule →](./05_multivariate_chain_rule.md)

@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 12:** [Modern LLM Architectures & Engineering from Scratch](./README.md)
+- **Topic:** Parameter-Efficient Fine-Tuning: LoRA, QLoRA (NF4 Quantization) & DoRA
+- **Previous Chapter:** [Pre-Training Engineering: Chinchilla Scaling Laws, WSD Schedules & Distributed Training (FSDP/ZeRO)](./07_pretraining_and_scaling_laws.md)
+- **Next Chapter:** [Post-Training I: Supervised Instruction Fine-Tuning (SFT) & Multi-Turn Trajectory Packing](./09_instruction_tuning_sft.md)
+- **Companion Code:** [08_peft_lora_and_qlora.py](./code/08_peft_lora_and_qlora.py)
+- **Prerequisites:** [Pre-Training Engineering: Chinchilla Scaling Laws, WSD Schedules & Distributed Training (FSDP/ZeRO)](./07_pretraining_and_scaling_laws.md) · [Module 09: Transformers & LLMs](../09_transformers_and_llms/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~11 min read):** This chapter covers **Parameter-Efficient Fine-Tuning: LoRA, QLoRA (NF4 Quantization) & DoRA** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 Full parameter fine-tuning of Large Language Models has become intractable for all but the largest industrial research labs. Updating all weights of a 70-billion parameter model in 16-bit precision requires over **1.1 TB of GPU VRAM** to hold optimizer states, gradients, and activations across expensive GPU clusters. Furthermore, deploying distinct full fine-tuned checkpoints for dozens of custom client tasks requires storing hundreds of gigabytes per client.
 
@@ -32,7 +46,7 @@ This unlocks three major paradigms:
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The LoRA Architecture & Forward Formulation
 
@@ -118,7 +132,7 @@ By decoupling directional learning from magnitude scaling, DoRA mimics the optim
 
 ---
 
-## 3. Geometric & Physical Interpretation
+## Part 3: Geometric & Physical Interpretation
 
 ### 3.1 Low-Rank Subspace Projection
 In high-dimensional weight space $\mathbb{R}^{d_{\text{out}} \times d_{\text{in}}}$, full fine-tuning allows gradients to travel along all millions of dimensions.
@@ -139,7 +153,7 @@ LoRA restricts weight updates to an $r$-dimensional subspace spanned by the colu
 
 ---
 
-## 4. Real-World Analogy: The Textbook and the Sticky Notes
+## Part 4: Real-World Analogy: The Textbook and the Sticky Notes
 
 Imagine an expensive, 1,000-page medical encyclopedia ($W_0$):
 - **Full Fine-Tuning:** You hire a printing press to re-print all 1,000 pages of the encyclopedia from scratch, altering thousands of sentences ($16N$ memory footprint, high cost).
@@ -148,7 +162,7 @@ Imagine an expensive, 1,000-page medical encyclopedia ($W_0$):
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us trace a complete, cell-by-cell numerical example of:
 1. **LoRA Forward Pass on Input $x$**
@@ -246,7 +260,7 @@ $$= \begin{bmatrix} 4.0 + 2.5 \\ -2.0 - 1.5 \end{bmatrix} = \begin{bmatrix} \mat
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Memory Footprint: Full Fine-Tuning vs. LoRA vs. QLoRA
 **Problem:**
@@ -357,14 +371,14 @@ Compute the updated weight column $w_{\text{new}} = m' \frac{v + \Delta V}{\|v +
 
 ---
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 - **Hugging Face PEFT & Unsloth:** The de facto open-source infrastructure for low-rank fine-tuning. Unsloth writes custom OpenAI Triton kernels for QLoRA that bypass Python overhead, achieving $2\times$ faster training and $70\%$ less VRAM.
 - **Multi-Tenant Serving in vLLM:** Rather than loading 50 separate 70B models for 50 clients, vLLM loads a **single 4-bit base model** and dynamically swaps tiny 50MB LoRA adapter weights in GPU SRAM on a per-request basis, enabling 100x higher serving density!
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements:
 1. **Part 5 'AI by Hand' Numerical Verification:**
@@ -378,3 +392,7 @@ The accompanying Python script implements:
 
 See implementation in:
 [`12_modern_llm_architectures/code/08_peft_lora_and_qlora.py`](./code/08_peft_lora_and_qlora.py)
+
+---
+
+**Bottom Navigation:** [← Pre-Training Engineering: Chinchilla Scaling Laws, WSD Schedules & Distributed Training (FSDP/ZeRO)](./07_pretraining_and_scaling_laws.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Post-Training I: Supervised Instruction Fine-Tuning (SFT) & Multi-Turn Trajectory Packing →](./09_instruction_tuning_sft.md)

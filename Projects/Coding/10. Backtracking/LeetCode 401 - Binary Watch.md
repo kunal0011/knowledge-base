@@ -86,13 +86,15 @@ Hours LEDs (4 bits):    [8]  [4]  [2]  [1]   (Range: 0 - 11)
 Minutes LEDs (6 bits):  [32] [16] [8]  [4]  [2]  [1] (Range: 0 - 59)
 ```
 
-Example for `turnedOn = 1`:
-- Exactly 1 bit is ON across the entire watch:
-  - 1 bit in hours ($h \in \{1, 2, 4, 8\}$), 0 bits in minutes ($m = 0$):
-    $\implies$ `"1:00", "2:00", "4:00", "8:00"`
-  - 0 bits in hours ($h = 0$), 1 bit in minutes ($m \in \{1, 2, 4, 8, 16, 32\}$):
-    $\implies$ `"0:01", "0:02", "0:04", "0:08", "0:16", "0:32"`
-- Total valid outputs = $4 + 6 = 10$.
+Example for `turnedOn = 1` (LED Selection Backtracking Tree):
+```
+                  start(h=0, m=0, left=1)
+                 /                       \
+     pick Hour LED (1,2,4,8)         pick Minute LED (1,2,4,8,16,32)
+     /     |     |     \             /    |    |    |     |     \
+  "1:00" "2:00" "4:00" "8:00"    "0:01" "0:02" ... "0:16" "0:32"
+```
+(Branches with $h \ge 12$ or $m \ge 60$ are immediately pruned. Total valid outputs = $4 + 6 = 10$.)
 
 ---
 

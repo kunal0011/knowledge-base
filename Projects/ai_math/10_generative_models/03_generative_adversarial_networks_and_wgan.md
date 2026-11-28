@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 10:** [Generative Modeling (VAEs, GANs, Diffusion, Flow Matching)](./README.md)
+- **Topic:** Generative Adversarial Networks (GANs) & Wasserstein GAN
+- **Previous Chapter:** [Variational Autoencoders (VAEs) & ELBO Derivation](./02_variational_autoencoders_and_elbo.md)
+- **Next Chapter:** [Diffusion Models: DDPM, DDIM, Score-Based SDEs & Classifier-Free Guidance](./04_diffusion_models_ddpm_and_score_sdes.md)
+- **Companion Code:** [03_generative_adversarial_networks_and_wgan.py](./code/03_generative_adversarial_networks_and_wgan.py)
+- **Prerequisites:** [Variational Autoencoders (VAEs) & ELBO Derivation](./02_variational_autoencoders_and_elbo.md) · [3.7 Information Theory](../03_probability_theory/07_information_theory.md), [4.3 MLE](../04_mathematical_statistics/03_maximum_likelihood_estimation.md), [6.4 Backprop](../06_deep_learning_foundations/04_backpropagation_and_scratch_autograd.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~21 min read):** This chapter covers **Generative Adversarial Networks (GANs) & Wasserstein GAN** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 ### The Game-Theoretic Paradigm Shift
 Prior to 2014, generative modeling was dominated by explicit density estimation: maximizing $\log p_{\theta}(\mathbf{x})$ directly or via variational lower bounds ($\text{ELBO}$).
@@ -37,7 +51,7 @@ By replacing $D_{\text{JS}}$ with the **Wasserstein-1 (Earth Mover's) Distance**
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 Vanilla GAN Minimax Game
 
@@ -329,7 +343,7 @@ Notice the geometric structure: the second term subtracts the projection of the 
 
 ---
 
-## 3. Geometric & Algebraic Interpretation
+## Part 3: Geometric & Algebraic Interpretation
 
 ### Critic Vector Field as an Optimal Transport Flow
 In WGAN-GP, the gradient of the critic $\nabla_{\mathbf{x}} D(\mathbf{x})$ defines a smooth vector field in data space:
@@ -361,7 +375,7 @@ In WGAN-GP, the gradient of the critic $\nabla_{\mathbf{x}} D(\mathbf{x})$ defin
 
 ---
 
-## 4. Real-World Analogy
+## Part 4: Real-World Analogy
 
 ### The Pass/Fail Drill Sergeant vs. The Terrain Surveyor
 - **Vanilla GAN (The Pass/Fail Drill Sergeant):**
@@ -371,7 +385,7 @@ In WGAN-GP, the gradient of the critic $\nabla_{\mathbf{x}} D(\mathbf{x})$ defin
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us compute a complete WGAN-GP forward pass, gradient penalty computation, and backward gradient update with exact concrete toy numbers.
 
@@ -484,7 +498,7 @@ Every single number matches autograd to numerical precision.
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: The Parallel Lines Problem
 **Problem:** Let $p_r$ be uniform on line $x = 0, y \in [0, 1]$. Let $p_g$ be uniform on line $x = \theta, y \in [0, 1]$.
@@ -691,7 +705,7 @@ The WGAN objective provides a constant, non-saturating force pushing the generat
 
 ---
 
-## 7. Deep Learning Connection & Application
+## Part 7: Deep Learning Connection & Application
 
 ### State-of-the-Art Production Architectures
 1. **StyleGAN2 & StyleGAN3 (Karras et al., NVIDIA):**
@@ -704,7 +718,7 @@ The WGAN objective provides a constant, non-saturating force pushing the generat
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying verification script implements:
 1. Exact numerical verification of Part 5 hand arithmetic (Critic forward, GP, total loss, and parameter gradients matching autograd to $< 10^{-6}$).
@@ -714,3 +728,17 @@ The accompanying verification script implements:
 
 See implementation in:
 [`10_generative_models/code/03_generative_adversarial_networks_and_wgan.py`](./code/03_generative_adversarial_networks_and_wgan.py)
+
+---
+
+## Chapter Summary & Review Checklist
+
+- [ ] Can you explain **The Game-Theoretic Paradigm Shift** from first principles?
+- [ ] Can you explain **The Breakdown of Vanilla GANs** from first principles?
+- [ ] Can you explain **The Wasserstein Revolution (WGAN & WGAN-GP)** from first principles?
+- [ ] Can you explain **Vanilla GAN Minimax Game** from first principles?
+- [ ] Have you traced the Part 5 visual grid by hand and verified the Part 8 Python tests?
+
+---
+
+**Bottom Navigation:** [← Variational Autoencoders (VAEs) & ELBO Derivation](./02_variational_autoencoders_and_elbo.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Diffusion Models: DDPM, DDIM, Score-Based SDEs & Classifier-Free Guidance →](./04_diffusion_models_ddpm_and_score_sdes.md)

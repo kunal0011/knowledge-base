@@ -2,6 +2,20 @@
 
 ---
 
+## Pedagogical Navigation
+- **Module 07:** [Convolutional Neural Networks & Vision](./README.md)
+- **Topic:** The Convolution Operation (Strides, Padding, Dilation, Receptive Field)
+- **Previous Chapter:** [Normalization Techniques (BatchNorm, LayerNorm, RMSNorm)](../06_deep_learning_foundations/08_normalization_techniques.md)
+- **Next Chapter:** [Backpropagation Through Convolutions and Pooling Layers](./02_backpropagation_through_convolutions_and_pooling.md)
+- **Companion Code:** [01_convolution_operation_and_receptive_field.py](./code/01_convolution_operation_and_receptive_field.py)
+- **Prerequisites:** [Module 06: Deep Learning Foundations](../06_deep_learning_foundations/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~21 min read):** This chapter covers **The Convolution Operation (Strides, Padding, Dilation, Receptive Field)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
 ## Part 1: Intuition & 101 Motivation
 
 In Module 6, we studied dense Multilayer Perceptrons (MLPs). While MLPs are universal function approximators, applying them directly to images, audio spectrograms, and spatial video data results in immediate computational and architectural failure:
@@ -725,3 +739,7 @@ Below is the verified, standalone test suite `07_convolutional_networks/code/01_
 4. Recursive analytical Receptive Field calculator verifying VGG network theoretical numbers.
 
 Save the code and run it directly in Python 3.
+
+---
+
+**Bottom Navigation:** [← Normalization Techniques (BatchNorm, LayerNorm, RMSNorm)](../06_deep_learning_foundations/08_normalization_techniques.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Backpropagation Through Convolutions and Pooling Layers →](./02_backpropagation_through_convolutions_and_pooling.md)

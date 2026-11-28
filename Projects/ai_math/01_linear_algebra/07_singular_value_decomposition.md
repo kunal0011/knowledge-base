@@ -2,6 +2,20 @@
 
 ---
 
+## Pedagogical Navigation
+- **Module 01:** [Linear Algebra for Machine Learning](./README.md)
+- **Topic:** Singular Value Decomposition (SVD)
+- **Previous Chapter:** [Eigendecomposition & Spectral Theory](./06_eigendecomposition_and_spectral_theory.md)
+- **Next Chapter:** [Quadratic Forms & Positive Semi-Definite (PSD) Matrices](./08_quadratic_forms_and_psd.md)
+- **Companion Code:** [07_singular_value_decomposition.py](./code/07_singular_value_decomposition.py)
+- **Prerequisites:** [Eigendecomposition & Spectral Theory](./06_eigendecomposition_and_spectral_theory.md) · High-school algebra & coordinate geometry
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~13 min read):** This chapter covers **Singular Value Decomposition (SVD)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
 ## Part 1: Intuition & 101 Motivation
 
 In Chapter 1.6, we learned that square symmetric matrices can be diagonalized into their eigenvalues and eigenvectors ($A = Q \Lambda Q^T$).
@@ -451,3 +465,7 @@ The accompanying Python script [`code/07_singular_value_decomposition.py`](./cod
 - [x] What does the Eckart-Young-Mirsky Theorem prove about truncated SVD?
 - [x] What are the 4 defining Penrose conditions for the pseudoinverse $A^+$?
 - [x] How is SVD used to compress a 16M parameter transformer layer into a 500K parameter bottleneck with $<3\%$ loss?
+
+---
+
+**Bottom Navigation:** [← Eigendecomposition & Spectral Theory](./06_eigendecomposition_and_spectral_theory.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Quadratic Forms & Positive Semi-Definite (PSD) Matrices →](./08_quadratic_forms_and_psd.md)

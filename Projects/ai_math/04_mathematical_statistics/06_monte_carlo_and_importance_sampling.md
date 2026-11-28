@@ -2,6 +2,20 @@
 
 ---
 
+## Pedagogical Navigation
+- **Module 04:** [Mathematical Statistics & Estimation](./README.md)
+- **Topic:** Monte Carlo Methods & Importance Sampling
+- **Previous Chapter:** [The Bias-Variance Decomposition (Mathematical Derivation)](./05_bias_variance_decomposition.md)
+- **Next Chapter:** [Convex Sets, Convex Functions & Jensen's Inequality](../05_optimization/01_convexity_and_jensens_inequality.md)
+- **Companion Code:** [06_monte_carlo_and_importance_sampling.py](./code/06_monte_carlo_and_importance_sampling.py)
+- **Prerequisites:** [The Bias-Variance Decomposition (Mathematical Derivation)](./05_bias_variance_decomposition.md) · [Module 03: Probability Theory](../03_probability_theory/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~15 min read):** This chapter covers **Monte Carlo Methods & Importance Sampling** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
 ## Part 1: Intuition & 101 Motivation
 
 In deep learning and modern Bayesian inference, we are constantly faced with intractable high-dimensional integrals:
@@ -502,3 +516,7 @@ The companion Python module [06_monte_carlo_and_importance_sampling.py](./code/0
 2. **Rare-Event Tail Expectation Monte Carlo Test:** Runs 100,000 trials comparing Crude MC against Importance Sampling, demonstrating a $50\times$ variance reduction under Importance Sampling.
 3. **Monte Carlo Estimation of $\pi$:** Simulates $N = 1{,}000{,}000$ uniform 2D points to confirm $\mathcal{O}(1/\sqrt{N})$ error decay toward $\pi$.
 4. **PPO Clipped Importance Sampling Surrogate:** Implements the PPO clipped loss objective in PyTorch, showing how clipping stabilizes gradient variance when policies diverge.
+
+---
+
+**Bottom Navigation:** [← The Bias-Variance Decomposition (Mathematical Derivation)](./05_bias_variance_decomposition.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Convex Sets, Convex Functions & Jensen's Inequality →](../05_optimization/01_convexity_and_jensens_inequality.md)

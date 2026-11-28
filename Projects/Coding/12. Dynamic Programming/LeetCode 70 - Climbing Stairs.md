@@ -99,6 +99,12 @@ i = 5:
 Total unique ways for n = 5: 8.
 ```
 
+Bottom-Up DP Table (`dp[i] = dp[i-1] + dp[i-2]`):
+
+| Step `i` | `0` | `1` | `2` | `3` | `4` | `5` |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **`dp[i]`** | `1` | `1` | `2` | `3` | `5` | **`8`** |
+
 ---
 
 ### Solved Examples with Multiple Inputs

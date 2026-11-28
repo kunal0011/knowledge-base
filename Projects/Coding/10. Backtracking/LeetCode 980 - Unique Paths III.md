@@ -104,15 +104,13 @@ Let `grid` =
 - Empty cells (`0`): 9 cells.
 - Total steps required before reaching `2` = $9 + 1 = 10$.
 
+Backtracking Search Tree from `(0,0)` (`rem = 10`):
 ```
-Path 1:
-(0,0) -> (0,1) -> (0,2) -> (0,3)
-                         |
-(1,0) <- (1,1) <- (1,2) <- (1,3)
-  |
-(2,0) -> (2,1) -> (2,2) [End!]
-Step count = 10 == required. All 9 empty cells visited!
-Valid Path Count: +1
+dfs(0,0, rem=10)
+├── (1,0) rem=9 -> (2,0) -> (2,1) -> (2,2)=='2' (rem=6 > 0) [PRUNED]
+└── (0,1) rem=9 -> (0,2) -> (0,3) -> (1,3) -> (1,2)
+                                      ├── (2,2)=='2' (rem=4 > 0) [PRUNED]
+                                      └── (1,1) -> (1,0) -> (2,0) -> (2,1) -> (2,2)=='2' (rem=0) [VALID +1!]
 ```
 
 Any path that wanders into `2` prematurely (e.g. `(0,0) -> (1,0) -> (2,0) -> (2,1) -> (2,2)`) arrives with `remaining > 0` and is rejected!

@@ -2,6 +2,20 @@
 
 ---
 
+## Pedagogical Navigation
+- **Module 04:** [Mathematical Statistics & Estimation](./README.md)
+- **Topic:** Statistical Inference Foundations & Sampling
+- **Previous Chapter:** [Information Theory (Entropy, Cross-Entropy, KL Divergence, Mutual Information)](../03_probability_theory/07_information_theory.md)
+- **Next Chapter:** [Properties of Estimators (Bias, Variance, Consistency, Cramér-Rao)](./02_properties_of_estimators.md)
+- **Companion Code:** [01_statistical_inference_and_sampling.py](./code/01_statistical_inference_and_sampling.py)
+- **Prerequisites:** [Module 03: Probability Theory](../03_probability_theory/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~14 min read):** This chapter covers **Statistical Inference Foundations & Sampling** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
 ## Part 1: Intuition & 101 Motivation
 
 What is the fundamental divide between **Probability Theory** and **Mathematical Statistics**?
@@ -459,3 +473,7 @@ The companion Python module [01_statistical_inference_and_sampling.py](./code/01
 3. **Cochran's Theorem Independence Test:** Numerically verifies the statistical independence between $\bar{X}$ and $S^2$ for Gaussian vs. non-Gaussian samples.
 4. **Glivenko-Cantelli EDF Convergence:** Tracks Kolmogorov-Smirnov supremum distance $\|\hat{F}_N - F\|_\infty$ decaying to zero as $N \to 100{,}000$.
 5. **Coverage Probability of Student's $t$ Intervals:** Confirms that 95% confidence intervals achieve exact $0.950$ empirical coverage under repeated Gaussian sampling.
+
+---
+
+**Bottom Navigation:** [← Information Theory (Entropy, Cross-Entropy, KL Divergence, Mutual Information)](../03_probability_theory/07_information_theory.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Properties of Estimators (Bias, Variance, Consistency, Cramér-Rao) →](./02_properties_of_estimators.md)

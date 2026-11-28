@@ -2,7 +2,20 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 09:** [Transformers, Large Language Models & Alignment](./README.md)
+- **Topic:** Pre-training Objectives & Compute-Optimal Scaling Laws (Chinchilla)
+- **Previous Chapter:** [Modern Efficiency (MQA, GQA, FlashAttention, MoE, KV-Cache)](./04_modern_efficiency.md)
+- **Next Chapter:** [Alignment & Post-Training (SFT, RLHF with PPO, DPO)](./06_alignment_sft_rlhf_dpo.md)
+- **Prerequisites:** [Modern Efficiency (MQA, GQA, FlashAttention, MoE, KV-Cache)](./04_modern_efficiency.md) · [1.2 Vector Norms](../01_linear_algebra/02_vector_norms_and_metrics.md), [6.4 Backprop](../06_deep_learning_foundations/04_backpropagation_and_scratch_autograd.md), [8.4 Seq2Seq & Attention](../08_recurrent_networks/04_seq2seq_and_attention.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~17 min read):** This chapter covers **Pre-training Objectives & Compute-Optimal Scaling Laws (Chinchilla)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 Prior to 2020, training deep neural networks was widely viewed as an empirical art—dominated by trial-and-error hyperparameter tuning, mysterious loss spikes, and architectural tinkering.
 
@@ -32,7 +45,7 @@ Given a fixed budget of compute FLOPs, doubling model size requires doubling the
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The Pre-training Objectives
 
@@ -227,7 +240,7 @@ Let the average per-token prediction error probability be $\epsilon(C) = 1 - e^{
 
 ---
 
-## 3. Geometric & Algebraic Interpretation
+## Part 3: Geometric & Algebraic Interpretation
 
 ### Iso-FLOP Curves on the Loss Surface
 
@@ -254,7 +267,7 @@ In the $(\log N, \log D)$ coordinate plane:
 
 ---
 
-## 4. Real-World Analogy
+## Part 4: Real-World Analogy
 
 ### The Star Student vs. The Library of Books
 - **Kaplan Paradigm (The Undertrained Prodigy):**
@@ -265,7 +278,7 @@ In the $(\log N, \log D)$ coordinate plane:
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us verify the Chinchilla loss equation and optimal allocation with concrete hand arithmetic.
 
@@ -349,7 +362,7 @@ Under the exact same compute budget, the balanced allocation achieves a massive 
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Compute-Optimal vs. Inference-Optimal Training (The LLaMA Philosophy)
 
@@ -565,7 +578,7 @@ This provides a complete end-to-end mathematical model connecting algorithmic sc
 
 ---
 
-## 7. Deep Learning Connection & Application
+## Part 7: Deep Learning Connection & Application
 
 ### Real-World Training Cluster Engineering
 When training frontier models across clusters of 16,384 NVIDIA H100 GPUs:
@@ -578,7 +591,7 @@ When training frontier models across clusters of 16,384 NVIDIA H100 GPUs:
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying verification script implements:
 1. `ChinchillaScalingLaw`: Mathematical solver computing optimal $N^*(C)$ and $D^*(C)$ using Lagrange multipliers.
@@ -588,3 +601,17 @@ The accompanying verification script implements:
 
 See implementation in:
 [`09_transformers_and_llms/code/05_scaling_laws_and_chinchilla.py`](./code/05_scaling_laws_and_chinchilla.py)
+
+---
+
+## Chapter Summary & Review Checklist
+
+- [ ] Can you explain **The Central Insight:** from first principles?
+- [ ] Can you explain **The Pre-training Objectives** from first principles?
+- [ ] Can you explain **Derivation of the $6ND$ Training FLOPs Rule** from first principles?
+- [ ] Can you explain **The Chinchilla Parametric Loss Formulation** from first principles?
+- [ ] Have you traced the Part 5 visual grid by hand and verified the Part 8 Python tests?
+
+---
+
+**Bottom Navigation:** [← Modern Efficiency (MQA, GQA, FlashAttention, MoE, KV-Cache)](./04_modern_efficiency.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Alignment & Post-Training (SFT, RLHF with PPO, DPO) →](./06_alignment_sft_rlhf_dpo.md)

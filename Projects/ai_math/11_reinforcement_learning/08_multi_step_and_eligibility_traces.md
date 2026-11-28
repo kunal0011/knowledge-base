@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 11:** [Reinforcement Learning: Foundations to Frontier Reasoning](./README.md)
+- **Topic:** Module 11.8: Multi-Step Bootstrapping & Eligibility Traces: TD(λ)
+- **Previous Chapter:** [Module 11.7: On-Policy vs. Off-Policy Control: SARSA, Q-Learning & Expected SARSA](./07_sarsa_and_q_learning.md)
+- **Next Chapter:** [Module 11.9: Function Approximation & The Deadly Triad](./09_function_approximation_and_deadly_triad.md)
+- **Companion Code:** [08_multi_step_and_eligibility_traces.py](./code/08_multi_step_and_eligibility_traces.py)
+- **Prerequisites:** [Module 11.7: On-Policy vs. Off-Policy Control: SARSA, Q-Learning & Expected SARSA](./07_sarsa_and_q_learning.md) · [3.1 Probability](../03_probability_theory/01_probability_foundations_and_bayes.md), [3.3 Expectation](../03_probability_theory/03_expectation_variance_covariance.md), [5.4 First-Order Optimization](../05_optimization/04_first_order_algorithms.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~21 min read):** This chapter covers **Module 11.8: Multi-Step Bootstrapping & Eligibility Traces: TD(λ)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 In the previous chapters, we encountered two polar extremes of reinforcement learning prediction:
 - **TD(0) (1-step bootstrapping):** Updates values based solely on the very next reward and immediate successor state estimate: $R_{t+1} + \gamma V(S_{t+1})$. Extremely low variance, but propagates reward information backward only one step per episode.
@@ -34,7 +48,7 @@ Furthermore, **TD($\lambda$)** unifies all $n$-step returns simultaneously by ta
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The $n$-Step Return
 
@@ -340,7 +354,7 @@ This guarantees that $\mathbf{w}_T = \mathbf{w}_T^{\text{true}}$ exactly at ever
 
 ---
 
-## 3. Geometric & Physical Interpretation: The Decaying Capacitor
+## Part 3: Geometric & Physical Interpretation: The Decaying Capacitor
 
 Think of the eligibility trace $e(s)$ as the **electrostatic charge stored in a leaky capacitor**:
 - Every time state $s$ is visited, a voltage pulse adds $+1$ charge to capacitor $e(s)$.
@@ -360,7 +374,7 @@ Think of the eligibility trace $e(s)$ as the **electrostatic charge stored in a 
 
 ---
 
-## 4. Real-World Analogy: The Restaurant Sickness Problem
+## Part 4: Real-World Analogy: The Restaurant Sickness Problem
 
 Imagine you spend an evening visiting three establishments:
 1. At 6:00 PM, you have an appetizer at a Seafood Bar ($S_1$).
@@ -378,7 +392,7 @@ How should you assign blame (credit assignment)?
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 ### 5.1 Problem Setup: 2-Step Episodic Walk
 Let us trace a 2-step episode through a 2-state MDP:
@@ -481,7 +495,7 @@ The Forward theoretical view and Backward causal eligibility trace view produce 
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Replacing Traces vs. Accumulating Traces on Looping States
 **Problem:**
@@ -710,7 +724,7 @@ Using the recurrence $\hat{A}_t^{\text{GAE}} = \delta_t^V + \gamma \lambda \hat{
 
 ---
 
-## 7. Deep Learning Connection & Application
+## Part 7: Deep Learning Connection & Application
 
 ### 1. Generalized Advantage Estimation (GAE - Schulman et al., ICLR 2016)
 In modern policy gradient algorithms (PPO, TRPO), the advantage estimator $\hat{A}_t^{\text{GAE}(\gamma, \lambda)}$ is nothing other than **TD($\lambda$) applied to advantage residuals**:
@@ -724,7 +738,7 @@ was one of the single most effective components of Rainbow, dramatically speedin
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements:
 1. Exact numerical verification of the Part 5 hand calculations:
@@ -734,3 +748,17 @@ The accompanying Python script implements:
 
 See implementation in:
 [`11_reinforcement_learning/code/08_multi_step_and_eligibility_traces.py`](./code/08_multi_step_and_eligibility_traces.py)
+
+---
+
+## Chapter Summary & Review Checklist
+
+- [ ] Can you explain **The $n$-Step Return** from first principles?
+- [ ] Can you explain **The Forward View of TD($\lambda$): The $\lambda$-Return** from first principles?
+- [ ] Can you explain **The Backward View of TD($\lambda$): Eligibility Traces** from first principles?
+- [ ] Can you explain **The Fundamental Equivalence Theorem** from first principles?
+- [ ] Have you traced the Part 5 visual grid by hand and verified the Part 8 Python tests?
+
+---
+
+**Bottom Navigation:** [← Module 11.7: On-Policy vs. Off-Policy Control: SARSA, Q-Learning & Expected SARSA](./07_sarsa_and_q_learning.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Module 11.9: Function Approximation & The Deadly Triad →](./09_function_approximation_and_deadly_triad.md)

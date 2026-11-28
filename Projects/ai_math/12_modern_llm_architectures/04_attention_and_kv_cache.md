@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 12:** [Modern LLM Architectures & Engineering from Scratch](./README.md)
+- **Topic:** Attention Evolution: MHA, MQA, Grouped-Query Attention (GQA) & The KV Cache
+- **Previous Chapter:** [Advanced Positional Encodings: RoPE, YaRN & NTK-Aware Scaling](./03_rope_and_long_context.md)
+- **Next Chapter:** [Memory & Hardware Efficiency: FlashAttention-1/2/3 & Online Softmax](./05_flash_attention_online_softmax.md)
+- **Companion Code:** [04_attention_and_kv_cache.py](./code/04_attention_and_kv_cache.py)
+- **Prerequisites:** [Advanced Positional Encodings: RoPE, YaRN & NTK-Aware Scaling](./03_rope_and_long_context.md) · [Module 09: Transformers & LLMs](../09_transformers_and_llms/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~11 min read):** This chapter covers **Attention Evolution: MHA, MQA, Grouped-Query Attention (GQA) & The KV Cache** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 When training a Large Language Model, all tokens in an input sequence are processed simultaneously in a single massive parallel forward pass. In training, high-throughput matrix multiplications ($Q K^T$) fully saturate the compute capabilities of modern GPUs (**compute-bound**).
 
@@ -37,7 +51,7 @@ Enter **Grouped-Query Attention (GQA)** (Ainslie et al., 2023):
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The Attention Architectural Spectrum
 
@@ -130,7 +144,7 @@ where:
 
 ---
 
-## 3. Geometric & Physical Interpretation
+## Part 3: Geometric & Physical Interpretation
 
 ### 3.1 The Roofline Model: Arithmetic Intensity
 In computer architecture, the **Arithmetic Intensity** is the ratio of compute operations to memory bytes transferred:
@@ -152,7 +166,7 @@ Performance (TFLOPs)
 
 ---
 
-## 4. Real-World Analogy: The Corporate Legal Department
+## Part 4: Real-World Analogy: The Corporate Legal Department
 
 Consider a major corporation with 32 senior attorneys (Query Heads):
 - **Multi-Head Attention (MHA):** Every single attorney hires a personal research paralegal (32 Key/Value heads). The law firm must maintain 32 duplicate filing cabinets (huge KV cache storage).
@@ -161,7 +175,7 @@ Consider a major corporation with 32 senior attorneys (Query Heads):
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us trace the complete numerical mechanics of a **Grouped-Query Attention (GQA)** computation by hand on a concrete 4-Query, 2-KV system.
 
@@ -257,7 +271,7 @@ $$\text{Out}_{\text{concat}} = [\text{Out}_0, \text{Out}_1, \text{Out}_2, \text{
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Memory Footprint of 70B Model KV Cache
 **Problem:**
@@ -357,14 +371,14 @@ Compute the unmasked attention output vector for both tokens.
 
 ---
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 - **LLaMA 3 (8B and 70B):** Both models standardize on $H_{kv} = 8$ heads, allowing LLaMA 3 to handle 128k context lengths during serving without out-of-memory crashes.
 - **DeepSeek-V2 / V3 Multi-Head Latent Attention (MLA):** DeepSeek took GQA to its theoretical frontier: instead of grouping heads, MLA compresses the entire Key and Value vectors into a low-dimensional latent vector $c_{kv} \in \mathbb{R}^{512}$ via low-rank matrix projection, slashing the KV cache by an astonishing **$93\%$** compared to standard MHA!
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements:
 1. **Part 5 'AI by Hand' Numerical Verification:**
@@ -378,3 +392,7 @@ The accompanying Python script implements:
 
 See implementation in:
 [`12_modern_llm_architectures/code/04_attention_and_kv_cache.py`](./code/04_attention_and_kv_cache.py)
+
+---
+
+**Bottom Navigation:** [← Advanced Positional Encodings: RoPE, YaRN & NTK-Aware Scaling](./03_rope_and_long_context.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Memory & Hardware Efficiency: FlashAttention-1/2/3 & Online Softmax →](./05_flash_attention_online_softmax.md)

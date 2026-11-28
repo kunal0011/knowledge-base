@@ -115,6 +115,14 @@ Day 5: price = 4
 Final Answer: max_profit = 5 (Buy at 1 on Day 1, Sell at 6 on Day 4).
 ```
 
+Bottom-Up DP State Table:
+
+| Day `i` | `0` | `1` | `2` | `3` | `4` | `5` |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **`price`** | `7` | `1` | `5` | `3` | `6` | `4` |
+| **`min_price`** | `7` | `1` | `1` | `1` | `1` | `1` |
+| **`dp[i]` (`max_profit`)** | `0` | `0` | `4` | `4` | **`5`** | **`5`** |
+
 ---
 
 ### Solved Examples with Multiple Inputs

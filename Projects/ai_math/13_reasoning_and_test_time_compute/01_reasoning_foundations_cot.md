@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 13:** [Frontier Reasoning & Inference-Time Compute from Scratch](./README.md)
+- **Topic:** Foundations of LLM Reasoning: System 1 vs. System 2 & Chain-of-Thought Dynamics
+- **Previous Chapter:** [Multimodal Vision-Language Architectures (Vision Encoders, Cross-Attention & Linear Projections)](../12_modern_llm_architectures/12_multimodal_vision_language.md)
+- **Next Chapter:** [Rationale Bootstrapping: The Self-Taught Reasoner (STaR) & Quiet-STaR](./02_rationale_bootstrapping_star.md)
+- **Companion Code:** [01_reasoning_foundations_cot.py](./code/01_reasoning_foundations_cot.py)
+- **Prerequisites:** [9.6 Alignment](../09_transformers_and_llms/06_alignment_sft_rlhf_dpo.md), [11.23 MCTS](../11_reinforcement_learning/23_mcts_and_alphazero.md), [11.28 GRPO](../11_reinforcement_learning/28_grpo_deepseek_r1.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~23 min read):** This chapter covers **Foundations of LLM Reasoning: System 1 vs. System 2 & Chain-of-Thought Dynamics** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 In cognitive psychology, Daniel Kahneman's dual-process theory (*Thinking, Fast and Slow*, 2011) bifurcates human thought into two distinct cognitive regimes:
 - **System 1 (Fast Thinking):** Instinctive, associative, subconscious, and computationally instantaneous. Examples include identifying that a silhouette is a cat, ducking when an object flies toward you, reading text on a highway billboard, or reflexively stating that $2 + 2 = 4$.
@@ -53,7 +67,7 @@ prior to generating the final conclusion $y$, the model externalizes its memory 
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The Computational Complexity Limits of Direct Prediction (System 1)
 
@@ -364,7 +378,7 @@ Even if $p = 0.20$, if errors scatter across $C = 100$ distinct incorrect answer
 
 ---
 
-## 3. Geometric & Physical Interpretation
+## Part 3: Geometric & Physical Interpretation
 
 ### 3.1 Geodesics in Non-Convex Semantic Energy Landscapes
 
@@ -401,7 +415,7 @@ $$V(h) = -\ln P(y \mid h)$$
 
 ---
 
-## 4. Real-World Analogy: Mental Math Prodigy vs. The Legal Pad
+## Part 4: Real-World Analogy: Mental Math Prodigy vs. The Legal Pad
 
 To understand why Chain-of-Thought is an absolute structural necessity rather than a prompting trick, consider the biological limitations of the human brain:
 
@@ -427,7 +441,7 @@ The legal pad does not make your brain smarter; it **externalizes working memory
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us execute a complete, cell-by-cell numerical walkthrough of:
 1. **Direct System 1 Error (Greedy Failure on Logic Puzzle)**
@@ -548,7 +562,7 @@ Direct System 1 (No CoT)    │    —     │       —       │       —    
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Parity Problem Complexity & The Scratchpad Mechanism
 **Problem:**
@@ -721,7 +735,7 @@ Compute:
 
 ---
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 ### 1. OpenAI o1, o3, and the Third Scaling Law (2024–2025)
 In September 2024, OpenAI announced **o1** (code-named "Strawberry"), establishing that **inference-time compute is a third orthogonal scaling axis** alongside pre-training compute and dataset size.
@@ -741,7 +755,7 @@ Anthropic introduced **Claude 3.7 Sonnet**, the first frontier hybrid model allo
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements and formally verifies all mathematical concepts developed in this chapter:
 
@@ -782,3 +796,7 @@ All tests in Chapter 13.1 passed successfully!
 
 Accompanying code file:
 [`13_reasoning_and_test_time_compute/code/01_reasoning_foundations_cot.py`](./code/01_reasoning_foundations_cot.py)
+
+---
+
+**Bottom Navigation:** [← Multimodal Vision-Language Architectures (Vision Encoders, Cross-Attention & Linear Projections)](../12_modern_llm_architectures/12_multimodal_vision_language.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Rationale Bootstrapping: The Self-Taught Reasoner (STaR) & Quiet-STaR →](./02_rationale_bootstrapping_star.md)

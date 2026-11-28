@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 12:** [Modern LLM Architectures & Engineering from Scratch](./README.md)
+- **Topic:** Post-Training II: Direct Preference Alignment (DPO, ORPO & SimPO)
+- **Previous Chapter:** [Post-Training I: Supervised Instruction Fine-Tuning (SFT) & Multi-Turn Trajectory Packing](./09_instruction_tuning_sft.md)
+- **Next Chapter:** [Diffusion Transformers (DiT): Replacing UNet with Transformers for Generative Modeling](./11_diffusion_transformers_dit.md)
+- **Companion Code:** [10_preference_alignment_dpo.py](./code/10_preference_alignment_dpo.py)
+- **Prerequisites:** [Post-Training I: Supervised Instruction Fine-Tuning (SFT) & Multi-Turn Trajectory Packing](./09_instruction_tuning_sft.md) · [Module 09: Transformers & LLMs](../09_transformers_and_llms/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~11 min read):** This chapter covers **Post-Training II: Direct Preference Alignment (DPO, ORPO & SimPO)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 Supervised Fine-Tuning (SFT) teaches an LLM conversational grammar, tool usage, and prompt formats. However, SFT alone is fundamentally inadequate for aligning models with human values, safety criteria, and nuanced reasoning quality. Because standard cross-entropy loss treats all tokens equally, it cannot penalize a subtle hallucination or reward a concise, elegant answer over a verbose, rambling one.
 
@@ -35,7 +49,7 @@ Subsequent breakthroughs further refined this paradigm:
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The Bradley-Terry Preference Model
 
@@ -113,7 +127,7 @@ $$\mathcal{L}_{\text{SimPO}}(\theta) = - \mathbb{E}_{(x, y_w, y_l)} \left[ \log 
 
 ---
 
-## 3. Geometric & Physical Interpretation
+## Part 3: Geometric & Physical Interpretation
 
 ### 3.1 Force Balance in Policy Space
 In the geometry of probability simplexes, DPO acts as an **electrostatic dipole**:
@@ -135,7 +149,7 @@ In the geometry of probability simplexes, DPO acts as an **electrostatic dipole*
 
 ---
 
-## 4. Real-World Analogy: The Restaurant Critic vs. The Diners
+## Part 4: Real-World Analogy: The Restaurant Critic vs. The Diners
 
 - **PPO / Traditional RLHF:**
   A restaurant hires a famous food critic (Reward Model). The chef cooks dishes, the critic writes an essay scoring the dish, and a consulting firm uses complex statistical regression (PPO Actor-Critic) to tell the cooks how to tweak the oven temperature. The process is expensive, chaotic, and the chef often exploits the critic's bias (e.g., drowning dishes in butter for high scores).
@@ -144,7 +158,7 @@ In the geometry of probability simplexes, DPO acts as an **electrostatic dipole*
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us execute a complete, cell-by-cell numerical trace of:
 1. **Winning vs. Losing Log-Probability Ratios**
@@ -255,7 +269,7 @@ SimPO uses length normalization ($|y_w| = 2, |y_l| = 4$) and target margin $\gam
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Resolving the DPO Verbosity Exploit with Length Normalization
 **Problem:**
@@ -364,14 +378,14 @@ A higher $\beta$ creates a much sharper preference signal, yielding a lower loss
 
 ---
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 - **TRL (Transformer Reinforcement Learning) `DPOTrainer`:** The standard implementation in the Hugging Face ecosystem, used to train Zephyr-7B, Starling-LM, and open frontier models.
 - **LLaMA-3 Alignment Pipeline:** Meta's LLaMA-3 technical report documented an iterative post-training pipeline combining multiple rounds of DPO with rejection sampling and online preference updates, completely eliminating PPO actor-critic instability.
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements:
 1. **Part 5 'AI by Hand' Numerical Verification:**
@@ -386,3 +400,7 @@ The accompanying Python script implements:
 
 See implementation in:
 [`12_modern_llm_architectures/code/10_preference_alignment_dpo.py`](./code/10_preference_alignment_dpo.py)
+
+---
+
+**Bottom Navigation:** [← Post-Training I: Supervised Instruction Fine-Tuning (SFT) & Multi-Turn Trajectory Packing](./09_instruction_tuning_sft.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Diffusion Transformers (DiT): Replacing UNet with Transformers for Generative Modeling →](./11_diffusion_transformers_dit.md)

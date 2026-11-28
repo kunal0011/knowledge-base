@@ -190,6 +190,8 @@ class Solution:
 
 ##### Optimal Binary Search Approach ($\mathcal{O}(n \log(\text{Range}))$ Time, $\mathcal{O}(1)$ Space)
 ```python
+from typing import List
+
 class SolutionBinarySearch:
     def kthSmallest(self, matrix: List[List[int]], k: int) -> int:
         n = len(matrix)

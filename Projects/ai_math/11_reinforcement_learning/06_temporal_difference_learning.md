@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 11:** [Reinforcement Learning: Foundations to Frontier Reasoning](./README.md)
+- **Topic:** Module 11.6: Temporal-Difference Learning (TD(0))
+- **Previous Chapter:** [Monte Carlo Methods for Prediction and Control](./05_monte_carlo_methods.md)
+- **Next Chapter:** [Module 11.7: On-Policy vs. Off-Policy Control: SARSA, Q-Learning & Expected SARSA](./07_sarsa_and_q_learning.md)
+- **Companion Code:** [06_temporal_difference_learning.py](./code/06_temporal_difference_learning.py)
+- **Prerequisites:** [Monte Carlo Methods for Prediction and Control](./05_monte_carlo_methods.md) · [3.1 Probability](../03_probability_theory/01_probability_foundations_and_bayes.md), [3.3 Expectation](../03_probability_theory/03_expectation_variance_covariance.md), [5.4 First-Order Optimization](../05_optimization/04_first_order_algorithms.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~18 min read):** This chapter covers **Module 11.6: Temporal-Difference Learning (TD(0))** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 In the previous chapter on Monte Carlo (MC) methods, an agent had to wait until an entire episode terminated before calculating the cumulative return $G_t$ and updating its state-value estimate $V(S_t)$. While MC requires no model of transition probabilities $\mathcal{P}$, it suffers from two major limitations:
 1. **High Variance:** Return $G_t = \sum_{k=0}^\infty \gamma^k R_{t+k+1}$ aggregates stochastic rewards and state transitions across an entire horizon, compounding stochastic noise.
@@ -36,7 +50,7 @@ In the previous chapter on Monte Carlo (MC) methods, an agent had to wait until 
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The One-Step TD Update and The TD Error
 
@@ -276,7 +290,7 @@ $$\mathbf{V}_{\text{batch TD}} = (\mathbf{I} - \gamma \hat{\mathbf{P}})^{-1} \ha
 
 ---
 
-## 3. Geometric & Physical Interpretation
+## Part 3: Geometric & Physical Interpretation
 
 ### 3.1 Projection in State-Value Function Space
 
@@ -304,7 +318,7 @@ In the $|\mathcal{S}|$-dimensional Euclidean space of value functions $\mathbb{R
 
 ---
 
-## 4. Real-World Analogy: Commute Time Prediction
+## Part 4: Real-World Analogy: Commute Time Prediction
 
 Imagine you are driving home from work. You want to estimate your total commute time:
 - **Monte Carlo Approach:** You leave your office at 5:00 PM. You get stuck in sudden highway traffic, then hit construction, and finally arrive home at 5:50 PM (50 minutes). You record a single data point: "Leaving office = 50 min". You cannot update your estimate when you see the traffic jam at 5:15 PM; you must wait until you park in your driveway.
@@ -317,7 +331,7 @@ Imagine you are driving home from work. You want to estimate your total commute 
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 ### 5.1 Problem Setup: 3-State Chain
 We consider a deterministic 3-state chain MDP:
@@ -431,7 +445,7 @@ Reward information propagates backward **one step per episode**!
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: The Classic "AB Example" (Sutton Example 6.4)
 **Problem:**
@@ -595,7 +609,7 @@ In deep reinforcement learning, high-variance targets require millions of enviro
 
 ---
 
-## 7. Deep Learning Connection & Application
+## Part 7: Deep Learning Connection & Application
 
 ### 1. Critic Baselines in Actor-Critic (A2C & PPO)
 In modern deep actor-critic methods, the critic neural network $V_\phi(s)$ is trained using the TD error loss:
@@ -610,7 +624,7 @@ where the target uses a periodic "frozen" target network $\theta^-$ to stabilize
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script verifies:
 1. Exact numerical reproduction of Part 5 hand calculations over Episodes 1, 2, and 3 ($V(S_3)=5.0, V(S_2)=2.25, V(S_1)=1.0125$).
@@ -619,3 +633,17 @@ The accompanying Python script verifies:
 
 See implementation in:
 [`11_reinforcement_learning/code/06_temporal_difference_learning.py`](./code/06_temporal_difference_learning.py)
+
+---
+
+## Chapter Summary & Review Checklist
+
+- [ ] Can you explain **The One-Step TD Update and The TD Error** from first principles?
+- [ ] Can you explain **Mathematical Expectation & Bellman Operator Relation** from first principles?
+- [ ] Can you explain **Stochastic Approximation & Robbins-Monro Convergence** from first principles?
+- [ ] Can you explain **Batch TD(0) vs. Batch Monte Carlo: The Certainty-Equivalence Distinction** from first principles?
+- [ ] Have you traced the Part 5 visual grid by hand and verified the Part 8 Python tests?
+
+---
+
+**Bottom Navigation:** [← Monte Carlo Methods for Prediction and Control](./05_monte_carlo_methods.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Module 11.7: On-Policy vs. Off-Policy Control: SARSA, Q-Learning & Expected SARSA →](./07_sarsa_and_q_learning.md)

@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 11:** [Reinforcement Learning: Foundations to Frontier Reasoning](./README.md)
+- **Topic:** Monte Carlo Tree Search (MCTS) & AlphaZero
+- **Previous Chapter:** [Trajectory Optimization & Model Predictive Control (MPC)](./22_trajectory_optimization_and_mpc.md)
+- **Next Chapter:** [World Models & Dreamer (Latent Dynamics & Imagination)](./24_world_models_and_dreamer.md)
+- **Companion Code:** [23_mcts_and_alphazero.py](./code/23_mcts_and_alphazero.py)
+- **Prerequisites:** [Trajectory Optimization & Model Predictive Control (MPC)](./22_trajectory_optimization_and_mpc.md) · [3.1 Probability](../03_probability_theory/01_probability_foundations_and_bayes.md), [3.3 Expectation](../03_probability_theory/03_expectation_variance_covariance.md), [5.4 First-Order Optimization](../05_optimization/04_first_order_algorithms.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~28 min read):** This chapter covers **Monte Carlo Tree Search (MCTS) & AlphaZero** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 In the previous chapters on Model-Based RL, we learned how transition models enable planning through mental rollouts (Dyna-Q) or trajectory optimization over continuous actions (MPC). However, when dealing with discrete, combinatorial decision trees of astronomical scale—such as Chess ($10^{120}$ game states) or Go ($10^{170}$ game states)—classical search methods collapse:
 - **Exhaustive Minimax:** Intractable due to exponential branching ($b^d$).
@@ -19,7 +33,7 @@ AlphaZero achieved superhuman mastery in Chess, Shogi, and Go starting from pure
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The PUCT Selection Formula (Predictor + UCT)
 
@@ -528,7 +542,7 @@ $$\pi_{\text{MCTS}} \succ \mathbf{p}_\theta(s) \quad \blacksquare$$
 
 ---
 
-## 3. Geometric & Physical Interpretation
+## Part 3: Geometric & Physical Interpretation
 
 ### 3.1 Asymmetric vs. Symmetric Search Trees
 In classical game theory, minimax explores a uniform tree of depth $d$, requiring $O(b^d)$ evaluations.
@@ -549,7 +563,7 @@ In classical game theory, minimax explores a uniform tree of depth $d$, requirin
 
 ---
 
-## 4. Real-World Analogy: Chess Grandmaster's Intuition
+## Part 4: Real-World Analogy: Chess Grandmaster's Intuition
 
 Consider a Chess Grandmaster analyzing a complex board:
 1. **The Policy Prior ($P$):** Out of 35 legal moves, intuition immediately highlights 2 or 3 candidate moves ($P = 0.70, 0.25, 0.05$). The rest are filtered out.
@@ -560,7 +574,7 @@ Consider a Chess Grandmaster analyzing a complex board:
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us trace **4 complete MCTS simulations by hand** on a 2-action root node ($a_1, a_2$).
 
@@ -685,7 +699,7 @@ Let us trace **4 complete MCTS simulations by hand** on a 2-action root node ($a
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Zero-Sum Value Inversion & Negamax Minimax Equivalence
 **Problem:**
@@ -927,7 +941,7 @@ A sampled Dirichlet vector is $\eta = [0.10, \, 0.60, \, 0.30]$.
 
 ---
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 ### 1. MuZero: MCTS with Learned Latent Dynamics (Schrittwieser et al., Nature 2020)
 AlphaZero required access to a perfect game simulator (rules of Go/Chess/Shogi). MuZero eliminates this requirement:
@@ -950,7 +964,7 @@ AlphaProof combined AlphaZero-style MCTS with Lean 4 formal verification:
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements:
 1. **Part 5 'AI by Hand' Numerical Verification:**
@@ -964,3 +978,7 @@ The accompanying Python script implements:
 
 See implementation in:
 [`11_reinforcement_learning/code/23_mcts_and_alphazero.py`](./code/23_mcts_and_alphazero.py)
+
+---
+
+**Bottom Navigation:** [← Trajectory Optimization & Model Predictive Control (MPC)](./22_trajectory_optimization_and_mpc.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [World Models & Dreamer (Latent Dynamics & Imagination) →](./24_world_models_and_dreamer.md)

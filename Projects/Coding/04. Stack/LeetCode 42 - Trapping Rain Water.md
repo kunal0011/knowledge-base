@@ -184,6 +184,8 @@ class Solution:
 
 ##### Optimal Two-Pointer Approach ($\mathcal{O}(N)$ Time, $\mathcal{O}(1)$ Space)
 ```python
+from typing import List
+
 class SolutionTwoPointer:
     def trap(self, height: List[int]) -> int:
         left, right = 0, len(height) - 1

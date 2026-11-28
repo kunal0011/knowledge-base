@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 11:** [Reinforcement Learning: Foundations to Frontier Reasoning](./README.md)
+- **Topic:** Group Relative Policy Optimization (GRPO) & Frontier Reasoning (DeepSeek-R1)
+- **Previous Chapter:** [27_rlhf_ppo.md](./27_rlhf_ppo.md)
+- **Next Chapter:** [Modern Tokenization from Scratch: BPE, Byte-Level BPE & Tiktoken](../12_modern_llm_architectures/01_tokenization_from_scratch.md)
+- **Companion Code:** [28_grpo_deepseek_r1.py](./code/28_grpo_deepseek_r1.py)
+- **Prerequisites:** [27_rlhf_ppo.md](./27_rlhf_ppo.md) · [3.1 Probability](../03_probability_theory/01_probability_foundations_and_bayes.md), [3.3 Expectation](../03_probability_theory/03_expectation_variance_covariance.md), [5.4 First-Order Optimization](../05_optimization/04_first_order_algorithms.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~38 min read):** This chapter covers **Group Relative Policy Optimization (GRPO) & Frontier Reasoning (DeepSeek-R1)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 In the previous chapter on **RLHF with PPO**, we saw how large language models can be aligned with human intent. However, applying classical PPO to complex mathematical reasoning, competitive programming, and multi-step scientific problem-solving reveals severe bottlenecks:
 
@@ -43,7 +57,7 @@ Prompt q: "Solve 2 + 3 * 4"
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 Group Sampling & Verifier Reward Functions
 
@@ -478,7 +492,7 @@ $$\nabla_\theta \mathcal{L}_{\text{GRPO}}(\theta) = \frac{1}{G} \sum_{i=1}^G \fr
 
 ---
 
-## 3. Geometric & Physical Interpretation
+## Part 3: Geometric & Physical Interpretation
 
 ### 3.1 The Self-Centering Point Cloud
 In reward space, the group of completions $\{o_1, \dots, o_G\}$ forms a constellation of outcomes:
@@ -497,7 +511,7 @@ By subtracting $\mu_{\mathcal{G}}$, the centroid of the constellation is shifted
 
 ---
 
-## 4. Real-World Analogy: The Math Olympiad Study Group
+## Part 4: Real-World Analogy: The Math Olympiad Study Group
 
 Imagine a team of 4 students working together to solve an unsolved Olympiad geometry problem:
 - **No Teacher / Critic:** There is no omniscient professor hovering over them predicting the probability of success at every step.
@@ -510,7 +524,7 @@ Imagine a team of 4 students working together to solve an unsolved Olympiad geom
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 ### 5.1 Walkthrough 1: Full GRPO Group Advantage Calculation & Tensors
 
@@ -669,7 +683,7 @@ def compute_reward(completion, ground_truth):
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Pure Verification Reward Functions in Python Context
 
@@ -1255,7 +1269,7 @@ Furthermore, avoiding a parameterized critic mitigates the epistemic collapse co
 In conclusion, the mathematical purity of GRPO lies in its elegant combination of zero-sum group normalization, conservative trust-region clipping, and non-negative KL regularization. This algorithm completely redefines how frontier reasoning models are trained, eliminating the massive overhead of parameterized critics and vulnerable reward models. By grounding the optimization purely in logical correctness and self-relative baselines, it triggers the emergent autonomous reflection processes that power DeepSeek-R1.
 
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 ### 1. DeepSeek-R1 & R1-Zero: Pure RL Reasoning Breakthrough (DeepSeek-AI, January 2025)
 GRPO produced the most impactful open-weights reasoning model to date:
@@ -1277,7 +1291,7 @@ GRPO's open publication enabled a wave of competitive reasoning models:
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements and rigorously validates every mathematical formulation in this chapter:
 1. **Part 5 'AI by Hand' Numerical Verification:**
@@ -1302,3 +1316,16 @@ The accompanying Python script implements and rigorously validates every mathema
 See implementation in:
 [`11_reinforcement_learning/code/28_grpo_deepseek_r1.py`](./code/28_grpo_deepseek_r1.py)
 
+---
+
+## Chapter Summary & Review Checklist
+
+- [ ] Can you explain **Group Sampling & Verifier Reward Functions** from first principles?
+- [ ] Can you explain **Group Relative Advantage Estimation** from first principles?
+- [ ] Can you explain **The GRPO Objective Function** from first principles?
+- [ ] Can you explain **Analytical Unbiased KL Divergence Estimator** from first principles?
+- [ ] Have you traced the Part 5 visual grid by hand and verified the Part 8 Python tests?
+
+---
+
+**Bottom Navigation:** [← 27_rlhf_ppo.md](./27_rlhf_ppo.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Modern Tokenization from Scratch: BPE, Byte-Level BPE & Tiktoken →](../12_modern_llm_architectures/01_tokenization_from_scratch.md)

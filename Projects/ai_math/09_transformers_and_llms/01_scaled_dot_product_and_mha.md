@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 09:** [Transformers, Large Language Models & Alignment](./README.md)
+- **Topic:** Scaled Dot-Product & Multi-Head Attention (MHA)
+- **Previous Chapter:** [Sequence-to-Sequence Models & Classical Attention (Bahdanau, Luong)](../08_recurrent_networks/04_seq2seq_and_attention.md)
+- **Next Chapter:** [Positional Encodings (Sinusoidal, Learned, RoPE, ALiBi)](./02_positional_encodings.md)
+- **Companion Code:** [01_scaled_dot_product_and_mha.py](./code/01_scaled_dot_product_and_mha.py)
+- **Prerequisites:** [1.2 Vector Norms](../01_linear_algebra/02_vector_norms_and_metrics.md), [6.4 Backprop](../06_deep_learning_foundations/04_backpropagation_and_scratch_autograd.md), [8.4 Seq2Seq & Attention](../08_recurrent_networks/04_seq2seq_and_attention.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~24 min read):** This chapter covers **Scaled Dot-Product & Multi-Head Attention (MHA)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 For decades, the dominant paradigm for sequential deep learning was recurrence (RNNs, LSTMs, GRUs).
 However, recurrent models suffered from an inescapable architectural bottleneck: **the temporal sequential dependency**.
@@ -44,7 +58,7 @@ A single attention distribution $\mathbf{A} = \text{softmax}(\mathbf{Q}\mathbf{K
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ```
                      SCALED DOT-PRODUCT ATTENTION
@@ -330,7 +344,7 @@ where $\mathcal{M}_{\text{rank-1}} = \{ \mathbf{1}_T \mathbf{v}^T : \mathbf{v} \
 
 ---
 
-## 3. Geometric & Algebraic Interpretation
+## Part 3: Geometric & Algebraic Interpretation
 
 ### The Low-Rank Bottleneck of Attention (Bhojanapalli et al., 2020)
 Notice that the unnormalized score matrix is formed by:
@@ -343,7 +357,7 @@ While the element-wise exponential in softmax strictly increases the rank, the e
 
 ---
 
-## 4. Real-World Analogy
+## Part 4: Real-World Analogy
 
 ### The Research Symposium / Panel Discussion
 - **Recurrent Network (Single Microphone Pass):**
@@ -359,7 +373,7 @@ While the element-wise exponential in softmax strictly increases the rank, the e
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us trace forward and backward propagation through a Multi-Head Attention layer with concrete hand arithmetic.
 
@@ -469,7 +483,7 @@ Head 1 is complete! A parallel Head 2 computes $\mathbf{O}_2 \in \mathbb{R}^{2 \
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Numerical Proof of Softmax Vanishing Gradient Without Scaling
 
@@ -794,7 +808,7 @@ The upstream gradient distributes cleanly across heads according to the orthogon
 
 ---
 
-## 7. Deep Learning Connection & Application
+## Part 7: Deep Learning Connection & Application
 
 ### Standard MHA Configurations in Modern LLMs
 
@@ -809,7 +823,7 @@ In standard inference, MHA requires storing past Keys and Values in the **KV-Cac
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying verification script implements:
 1. `ScaledDotProductAttention`: Pure PyTorch module supporting both bidirectional and causal masking.
@@ -820,3 +834,17 @@ The accompanying verification script implements:
 
 See implementation in:
 [`09_transformers_and_llms/code/01_scaled_dot_product_and_mha.py`](./code/01_scaled_dot_product_and_mha.py)
+
+---
+
+## Chapter Summary & Review Checklist
+
+- [ ] Can you explain **The Database Metaphor: Queries, Keys, and Values** from first principles?
+- [ ] Can you explain **Why Multi-Head Attention?** from first principles?
+- [ ] Can you explain **Scaled Dot-Product Attention** from first principles?
+- [ ] Can you explain **Mathematical Proof: Why Divide by $\sqrt{d_k}$? (The Variance Inflation Theorem)** from first principles?
+- [ ] Have you traced the Part 5 visual grid by hand and verified the Part 8 Python tests?
+
+---
+
+**Bottom Navigation:** [← Sequence-to-Sequence Models & Classical Attention (Bahdanau, Luong)](../08_recurrent_networks/04_seq2seq_and_attention.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Positional Encodings (Sinusoidal, Learned, RoPE, ALiBi) →](./02_positional_encodings.md)

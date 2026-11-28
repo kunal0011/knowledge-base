@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 08:** [Recurrent Networks & Sequence Modeling](./README.md)
+- **Topic:** Sequence-to-Sequence Models & Classical Attention (Bahdanau, Luong)
+- **Previous Chapter:** [Gated Architectures (LSTM & GRU)](./03_gated_architectures_lstm_and_gru.md)
+- **Next Chapter:** [Scaled Dot-Product & Multi-Head Attention (MHA)](../09_transformers_and_llms/01_scaled_dot_product_and_mha.md)
+- **Companion Code:** [04_seq2seq_and_attention.py](./code/04_seq2seq_and_attention.py)
+- **Prerequisites:** [Gated Architectures (LSTM & GRU)](./03_gated_architectures_lstm_and_gru.md) · [Module 06: Deep Learning Foundations](../06_deep_learning_foundations/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~21 min read):** This chapter covers **Sequence-to-Sequence Models & Classical Attention (Bahdanau, Luong)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 In 2014, Ilya Sutskever, Oriol Vinyals, and Quoc Le published the foundational **Sequence-to-Sequence (Seq2Seq)** framework, establishing that recurrent neural networks could map sequences of arbitrary length to output sequences of completely different lengths—transforming Machine Translation, Speech Recognition, and Text Summarization.
 
@@ -39,7 +53,7 @@ This single innovation directly spawned the Transformer revolution and modern Ge
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ```
                  ATTENTION-AUGMENTED SEQ2SEQ DECODER
@@ -266,7 +280,7 @@ This forces $\alpha_{t, j} \to 0$ for all previously translated words, mathemati
 
 ---
 
-## 3. Geometric & Algebraic Interpretation
+## Part 3: Geometric & Algebraic Interpretation
 
 ### The Convex Hull Interpretation of Context
 Because the attention distribution satisfies:
@@ -294,7 +308,7 @@ The context vector $\mathbf{c}_i$ is strictly constrained to lie inside the **po
 
 ---
 
-## 4. Real-World Analogy
+## Part 4: Real-World Analogy
 
 ### The Closed-Book vs. The Open-Book Examination
 - **Classic Seq2Seq (Closed-Book Exam):**
@@ -306,7 +320,7 @@ The context vector $\mathbf{c}_i$ is strictly constrained to lie inside the **po
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us trace a complete Luong dot-product attention calculation with exact hand arithmetic.
 
@@ -406,7 +420,7 @@ Every encoder state $\mathbf{h}_j$ receives gradient scaled directly by its atte
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Teacher Forcing vs. Beam Search Decoding
 
@@ -681,7 +695,7 @@ Notice that although $[B, \text{EOS}]$ completed early at step 2, beam search av
 
 ---
 
-## 7. Deep Learning Connection & Application
+## Part 7: Deep Learning Connection & Application
 
 ### The Direct Lineage to Transformer Scaled Dot-Product Attention
 Every single concept of the modern Transformer's self-attention mechanism is directly inherited from Luong attention:
@@ -699,7 +713,7 @@ The Transformer's revolutionary step was merely recognizing that recurrent netwo
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying verification script implements:
 1. `BahdanauAttention`: Pure PyTorch module computing additive attention alignment.
@@ -710,3 +724,17 @@ The accompanying verification script implements:
 
 See implementation in:
 [`08_recurrent_networks/code/04_seq2seq_and_attention.py`](./code/04_seq2seq_and_attention.py)
+
+---
+
+## Chapter Summary & Review Checklist
+
+- [ ] Can you explain **The Information Bottleneck Crisis** from first principles?
+- [ ] Can you explain **The Breakthrough: Classical Attention (Bahdanau 2014, Luong 2015)** from first principles?
+- [ ] Can you explain **Classic Sequence-to-Sequence (Without Attention)** from first principles?
+- [ ] Can you explain **Bahdanau Additive Attention (Bahdanau et al., 2014)** from first principles?
+- [ ] Have you traced the Part 5 visual grid by hand and verified the Part 8 Python tests?
+
+---
+
+**Bottom Navigation:** [← Gated Architectures (LSTM & GRU)](./03_gated_architectures_lstm_and_gru.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Scaled Dot-Product & Multi-Head Attention (MHA) →](../09_transformers_and_llms/01_scaled_dot_product_and_mha.md)

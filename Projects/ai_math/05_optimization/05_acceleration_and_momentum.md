@@ -2,6 +2,20 @@
 
 ---
 
+## Pedagogical Navigation
+- **Module 05:** [Optimization & Convex Analysis](./README.md)
+- **Topic:** Acceleration & Momentum (Polyak Momentum & Nesterov NAG)
+- **Previous Chapter:** [First-Order Algorithms (Batch GD, SGD, Mini-batch SGD)](./04_first_order_algorithms.md)
+- **Next Chapter:** [Adaptive Learning Rates (AdaGrad, RMSprop, Adam, AdamW)](./06_adaptive_learning_rates.md)
+- **Companion Code:** [05_acceleration_and_momentum.py](./code/05_acceleration_and_momentum.py)
+- **Prerequisites:** [First-Order Algorithms (Batch GD, SGD, Mini-batch SGD)](./04_first_order_algorithms.md) · [Module 01: Linear Algebra](../01_linear_algebra/README.md), [Module 02: Multivariable Calculus](../02_multivariable_calculus/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~18 min read):** This chapter covers **Acceleration & Momentum (Polyak Momentum & Nesterov NAG)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
 ## Part 1: Intuition & 101 Motivation
 
 In Chapter 5.4, we explored first-order gradient descent. While gradient descent possesses strong theoretical guarantees for smooth convex objectives, its practical behavior on real-world loss landscapes is plagued by severe inefficiency.
@@ -601,3 +615,7 @@ Below is the verified, standalone test suite `05_optimization/code/05_accelerati
 4. PyTorch parity test verifying Sutskever's reformulated NAG matches PyTorch's native `torch.optim.SGD(..., nesterov=True)`.
 
 Save the code and run it directly in Python 3.
+
+---
+
+**Bottom Navigation:** [← First-Order Algorithms (Batch GD, SGD, Mini-batch SGD)](./04_first_order_algorithms.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Adaptive Learning Rates (AdaGrad, RMSprop, Adam, AdamW) →](./06_adaptive_learning_rates.md)

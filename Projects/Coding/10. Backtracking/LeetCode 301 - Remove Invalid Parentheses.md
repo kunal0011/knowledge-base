@@ -107,11 +107,16 @@ Let `s = "()())()"`.
    - `)` $\implies$ `rem_left = 0`
    - Target removals: `rem_left = 0`, `rem_right = 1`. Exactly one `')'` must be removed.
 
-2. Candidate removals of `')'`:
-   - `')'` at index 1: `( ) () ()` $\implies$ `"(())()"` (Valid!)
-   - `')'` at index 3: `() ( ) ()` $\implies$ `"()()()"` (Valid!)
-   - `')'` at index 4: `() () ( )` $\implies$ `"()()()"` (Identical to removing index 3 $\implies$ Pruned!)
-   - `')'` at index 6: `() () ( ` $\implies$ Invalid (unmatched `'('` at 5).
+2. Backtracking Recursion Tree (removing `rem_right = 1` `')'`):
+```
+                  "()())()" (rem_L=0, rem_R=1)
+                 /        |         \         \
+         rm idx=1       rm idx=3   rm idx=4   rm idx=6
+       "( )()()"       "()( )()"  (dup of 3) "()()()("
+           |               |          |           |
+       "(())()"        "()()()"   [PRUNED]    [INVALID]
+       [VALID]         [VALID]
+```
 
 Output: `["(())()", "()()()"]`.
 

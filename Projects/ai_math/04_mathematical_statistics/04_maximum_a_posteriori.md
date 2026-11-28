@@ -2,6 +2,20 @@
 
 ---
 
+## Pedagogical Navigation
+- **Module 04:** [Mathematical Statistics & Estimation](./README.md)
+- **Topic:** Maximum A Posteriori (MAP) & Regularization Links (L1/L2)
+- **Previous Chapter:** [Maximum Likelihood Estimation (MLE) & Loss Function Derivations](./03_maximum_likelihood_estimation.md)
+- **Next Chapter:** [The Bias-Variance Decomposition (Mathematical Derivation)](./05_bias_variance_decomposition.md)
+- **Companion Code:** [04_maximum_a_posteriori.py](./code/04_maximum_a_posteriori.py)
+- **Prerequisites:** [Maximum Likelihood Estimation (MLE) & Loss Function Derivations](./03_maximum_likelihood_estimation.md) · [Module 03: Probability Theory](../03_probability_theory/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~12 min read):** This chapter covers **Maximum A Posteriori (MAP) & Regularization Links (L1/L2)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
 ## Part 1: Intuition & 101 Motivation
 
 In Chapter 4.3, we studied **Maximum Likelihood Estimation (MLE)**, which treats model parameters $\theta$ as unknown fixed constants and maximizes the probability of the training data:
@@ -420,3 +434,7 @@ The companion Python module [04_maximum_a_posteriori.py](./code/04_maximum_a_pos
 2. **Full Gaussian Conjugacy Verification:** Simulates Bayesian linear regression updating Gaussian posterior mean and covariance against analytical formulas.
 3. **Soft-Thresholding Operator & Exact Sparsity:** Evaluates $L_1$ soft-thresholding across a grid of parameter values, verifying exact zero clamping when $|w| \le \lambda$.
 4. **Adam vs. AdamW Decoupled Weight Decay:** Demonstrates empirically that AdamW preserves proper Gaussian shrinkage while $L_2$-penalized Adam distorts regularizer strength across varying gradient magnitudes.
+
+---
+
+**Bottom Navigation:** [← Maximum Likelihood Estimation (MLE) & Loss Function Derivations](./03_maximum_likelihood_estimation.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [The Bias-Variance Decomposition (Mathematical Derivation) →](./05_bias_variance_decomposition.md)

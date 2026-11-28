@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 07:** [Convolutional Neural Networks & Vision](./README.md)
+- **Topic:** Classic to Modern ConvNets (LeNet, AlexNet, VGG, ResNet, ConvNeXt)
+- **Previous Chapter:** [Backpropagation Through Convolutions and Pooling Layers](./02_backpropagation_through_convolutions_and_pooling.md)
+- **Next Chapter:** [Vision Transformers (ViT) & Patch Embeddings](./04_vision_transformers_and_patch_embeddings.md)
+- **Companion Code:** [03_classic_to_modern_convnets.py](./code/03_classic_to_modern_convnets.py)
+- **Prerequisites:** [Backpropagation Through Convolutions and Pooling Layers](./02_backpropagation_through_convolutions_and_pooling.md) · [Module 06: Deep Learning Foundations](../06_deep_learning_foundations/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~19 min read):** This chapter covers **Classic to Modern ConvNets (LeNet, AlexNet, VGG, ResNet, ConvNeXt)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 For nearly three decades—from Yann LeCun's handwritten digit recognizer in 1998 to Zhuang Liu and Kaiming He's ConvNeXt in 2022—Convolutional Neural Networks (CNNs) have defined the architecture of computer vision.
 
@@ -14,7 +28,7 @@ Yet, building deeper and more powerful vision backbones was not merely a matter 
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ```
                                   CONVNET EVOLUTION (1998 - 2022)
@@ -364,7 +378,7 @@ By projecting features into a high-dimensional expansion space $t C$ ($t = 4$ or
 
 ---
 
-## 3. Geometric & Algebraic Interpretation
+## Part 3: Geometric & Algebraic Interpretation
 
 ### Loss Landscape Smoothing (Li et al., 2018)
 In "Filter Normalization for Visualizing Loss Landscapes", Li et al. demonstrated that without skip connections, deep networks (e.g., 56-layer PlainNet) possess chaotic, non-convex landscapes riddled with dramatic ridges, saddle plateaus, and shattered gradients.
@@ -377,7 +391,7 @@ ResNet behaves like an ensemble of exponentially many shallow networks. When ind
 
 ---
 
-## 4. Real-World Analogy
+## Part 4: Real-World Analogy
 
 ### The Corporate Escalator vs. The Bureaucratic Memo Chain
 - **Plain ConvNet (Bureaucracy):** An urgent operational directive is sent from the front-line branch office to headquarters across 50 bureaucratic management tiers. Each manager rewrites the memo in their own words. If any single manager misunderstands, distorts, or deletes the memo, the signal is destroyed; headquarters receives incoherent noise.
@@ -385,7 +399,7 @@ ResNet behaves like an ensemble of exponentially many shallow networks. When ind
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us trace forward and backward propagation through a complete Residual Block with concrete hand arithmetic.
 
@@ -475,7 +489,7 @@ Even if the second neuron in layer 1 was dead ($a_{1, 2} = 0$), the second compo
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Bottleneck Block Dimension Projection
 
@@ -634,7 +648,7 @@ If the spatial filtering had been performed with a standard dense $3 \times 3$ c
 
 ---
 
-## 7. Deep Learning Connection & Application
+## Part 7: Deep Learning Connection & Application
 
 ### Architecture Selection Guidelines: ResNet vs. ConvNeXt vs. ViT
 
@@ -647,7 +661,7 @@ If the spatial filtering had been performed with a standard dense $3 \times 3$ c
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying verification script implements:
 1. Pure PyTorch implementations of:
@@ -661,3 +675,17 @@ The accompanying verification script implements:
 
 See implementation in:
 [`07_convolutional_networks/code/03_classic_to_modern_convnets.py`](./code/03_classic_to_modern_convnets.py)
+
+---
+
+## Chapter Summary & Review Checklist
+
+- [ ] Can you explain **The Architectural Milestones** from first principles?
+- [ ] Can you explain **VGG & The Mathematical Principle of Receptive Field Factorization (Simonyan & Zisserman, 2014)** from first principles?
+- [ ] Can you explain **ResNet & The Residual Gradient Highway (He et al., 2015)** from first principles?
+- [ ] Can you explain **BasicBlock vs. Bottleneck Block** from first principles?
+- [ ] Have you traced the Part 5 visual grid by hand and verified the Part 8 Python tests?
+
+---
+
+**Bottom Navigation:** [← Backpropagation Through Convolutions and Pooling Layers](./02_backpropagation_through_convolutions_and_pooling.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Vision Transformers (ViT) & Patch Embeddings →](./04_vision_transformers_and_patch_embeddings.md)

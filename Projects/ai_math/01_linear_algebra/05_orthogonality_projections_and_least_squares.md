@@ -2,6 +2,20 @@
 
 ---
 
+## Pedagogical Navigation
+- **Module 01:** [Linear Algebra for Machine Learning](./README.md)
+- **Topic:** Orthogonality, Projections & Least Squares
+- **Previous Chapter:** [Linear Transformations & Invertibility](./04_linear_transformations_and_invertibility.md)
+- **Next Chapter:** [Eigendecomposition & Spectral Theory](./06_eigendecomposition_and_spectral_theory.md)
+- **Companion Code:** [05_orthogonality_projections_and_least_squares.py](./code/05_orthogonality_projections_and_least_squares.py)
+- **Prerequisites:** [Linear Transformations & Invertibility](./04_linear_transformations_and_invertibility.md) · High-school algebra & coordinate geometry
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~15 min read):** This chapter covers **Orthogonality, Projections & Least Squares** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
 ## Part 1: Intuition & 101 Motivation
 
 In Deep Learning and machine learning, we almost always encounter **overdetermined systems**:
@@ -511,3 +525,7 @@ The accompanying Python script [`code/05_orthogonality_projections_and_least_squ
 - [x] What are the two defining mathematical properties of any projection matrix ($P^2 = P$ and $P^T = P$)?
 - [x] Why is $QR$ decomposition numerically superior to forming $A^T A$ directly?
 - [x] How does orthogonal initialization prevent vanishing/exploding gradients in deep networks?
+
+---
+
+**Bottom Navigation:** [← Linear Transformations & Invertibility](./04_linear_transformations_and_invertibility.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Eigendecomposition & Spectral Theory →](./06_eigendecomposition_and_spectral_theory.md)

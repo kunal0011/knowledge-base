@@ -109,12 +109,20 @@ Main diagonal (r - c):
  3   2   1   0
 ```
 
-Placement trace for 1st valid solution ($n = 4$):
-1. Row 0: Place at Col 1 $\implies$ `[ . Q . . ]`
-2. Row 1: Col 0 (attacked d1), Col 1 (attacked col), Col 2 (attacked d2). Place at Col 3 $\implies$ `[ . . . Q ]`
-3. Row 2: Place at Col 0 $\implies$ `[ Q . . . ]`
-4. Row 3: Place at Col 2 $\implies$ `[ . . Q . ]`
-Result: `[".Q..", "...Q", "Q...", "..Q."]` (Valid!)
+Placement trace & Recursion Tree ($n = 4$):
+```
+backtrack(row=0)
+├── col=0: [Q . . .] -> backtrack(row=1)
+│   ├── col=0,1 [PRUNED]
+│   ├── col=2: [. . Q .] -> row=2 all cols attacked [BACKTRACK]
+│   └── col=3: [. . . Q] -> row=2 col=1 -> row=3 dead end [BACKTRACK]
+├── col=1: [. Q . .] -> backtrack(row=1)
+│   ├── col=0,1,2 [PRUNED]
+│   └── col=3: [. . . Q] -> row=2 col=0 [Q . . .] -> row=3 col=2 [. . Q .] [VALID #1!]
+├── col=2: [. . Q .] -> row=1 col=0 -> row=2 col=3 -> row=3 col=1 [VALID #2!]
+└── col=3: [. . . Q] -> dead ends [BACKTRACK]
+```
+Result #1: `[".Q..", "...Q", "Q...", "..Q."]`, Result #2: `["..Q.", "Q...", "...Q", ".Q.."]`.
 
 ---
 

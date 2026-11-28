@@ -2,6 +2,20 @@
 
 ---
 
+## Pedagogical Navigation
+- **Module 05:** [Optimization & Convex Analysis](./README.md)
+- **Topic:** Adaptive Learning Rates (AdaGrad, RMSprop, Adam, AdamW)
+- **Previous Chapter:** [Acceleration & Momentum (Polyak Momentum & Nesterov NAG)](./05_acceleration_and_momentum.md)
+- **Next Chapter:** [Second-Order Optimization & Natural Gradients (Newton, BFGS, Fisher Information)](./07_second_order_and_natural_gradients.md)
+- **Companion Code:** [06_adaptive_learning_rates.py](./code/06_adaptive_learning_rates.py)
+- **Prerequisites:** [Acceleration & Momentum (Polyak Momentum & Nesterov NAG)](./05_acceleration_and_momentum.md) · [Module 01: Linear Algebra](../01_linear_algebra/README.md), [Module 02: Multivariable Calculus](../02_multivariable_calculus/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~20 min read):** This chapter covers **Adaptive Learning Rates (AdaGrad, RMSprop, Adam, AdamW)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
 ## Part 1: Intuition & 101 Motivation
 
 In standard Gradient Descent and Momentum, a single global learning rate $\alpha$ scales the update vector across all $d$ dimensions:
@@ -681,3 +695,7 @@ Below is the verified, standalone test suite `05_optimization/code/06_adaptive_l
 4. An empirical demonstration comparing Adam vs. AdamW on disparate gradient scales, proving that decoupled weight decay applies uniform shrinkage.
 
 Save the code and run it directly in Python 3.
+
+---
+
+**Bottom Navigation:** [← Acceleration & Momentum (Polyak Momentum & Nesterov NAG)](./05_acceleration_and_momentum.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Second-Order Optimization & Natural Gradients (Newton, BFGS, Fisher Information) →](./07_second_order_and_natural_gradients.md)

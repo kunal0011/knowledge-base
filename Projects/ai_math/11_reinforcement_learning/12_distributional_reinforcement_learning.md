@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 11:** [Reinforcement Learning: Foundations to Frontier Reasoning](./README.md)
+- **Topic:** Module 11.12: Distributional Reinforcement Learning (C51 & QR-DQN)
+- **Previous Chapter:** [Module 11.11: Advanced DQN Extensions: The Rainbow Suite](./11_rainbow_dqn_suite.md)
+- **Next Chapter:** [Module 11.13: The Policy Gradient Theorem & REINFORCE](./13_policy_gradient_and_reinforce.md)
+- **Companion Code:** [12_distributional_reinforcement_learning.py](./code/12_distributional_reinforcement_learning.py)
+- **Prerequisites:** [Module 11.11: Advanced DQN Extensions: The Rainbow Suite](./11_rainbow_dqn_suite.md) · [3.1 Probability](../03_probability_theory/01_probability_foundations_and_bayes.md), [3.3 Expectation](../03_probability_theory/03_expectation_variance_covariance.md), [5.4 First-Order Optimization](../05_optimization/04_first_order_algorithms.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~21 min read):** This chapter covers **Module 11.12: Distributional Reinforcement Learning (C51 & QR-DQN)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 Throughout the classical history of reinforcement learning—from Bellman (1957) to DQN (2015)—the central object of study has been the **expectation of returns**:
 $$Q(s, a) \triangleq \mathbb{E} [G_t \mid S_t = s, A_t = a]$$
@@ -32,7 +46,7 @@ whose expectation is the standard Q-value: $\mathbb{E}[Z(s, a)] = Q(s, a)$.
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The Distributional Bellman Equation
 
@@ -313,7 +327,7 @@ The objective is strictly convex, and $\theta^* = F_Y^{-1}(\tau)$ is the **uniqu
 
 ---
 
-## 3. Geometric & Physical Interpretation
+## Part 3: Geometric & Physical Interpretation
 
 
 ### The "Bucket Pouring" Projection Geometry
@@ -334,7 +348,7 @@ Imagine the support atoms as $N$ buckets placed along a line at positions $z_0, 
 
 ---
 
-## 4. Real-World Analogy: Investment Portfolio Assessment
+## Part 4: Real-World Analogy: Investment Portfolio Assessment
 
 Imagine evaluating two investment strategies:
 - **Strategy A:** Puts all money into government treasury bonds.
@@ -346,7 +360,7 @@ Standard scalar RL only sees $-5\%$ vs $+5\%$ and discards Strategy B. But what 
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 ### 5.1 Problem Setup: 3-Atom Categorical Projection ($N = 3$)
 To observe the exact projection arithmetic down to every single decimal digit, consider a minimal 3-atom support:
@@ -470,7 +484,7 @@ $$= - \ln(1/3) \sum_{i=0}^2 m_i = \ln(3) \times 1.0000 \approx \mathbf{1.0986}$$
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Preserving Bimodality vs. Mean Collapse
 **Problem:**
@@ -673,7 +687,7 @@ The risk-averse distributional agent decisively rejects Action B and chooses **A
 
 ---
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 ### 1. Agent57 & Atari Super-Human Benchmarks (Badia et al., Nature 2020)
 QR-DQN distributional returns were a critical component in achieving the first super-human agent across all 57 Atari games:
@@ -691,7 +705,7 @@ Distributional RL uniquely enables **risk-sensitive decision-making**, going bey
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements:
 1. Exact numerical verification of the Part 5 C51 Cramer projection:
@@ -704,3 +718,17 @@ The accompanying Python script implements:
 
 See implementation in:
 [`11_reinforcement_learning/code/12_distributional_reinforcement_learning.py`](./code/12_distributional_reinforcement_learning.py)
+
+---
+
+## Chapter Summary & Review Checklist
+
+- [ ] Can you explain **Why Distributional RL Outperforms Expectation RL:** from first principles?
+- [ ] Can you explain **The Distributional Bellman Equation** from first principles?
+- [ ] Can you explain **The Wasserstein Metric & Contraction Mapping Theorem** from first principles?
+- [ ] Can you explain **The Categorical Algorithm: C51 (Bellemare et al., ICML 2017)** from first principles?
+- [ ] Have you traced the Part 5 visual grid by hand and verified the Part 8 Python tests?
+
+---
+
+**Bottom Navigation:** [← Module 11.11: Advanced DQN Extensions: The Rainbow Suite](./11_rainbow_dqn_suite.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Module 11.13: The Policy Gradient Theorem & REINFORCE →](./13_policy_gradient_and_reinforce.md)

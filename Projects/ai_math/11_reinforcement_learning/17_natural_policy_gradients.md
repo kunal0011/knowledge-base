@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 11:** [Reinforcement Learning: Foundations to Frontier Reasoning](./README.md)
+- **Topic:** Module 11.17: Natural Policy Gradients & Information Geometry
+- **Previous Chapter:** [Module 11.16: Continuous Action Spaces: DDPG & TD3](./16_continuous_action_spaces_ddpg_td3.md)
+- **Next Chapter:** [Module 11.18: Trust Region Policy Optimization (TRPO)](./18_trust_region_policy_optimization.md)
+- **Companion Code:** [17_natural_policy_gradients.py](./code/17_natural_policy_gradients.py)
+- **Prerequisites:** [Module 11.16: Continuous Action Spaces: DDPG & TD3](./16_continuous_action_spaces_ddpg_td3.md) · [3.1 Probability](../03_probability_theory/01_probability_foundations_and_bayes.md), [3.3 Expectation](../03_probability_theory/03_expectation_variance_covariance.md), [5.4 First-Order Optimization](../05_optimization/04_first_order_algorithms.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~30 min read):** This chapter covers **Module 11.17: Natural Policy Gradients & Information Geometry** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 In standard policy gradient methods (REINFORCE, A2C), parameters are updated along the direction of steepest ascent in flat Euclidean parameter space:
 $$\theta_{t+1} = \theta_t + \alpha \nabla_{\theta} J(\theta)$$
@@ -35,7 +49,7 @@ The natural gradient moves along the **Riemannian manifold of probability distri
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 Second-Order Taylor Expansion of KL Divergence
 
@@ -570,7 +584,7 @@ Only the Natural Policy Gradient correctly undoes this distortion and achieves t
 
 ---
 
-## 3. Geometric Interpretation: Mercator Distortion vs. Geodesic Distance
+## Part 3: Geometric Interpretation: Mercator Distortion vs. Geodesic Distance
 
 - In flat Euclidean gradient descent, the gradient $\nabla_{\theta} J$ is orthogonal to the contour lines on a paper map. But on a curved surface (like a Mercator projection of Earth), walking 1 inch on the map near the equator covers 2,000 miles, whereas walking 1 inch near the poles covers 200 miles.
 - The Fisher Information Matrix $\mathbf{F}$ is the **metric tensor of the globe**: it converts paper map coordinates into true geodesic physical distances on Earth.
@@ -592,7 +606,7 @@ Only the Natural Policy Gradient correctly undoes this distortion and achieves t
 
 ---
 
-## 4. Real-World Analogy: Steering a High-Performance Aircraft
+## Part 4: Real-World Analogy: Steering a High-Performance Aircraft
 
 Imagine flying a supersonic jet:
 - The pilot's controls (the parameters $\theta$) have non-linear mechanical linkages: at low speeds ($100$ knots), deflecting the stick by $5^\circ$ barely turns the jet. At supersonic speeds (Mach 2), deflecting the stick by $5^\circ$ tears the wings off due to extreme aerodynamic loads.
@@ -601,7 +615,7 @@ Imagine flying a supersonic jet:
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 ### 5.1 Problem Setup: 2-Action Softmax Policy
 Consider an agent with two discrete actions $\mathcal{A} = \{a_0, a_1\}$.
@@ -718,7 +732,7 @@ $$\frac{1}{2} (\Delta \theta^*)^\top \mathbf{F}_{\text{reg}} (\Delta \theta^*) =
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Analytical Fisher Matrix of a 1D Gaussian Policy (Analytical Derivation & Solved Numerical Walkthrough)
 **Problem:**
@@ -1007,7 +1021,7 @@ Vanilla policy gradient is severely distorted by coordinate scaling, whereas Nat
 
 ---
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 ### 1. TRPO, K-FAC, and the Natural Gradient Family Tree
 Natural Policy Gradients spawned a direct lineage of production-grade optimizers:
@@ -1027,7 +1041,7 @@ The Fisher information matrix $F$ governs the **geometry of the parameter space*
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements an exhaustive suite of 8 automated mathematical verification tests:
 1. **Part 5 Hand Calculations Verification:** Confirms scores $\mathbf{s}_0, \mathbf{s}_1$, Fisher Matrix $\mathbf{F}$, damped inverse $\mathbf{F}_{\text{reg}}^{-1}$, natural gradient $\tilde{\mathbf{g}} = [+2.7778, -2.7778]^\top$, step size $\beta = 0.06000$, update $\Delta \theta^* = [+0.16667, -0.16667]^\top$, and exact KL divergence $\frac{1}{2}\Delta\theta^\top \mathbf{F}_{\text{reg}} \Delta\theta = 0.0100$ to machine precision.
@@ -1041,3 +1055,7 @@ The accompanying Python script implements an exhaustive suite of 8 automated mat
 
 See implementation in:
 [`11_reinforcement_learning/code/17_natural_policy_gradients.py`](./code/17_natural_policy_gradients.py)
+
+---
+
+**Bottom Navigation:** [← Module 11.16: Continuous Action Spaces: DDPG & TD3](./16_continuous_action_spaces_ddpg_td3.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Module 11.18: Trust Region Policy Optimization (TRPO) →](./18_trust_region_policy_optimization.md)

@@ -139,6 +139,16 @@ Final Result = max(6, 7) = 7
 Optimal Houses Robbed: Root (3) + Grandchild (3) + Grandchild (1) = 7
 ```
 
+Bottom-Up Tree-DP Table (`dp[node] = [not_rob, rob]`):
+
+| Node | `left` (`[not, rob]`) | `right` (`[not, rob]`) | `dp[node][0]` (`not_rob`) | `dp[node][1]` (`rob`) |
+|:---:|:---:|:---:|:---:|:---:|
+| **`3` (leaf L)** | `[0, 0]` | `[0, 0]` | `0` | `3` |
+| **`1` (leaf R)** | `[0, 0]` | `[0, 0]` | `0` | `1` |
+| **`2`** | `[0, 0]` | `[0, 3]` | `3` | `2` |
+| **`3` (R child)** | `[0, 0]` | `[0, 1]` | `1` | `3` |
+| **`3` (root)** | `[3, 2]` | `[1, 3]` | `6` | **`7`** |
+
 ---
 
 ### Solved Examples with Multiple Inputs

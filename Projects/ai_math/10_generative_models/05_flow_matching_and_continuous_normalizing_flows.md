@@ -1,5 +1,18 @@
 # Flow Matching Models & Continuous Normalizing Flows (CNFs)
 
+---
+
+## Pedagogical Navigation
+- **Module 10:** [Generative Modeling (VAEs, GANs, Diffusion, Flow Matching)](./README.md)
+- **Topic:** Flow Matching Models & Continuous Normalizing Flows (CNFs)
+- **Previous Chapter:** [Diffusion Models: DDPM, DDIM, Score-Based SDEs & Classifier-Free Guidance](./04_diffusion_models_ddpm_and_score_sdes.md)
+- **Next Chapter:** [Multi-Armed Bandits & The Exploration-Exploitation Dilemma](../11_reinforcement_learning/01_multi_armed_bandits.md)
+- **Companion Code:** [05_flow_matching_and_continuous_normalizing_flows.py](./code/05_flow_matching_and_continuous_normalizing_flows.py)
+- **Prerequisites:** [Diffusion Models: DDPM, DDIM, Score-Based SDEs & Classifier-Free Guidance](./04_diffusion_models_ddpm_and_score_sdes.md) · [3.7 Information Theory](../03_probability_theory/07_information_theory.md), [4.3 MLE](../04_mathematical_statistics/03_maximum_likelihood_estimation.md), [6.4 Backprop](../06_deep_learning_foundations/04_backpropagation_and_scratch_autograd.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
 > **Canonical Literature & Reference Foundations:**
 > - *Deep Learning: Foundations and Concepts* (Christopher M. Bishop & Hugh Bishop, Springer 2024, Chapter 19 "Generative Models")
 > - *Deep Generative Models: Stanford CS236 Monograph* (Stefano Ermon & Aditya Grover, 2024)
@@ -12,7 +25,10 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+> [!TIP]
+> **At a Glance (~16 min read):** This chapter covers **Flow Matching Models & Continuous Normalizing Flows (CNFs)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 ### 1.1 The Fundamental Flaw of Diffusion: The Curvature Penalty
 Denoising Diffusion Probabilistic Models (DDPM) construct generative paths using Brownian motion. In the forward diffusion process, isotropic Gaussian noise is injected at every infinitesimal step, which continuously scatters probability mass in all random directions. 
@@ -66,7 +82,7 @@ Historically, CNFs were intractable because training them required backpropagati
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 Probability Density Paths & The Continuity Equation
 Let $\mathbb{R}^d$ denote the data space. We consider a continuous time parameter $t \in [0, 1]$.
@@ -135,7 +151,7 @@ This makes evaluating $\mathcal{L}_{\text{FM}}(\theta)$ directly impossible.
 
 ---
 
-## 3. The Conditional Flow Matching (CFM) Theorem & Proof
+## Part 3: The Conditional Flow Matching (CFM) Theorem & Proof
 
 To bypass this intractability, Lipman et al. (2023) and Albergo & Vanden-Eijnden (2023) introduced **Conditional Flow Matching (CFM)**.
 
@@ -212,7 +228,7 @@ $$\begin{aligned}
 
 ---
 
-## 4. Optimal Transport Conditional Flow Matching (OT-CFM)
+## Part 4: Optimal Transport Conditional Flow Matching (OT-CFM)
 
 ### 4.1 Gaussian Probability Paths
 To instantiate Conditional Flow Matching, we choose a family of Gaussian conditional probability paths:
@@ -274,7 +290,7 @@ Input: Clean dataset D, Neural network v_theta(x, t), batch size B.
 
 ---
 
-## 5. Rectified Flow & The Straight-and-Fast Paradigm (Liu et al., 2023)
+## Part 5: Rectified Flow & The Straight-and-Fast Paradigm (Liu et al., 2023)
 
 While OT-CFM constructs straight lines between each pair $(\mathbf{x}_0, \mathbf{x}_1)$, when multiple independent trajectories from different noise vectors cross paths in the intermediate space, their velocity vectors conflict.
 
@@ -335,7 +351,7 @@ becomes an exact integration with zero truncation error, enabling **sub-millisec
 
 ---
 
-## 6. Classifier-Free Guidance (CFG) in Flow Matching
+## Part 6: Classifier-Free Guidance (CFG) in Flow Matching
 
 In text-to-image or class-conditional generation (e.g., Stable Diffusion 3, FLUX.1), we condition the vector field on conditioning vector $\mathbf{c}$ (such as T5 or CLIP text embeddings):
 $$\frac{d\mathbf{x}_t}{dt} = \mathbf{v}_{\theta}(\mathbf{x}_t, t, \mathbf{c})$$
@@ -355,7 +371,7 @@ where $s \ge 1.0$ is the CFG scale (typically $s \in [3.0, 7.5]$).
 
 ---
 
-## 7. Numerical ODE Solvers for Flow Matching Sampling
+## Part 7: Numerical ODE Solvers for Flow Matching Sampling
 
 Given a trained neural velocity field $\mathbf{v}_{\theta}(\mathbf{x}, t)$, we generate new samples by integrating the ODE from $t = 0$ to $t = 1$:
 $$\mathbf{x}_1 = \mathbf{x}_0 + \int_0^1 \mathbf{v}_{\theta}(\mathbf{x}_t, t) \, dt, \quad \mathbf{x}_0 \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$$
@@ -397,7 +413,7 @@ $$\begin{aligned}
 
 ---
 
-## 8. Prof. Tom Yeh "AI by Hand" Visual Grids & Solved Numerical Problems
+## Part 8: Prof. Tom Yeh "AI by Hand" Visual Grids & Solved Numerical Problems
 
 ### 8.1 Concrete Problem 1: Step-by-Step OT-CFM Training Arithmetic
 
@@ -497,7 +513,7 @@ $$x_{\text{exact}}(1.0) = 1.5 e^{2.0} - 0.5 = 1.5(7.389056) - 0.5 = 11.08358 - 0
 
 ---
 
-## 9. Architectural Comparison Matrix: Diffusion vs. Flow Matching
+## Part 9: Architectural Comparison Matrix: Diffusion vs. Flow Matching
 
 | Architectural Dimension | Standard DDPM (Ho et al., 2020) | DDIM (Song et al., 2020) | Score SDE (Song et al., 2021) | Optimal Transport CFM (Lipman et al., 2023) | Rectified Flow (Liu et al., 2023) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -512,7 +528,7 @@ $$x_{\text{exact}}(1.0) = 1.5 e^{2.0} - 0.5 = 1.5(7.389056) - 0.5 = 11.08358 - 0
 
 ---
 
-## 10. Production Gotchas, Do's and Don'ts
+## Part 10: Production Gotchas, Do's and Don'ts
 
 ### The Timestep Convention Gotcha ($t=0$ vs $t=1$)
 - **Gotcha:** In Diffusion literature (DDPM/DDIM), $t = 0$ is clean data and $t = 1$ (or $t = T$) is pure noise. In Flow Matching and Continuous Normalizing Flow literature, **the direction is inverted**: $t = 0$ is the Gaussian prior $\mathcal{N}(\mathbf{0}, \mathbf{I})$ and $t = 1$ is clean data!
@@ -530,7 +546,7 @@ $$x_{\text{exact}}(1.0) = 1.5 e^{2.0} - 0.5 = 1.5(7.389056) - 0.5 = 11.08358 - 0
 
 ---
 
-## 11. Code Implementation & Verification
+## Part 11: Code Implementation & Verification
 
 The accompanying production-grade PyTorch script implements:
 1. **The Exact OT-CFM Loss Module:** Clean linear interpolation $\mathbf{x}_t = (1 - t)\mathbf{x}_0 + t\mathbf{x}_1$ and MSE loss.
@@ -541,3 +557,7 @@ The accompanying production-grade PyTorch script implements:
 
 See implementation in:
 [`10_generative_models/code/05_flow_matching_and_continuous_normalizing_flows.py`](./code/05_flow_matching_and_continuous_normalizing_flows.py)
+
+---
+
+**Bottom Navigation:** [← Diffusion Models: DDPM, DDIM, Score-Based SDEs & Classifier-Free Guidance](./04_diffusion_models_ddpm_and_score_sdes.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Multi-Armed Bandits & The Exploration-Exploitation Dilemma →](../11_reinforcement_learning/01_multi_armed_bandits.md)

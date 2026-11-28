@@ -107,6 +107,12 @@ Final Max Money Robbed: 12
 Optimal Houses Robbed: House 0 (2) + House 2 (9) + House 4 (1) = 12.
 ```
 
+Bottom-Up DP Table (`dp[i] = max(dp[i-1], dp[i-2] + nums[i])`):
+
+| Index `i` | `0` (`2`) | `1` (`7`) | `2` (`9`) | `3` (`3`) | `4` (`1`) |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| **`dp[i]`** | `2` | `7` | `11` | `11` | **`12`** |
+
 ---
 
 ### Solved Examples with Multiple Inputs

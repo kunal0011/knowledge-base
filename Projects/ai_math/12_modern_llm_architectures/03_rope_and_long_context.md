@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 12:** [Modern LLM Architectures & Engineering from Scratch](./README.md)
+- **Topic:** Advanced Positional Encodings: RoPE, YaRN & NTK-Aware Scaling
+- **Previous Chapter:** [Modern Core Blocks: Pre-RMSNorm, SwiGLU & Residual Scaling](./02_modern_core_blocks.md)
+- **Next Chapter:** [Attention Evolution: MHA, MQA, Grouped-Query Attention (GQA) & The KV Cache](./04_attention_and_kv_cache.md)
+- **Companion Code:** [03_rope_and_long_context.py](./code/03_rope_and_long_context.py)
+- **Prerequisites:** [Modern Core Blocks: Pre-RMSNorm, SwiGLU & Residual Scaling](./02_modern_core_blocks.md) · [Module 09: Transformers & LLMs](../09_transformers_and_llms/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~10 min read):** This chapter covers **Advanced Positional Encodings: RoPE, YaRN & NTK-Aware Scaling** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 The standard Transformer self-attention operation is fundamentally **permutation-equivariant**:
 $$\operatorname{Attention}(\mathbf{P} X) = \mathbf{P} \operatorname{Attention}(X)$$
@@ -23,7 +37,7 @@ Furthermore, through modern frequency scaling techniques—such as **NTK-Aware S
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The RoPE Invariance Criterion
 
@@ -100,7 +114,7 @@ Divides dimensions into three distinct regimes:
 
 ---
 
-## 3. Geometric & Physical Interpretation
+## Part 3: Geometric & Physical Interpretation
 
 ### 3.1 The Multiscale Clockwork Mechanism
 Think of the $d/2$ dimensions of RoPE as hands on a multiscale clock:
@@ -120,7 +134,7 @@ attention naturally possesses **multiscale temporal resolution**: sharp local de
 
 ---
 
-## 4. Real-World Analogy: Spiral Notebook Binding
+## Part 4: Real-World Analogy: Spiral Notebook Binding
 
 Imagine binding a massive manuscript into a spiral notebook:
 - You don't write absolute page numbers at the bottom of the page.
@@ -130,7 +144,7 @@ Imagine binding a massive manuscript into a spiral notebook:
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us trace a complete 2D RoPE calculation by hand and verify the relative dot-product equivalence down to machine precision.
 
@@ -226,7 +240,7 @@ $$\mathbf{\langle q_{\text{rot}}, k_{\text{rot}} \rangle \equiv \text{Score}_{\t
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: NTK-Aware Scaling Calculation
 **Problem:**
@@ -321,14 +335,14 @@ The lowest frequencies (largest $i$) will experience the most stretching, enabli
 
 ---
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 - **LLaMA 3 / 3.1 128k Context:** Meta set the base frequency $\theta_{\text{base}} = 500,000$ (up from LLaMA 2's $10,000$), enabling the model to retain needle-in-a-haystack retrieval across 128,000 tokens with $100\%$ accuracy.
 - **ALiBi vs. RoPE:** While ALiBi (Attention with Linear Biases) offers good extrapolation, it imposes a strictly monotonically decaying bias, preventing the model from attending strongly to middle-distance tokens. RoPE's periodic trigonometric basis allows arbitrary attention patterns, dominating state-of-the-art benchmarks.
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements:
 1. **Part 5 'AI by Hand' Numerical Verification:**
@@ -341,3 +355,7 @@ The accompanying Python script implements:
 
 See implementation in:
 [`12_modern_llm_architectures/code/03_rope_and_long_context.py`](./code/03_rope_and_long_context.py)
+
+---
+
+**Bottom Navigation:** [← Modern Core Blocks: Pre-RMSNorm, SwiGLU & Residual Scaling](./02_modern_core_blocks.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Attention Evolution: MHA, MQA, Grouped-Query Attention (GQA) & The KV Cache →](./04_attention_and_kv_cache.md)

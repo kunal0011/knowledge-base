@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 11:** [Reinforcement Learning: Foundations to Frontier Reasoning](./README.md)
+- **Topic:** Module 11.19: Proximal Policy Optimization (PPO)
+- **Previous Chapter:** [Module 11.18: Trust Region Policy Optimization (TRPO)](./18_trust_region_policy_optimization.md)
+- **Next Chapter:** [Module 11.20: Soft Actor-Critic (SAC)](./20_soft_actor_critic.md)
+- **Companion Code:** [19_proximal_policy_optimization.py](./code/19_proximal_policy_optimization.py)
+- **Prerequisites:** [Module 11.18: Trust Region Policy Optimization (TRPO)](./18_trust_region_policy_optimization.md) · [3.1 Probability](../03_probability_theory/01_probability_foundations_and_bayes.md), [3.3 Expectation](../03_probability_theory/03_expectation_variance_covariance.md), [5.4 First-Order Optimization](../05_optimization/04_first_order_algorithms.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~33 min read):** This chapter covers **Module 11.19: Proximal Policy Optimization (PPO)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 In Chapter 11.18, we studied **Trust Region Policy Optimization (TRPO)**, which provided rigorous mathematical guarantees of monotonic policy improvement by enforcing an average KL divergence constraint $\bar{D}_{\text{KL}}(\pi_{\text{old}} \parallel \pi) \le \delta$.
 
@@ -40,7 +54,7 @@ Today, PPO is the undisputed **workhorse algorithm of modern deep reinforcement 
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The Probability Ratio
 
@@ -513,7 +527,7 @@ This completes the first-principles derivation of PPO's adaptive KL penalty upda
 
 ---
 
-## 3. Geometric & Physical Interpretation: The Safety Plateaus
+## Part 3: Geometric & Physical Interpretation: The Safety Plateaus
 
 In the 1D slice along any parameter direction:
 - Unconstrained policy gradients form an unbounded linear slope: $\nabla_\theta J$ pulls the parameters uphill forever.
@@ -535,7 +549,7 @@ In the 1D slice along any parameter direction:
 
 ---
 
-## 4. Real-World Analogy: The Speed Governor on a Performance Car
+## Part 4: Real-World Analogy: The Speed Governor on a Performance Car
 
 Imagine driving a supercar equipped with an intelligent speed governor:
 - You are trying to maintain the optimal racing speed on a dangerous mountain track.
@@ -545,7 +559,7 @@ Imagine driving a supercar equipped with an intelligent speed governor:
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 ### 5.1 Problem Setup: The Four Canonical Cases of PPO-Clip
 To understand every branch of the min-clip operator down to the exact decimal digit, let us evaluate a mini-batch of 4 transitions with clip parameter $\epsilon = 0.2000 \implies [1 - \epsilon, 1 + \epsilon] = [0.8000, 1.2000]$:
@@ -650,7 +664,7 @@ Every single arithmetic operation matches PyTorch execution to exact machine pre
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Why the $\min$ Operator is Mandatory: Concrete Counterexamples and Safety Failure Analysis
 
@@ -1100,7 +1114,7 @@ PPO-Clip detects that the ratio crossed the safety threshold at Step 2 and freez
 
 ---
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 ### 1. The Core of ChatGPT / RLHF (InstructGPT - Ouyang et al., NeurIPS 2022)
 In Reinforcement Learning from Human Feedback (RLHF), an LLM generates a response $y$ to prompt $x$. The reward model outputs scalar score $R(x, y)$.
@@ -1115,7 +1129,7 @@ proving that the PPO-Clip operator remains foundational even in frontier reasoni
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements:
 1. Exact numerical verification of the Part 5 hand calculations:
@@ -1126,3 +1140,7 @@ The accompanying Python script implements:
 
 See implementation in:
 [`11_reinforcement_learning/code/19_proximal_policy_optimization.py`](./code/19_proximal_policy_optimization.py)
+
+---
+
+**Bottom Navigation:** [← Module 11.18: Trust Region Policy Optimization (TRPO)](./18_trust_region_policy_optimization.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Module 11.20: Soft Actor-Critic (SAC) →](./20_soft_actor_critic.md)

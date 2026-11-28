@@ -47,19 +47,19 @@ Given an integer array `bills` where `bills[i]` is the bill the $i^{\text{th}}$ 
 
 #### Bill Versatility & Change Invariant
 Each customer requires exact change:
-1. Customer pays **$5**: Change required is **$0**. Keep the $5 bill.
-2. Customer pays **$10**: Change required is **$5**. Must provide one $5 bill.
-3. Customer pays **$20**: Change required is **$15**.
-   - Option A: One $10 bill + one $5 bill ($10 + $5 = $15$).
-   - Option B: Three $5 bills ($5 + 5 + 5 = $15$).
+1. Customer pays **\$5**: Change required is **\$0**. Keep the \$5 bill.
+2. Customer pays **\$10**: Change required is **\$5**. Must provide one \$5 bill.
+3. Customer pays **\$20**: Change required is **\$15**.
+   - Option A: One \$10 bill + one \$5 bill (\$10 + \$5 = \$15).
+   - Option B: Three \$5 bills (\$5 + \$5 + \$5 = \$15).
 
 #### Why Greedy Prioritization is Strictly Optimal
-Notice the asymmetry in utility between $5 bills and $10 bills:
-- A **$5 bill** can be used to make change for both a $10 bill and a $20 bill.
-- A **$10 bill** can **only** be used to make change for a $20 bill (never for a $10 bill).
-- A **$20 bill** can never be used to make change at all.
+Notice the asymmetry in utility between \$5 bills and \$10 bills:
+- A **\$5 bill** can be used to make change for both a \$10 bill and a \$20 bill.
+- A **\$10 bill** can **only** be used to make change for a \$20 bill (never for a \$10 bill).
+- A **\$20 bill** can never be used to make change at all.
 
-Therefore, the $5 bill is strictly more versatile than the $10 bill. When making $15 change for a $20 bill, we must **greedily prioritize spending the $10 bill first** (Option A). Conserving $5 bills maximizes our ability to satisfy upcoming $10 transactions.
+Therefore, the \$5 bill is strictly more versatile than the \$10 bill. When making \$15 change for a \$20 bill, we must **greedily prioritize spending the \$10 bill first** (Option A). Conserving \$5 bills maximizes our ability to satisfy upcoming \$10 transactions.
 
 ---
 
@@ -75,11 +75,11 @@ Therefore, the $5 bill is strictly more versatile than the $10 bill. When making
      - Decrement `five -= 1` and increment `ten += 1`.
    - Else (`bill == 20`):
      - If `ten > 0` and `five > 0`:
-       - Use one $10 and one $5: `ten -= 1`, `five -= 1`.
+       - Use one \$10 and one \$5: `ten -= 1`, `five -= 1`.
      - Else if `five >= 3`:
-       - Use three $5 bills: `five -= 3`.
+       - Use three \$5 bills: `five -= 3`.
      - Else:
-       - Return `false` (insufficient bills to return $15).
+       - Return `false` (insufficient bills to return \$15).
 3. **Completion:**
    - If all customers are served successfully, return `true`.
 
@@ -247,6 +247,6 @@ class Solution {
 
 ### Takeaway Pattern & Interview Traps
 
-1. **Why No $20 Counter?** A $20 bill can never be given as change because the maximum change for any transaction is $15. Tracking $20 bills is redundant.
-2. **Greedy Dominance:** Giving three $5 bills instead of one $10 and one $5 when both are available is suboptimal because saving the $5 bill protects against future $10 customers.
+1. **Why No \$20 Counter?** A \$20 bill can never be given as change because the maximum change for any transaction is \$15. Tracking \$20 bills is redundant.
+2. **Greedy Dominance:** Giving three \$5 bills instead of one \$10 and one \$5 when both are available is suboptimal because saving the \$5 bill protects against future \$10 customers.
 3. **Queue Order:** Customers must be served strictly in sequential order; sorting the queue or reordering is illegal per problem specifications.

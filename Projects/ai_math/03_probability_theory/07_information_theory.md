@@ -2,6 +2,20 @@
 
 ---
 
+## Pedagogical Navigation
+- **Module 03:** [Probability Theory for Deep Learning](./README.md)
+- **Topic:** Information Theory (Entropy, Cross-Entropy, KL Divergence, Mutual Information)
+- **Previous Chapter:** [Asymptotic Theorems (LLN, CLT) & Inequalities](./06_asymptotic_theorems_and_inequalities.md)
+- **Next Chapter:** [Statistical Inference Foundations & Sampling](../04_mathematical_statistics/01_statistical_inference_and_sampling.md)
+- **Companion Code:** [07_information_theory.py](./code/07_information_theory.py)
+- **Prerequisites:** [Asymptotic Theorems (LLN, CLT) & Inequalities](./06_asymptotic_theorems_and_inequalities.md) · [Module 01: Linear Algebra](../01_linear_algebra/README.md), [Module 02: Multivariable Calculus](../02_multivariable_calculus/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~18 min read):** This chapter covers **Information Theory (Entropy, Cross-Entropy, KL Divergence, Mutual Information)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
 ## Part 1: Intuition & 101 Motivation
 
 Why does a modern deep learning practitioner need **Information Theory**?
@@ -602,3 +616,7 @@ The companion Python module [07_information_theory.py](./code/07_information_the
 3. **Mutual Information & Chain Rule:** Verifies the identity $I(X; Y) = H(X) + H(Y) - H(X, Y)$ on a bivariate discrete contingency table.
 4. **Closed-Form Gaussian KL Divergence:** Verifies analytical VAE latent KL against numerical Monte Carlo integration.
 5. **PyTorch Automatic Differentiation of Cross-Entropy:** Confirms manual gradient $\nabla_z H(P, \text{softmax}(z)) = \hat{y} - y$ matches PyTorch autograd engine exactly.
+
+---
+
+**Bottom Navigation:** [← Asymptotic Theorems (LLN, CLT) & Inequalities](./06_asymptotic_theorems_and_inequalities.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Statistical Inference Foundations & Sampling →](../04_mathematical_statistics/01_statistical_inference_and_sampling.md)

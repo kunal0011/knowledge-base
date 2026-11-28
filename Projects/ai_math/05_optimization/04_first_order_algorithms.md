@@ -2,6 +2,20 @@
 
 ---
 
+## Pedagogical Navigation
+- **Module 05:** [Optimization & Convex Analysis](./README.md)
+- **Topic:** First-Order Algorithms (Batch GD, SGD, Mini-batch SGD)
+- **Previous Chapter:** [Constrained Optimization, Lagrange Multipliers & KKT Conditions](./03_constrained_optimization_and_kkt.md)
+- **Next Chapter:** [Acceleration & Momentum (Polyak Momentum & Nesterov NAG)](./05_acceleration_and_momentum.md)
+- **Companion Code:** [04_first_order_algorithms.py](./code/04_first_order_algorithms.py)
+- **Prerequisites:** [Constrained Optimization, Lagrange Multipliers & KKT Conditions](./03_constrained_optimization_and_kkt.md) · [Module 01: Linear Algebra](../01_linear_algebra/README.md), [Module 02: Multivariable Calculus](../02_multivariable_calculus/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~16 min read):** This chapter covers **First-Order Algorithms (Batch GD, SGD, Mini-batch SGD)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
 ## Part 1: Intuition & 101 Motivation
 
 Every parameter update in modern deep learning—whether training a simple logistic classifier or pre-training a 70-billion parameter language model on 15 trillion tokens—relies on **First-Order Gradient Methods**.
@@ -529,3 +543,7 @@ The companion Python module [04_first_order_algorithms.py](./code/04_first_order
 2. **Gradient Variance vs. Batch Size Decay Simulation:** Evaluates empirical variance across 10,000 batches for $B \in [1, 2, 4, 8, 16, 32]$, confirming exact $\mathcal{O}(1/B)$ variance decay.
 3. **Robbins-Monro Decreasing Learning Rate vs. Constant Noise Ball:** Demonstrates that constant learning rate creates a persistent noise ball around the minimum, while $1/\sqrt{t}$ schedule converges to zero error.
 4. **Langevin Dynamics & Flat vs. Sharp Minima Escape:** Simulates how mini-batch gradient noise enables an optimizer to jump out of a sharp local minimum and settle into a flat global minimum.
+
+---
+
+**Bottom Navigation:** [← Constrained Optimization, Lagrange Multipliers & KKT Conditions](./03_constrained_optimization_and_kkt.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Acceleration & Momentum (Polyak Momentum & Nesterov NAG) →](./05_acceleration_and_momentum.md)

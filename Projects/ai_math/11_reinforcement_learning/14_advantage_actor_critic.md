@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 11:** [Reinforcement Learning: Foundations to Frontier Reasoning](./README.md)
+- **Topic:** Module 11.14: Advantage Actor-Critic (A2C & A3C)
+- **Previous Chapter:** [Module 11.13: The Policy Gradient Theorem & REINFORCE](./13_policy_gradient_and_reinforce.md)
+- **Next Chapter:** [Module 11.15: Generalized Advantage Estimation (GAE)](./15_generalized_advantage_estimation.md)
+- **Companion Code:** [14_advantage_actor_critic.py](./code/14_advantage_actor_critic.py)
+- **Prerequisites:** [Module 11.13: The Policy Gradient Theorem & REINFORCE](./13_policy_gradient_and_reinforce.md) · [3.1 Probability](../03_probability_theory/01_probability_foundations_and_bayes.md), [3.3 Expectation](../03_probability_theory/03_expectation_variance_covariance.md), [5.4 First-Order Optimization](../05_optimization/04_first_order_algorithms.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~30 min read):** This chapter covers **Module 11.14: Advantage Actor-Critic (A2C & A3C)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 In Chapter 11.13, we derived the REINFORCE algorithm, which optimizes policies directly using sample trajectories. While REINFORCE is mathematically elegant and strictly unbiased, it suffers from a fatal flaw: **high variance**. Because it uses the full Monte Carlo return:
 $$G_t = \sum_{k=0}^{T-t-1} \gamma^k R_{t+k+1}$$
@@ -47,7 +61,7 @@ The TD error $\delta_t$ serves as an immediate, low-variance estimate of the **A
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The Policy Gradient with Advantage Function
 
@@ -466,7 +480,7 @@ $$\|\widehat{\nabla}_{\theta} J(\theta) - \nabla_{\theta} J(\theta)\|_2 \le \fra
 
 ---
 
-## 3. Geometric & Physical Interpretation: The Actor-Critic Landscape
+## Part 3: Geometric & Physical Interpretation: The Actor-Critic Landscape
 
 Think of reinforcement learning as navigating a mountainous terrain at night:
 - **REINFORCE:** You take 1,000 steps until you fall off a cliff or find a goldmine, then hike all the way back to the starting point to evaluate whether your first step was good.
@@ -488,7 +502,7 @@ Think of reinforcement learning as navigating a mountainous terrain at night:
 
 ---
 
-## 4. Real-World Analogy: The Jazz Improviser and Rhythm Section
+## Part 4: Real-World Analogy: The Jazz Improviser and Rhythm Section
 
 Imagine a jazz trumpet soloist (The Actor) performing live with an experienced bassist and drummer (The Critic):
 - The trumpeter plays spontaneous, exploratory musical lines $\pi_{\theta}(a \mid s)$.
@@ -498,7 +512,7 @@ Imagine a jazz trumpet soloist (The Actor) performing live with an experienced b
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 ### 5.1 Problem Setup: Single Shared-Trunk Network
 Let us trace an exact, cell-by-cell numerical forward and backward pass of an Actor-Critic step!
@@ -627,7 +641,7 @@ The logit for chosen action $a_0$ is reinforced from $1.0000$ to $1.0753$!
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Why Bootstrapping Introduces Bias (Analytical Proof & Numerical Verification)
 **Problem:**
@@ -1005,7 +1019,7 @@ Even in the presence of stochastic reward noise, the 1-step TD Advantage Actor-C
 
 ---
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 ### 1. Large-Scale Multi-Agent Mastery: OpenAI Five & AlphaStar (2019)
 Distributed A2C/A3C variants proved that actor-critic architectures scale to the most complex multi-agent games ever attempted:
@@ -1023,7 +1037,7 @@ The actor-critic framework maps naturally onto autoregressive language model tra
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements:
 1. Exact numerical reproduction of the Part 5 hand calculations:
@@ -1033,3 +1047,7 @@ The accompanying Python script implements:
 
 See implementation in:
 [`11_reinforcement_learning/code/14_advantage_actor_critic.py`](./code/14_advantage_actor_critic.py)
+
+---
+
+**Bottom Navigation:** [← Module 11.13: The Policy Gradient Theorem & REINFORCE](./13_policy_gradient_and_reinforce.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Module 11.15: Generalized Advantage Estimation (GAE) →](./15_generalized_advantage_estimation.md)

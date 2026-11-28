@@ -2,6 +2,20 @@
 
 ---
 
+## Pedagogical Navigation
+- **Module 01:** [Linear Algebra for Machine Learning](./README.md)
+- **Topic:** Linear Transformations & Invertibility
+- **Previous Chapter:** [Matrix Algebra, Column Spaces & Systems of Linear Equations](./03_matrix_algebra_and_systems.md)
+- **Next Chapter:** [Orthogonality, Projections & Least Squares](./05_orthogonality_projections_and_least_squares.md)
+- **Companion Code:** [04_linear_transformations_and_invertibility.py](./code/04_linear_transformations_and_invertibility.py)
+- **Prerequisites:** [Matrix Algebra, Column Spaces & Systems of Linear Equations](./03_matrix_algebra_and_systems.md) · High-school algebra & coordinate geometry
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~14 min read):** This chapter covers **Linear Transformations & Invertibility** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
 ## Part 1: Intuition & 101 Motivation
 
 In deep learning, every feedforward layer without activation is a **linear transformation**:
@@ -475,3 +489,7 @@ The accompanying Python script [`code/04_linear_transformations_and_invertibilit
 - [x] What is the geometric interpretation of the determinant as a signed volume scaling factor?
 - [x] Why do similar matrices ($B = P^{-1} A P$) have the exact same trace and determinant?
 - [x] How do Normalizing Flows leverage triangular matrices to compute log-determinants in $\mathcal{O}(D)$ time?
+
+---
+
+**Bottom Navigation:** [← Matrix Algebra, Column Spaces & Systems of Linear Equations](./03_matrix_algebra_and_systems.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Orthogonality, Projections & Least Squares →](./05_orthogonality_projections_and_least_squares.md)

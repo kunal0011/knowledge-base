@@ -114,6 +114,13 @@ k = 3:
 Final Result: 26 (achieved at rotation k = 3)
 ```
 
+Bottom-Up DP State Table (`F(k) = F(k-1) + sum - n * nums[n - k]`):
+
+| Rotation `k` | `0` | `1` | `2` | `3` |
+|:---:|:---:|:---:|:---:|:---:|
+| **Tail Element** | `-` | `6` | `2` | `3` |
+| **`F(k)`** | `25` | `16` | `23` | **`26`** |
+
 ---
 
 ### Solved Examples with Multiple Inputs

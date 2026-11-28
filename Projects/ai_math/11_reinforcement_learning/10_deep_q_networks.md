@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 11:** [Reinforcement Learning: Foundations to Frontier Reasoning](./README.md)
+- **Topic:** Module 11.10: Deep Q-Networks (DQN)
+- **Previous Chapter:** [Module 11.9: Function Approximation & The Deadly Triad](./09_function_approximation_and_deadly_triad.md)
+- **Next Chapter:** [Module 11.11: Advanced DQN Extensions: The Rainbow Suite](./11_rainbow_dqn_suite.md)
+- **Companion Code:** [10_deep_q_networks.py](./code/10_deep_q_networks.py)
+- **Prerequisites:** [Module 11.9: Function Approximation & The Deadly Triad](./09_function_approximation_and_deadly_triad.md) · [3.1 Probability](../03_probability_theory/01_probability_foundations_and_bayes.md), [3.3 Expectation](../03_probability_theory/03_expectation_variance_covariance.md), [5.4 First-Order Optimization](../05_optimization/04_first_order_algorithms.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~20 min read):** This chapter covers **Module 11.10: Deep Q-Networks (DQN)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 In 2015, Google DeepMind published a landmark breakthrough in *Nature* (Mnih et al.): an algorithm called **Deep Q-Networks (DQN)** that learned to master 49 different Atari 2600 games directly from raw pixel observations ($84 \times 84 \times 4$ luminance images), outperforming professional human testers on the majority of games without any game-specific handcrafting.
 
@@ -41,7 +55,7 @@ DQN solved these fundamental problems with two breakthrough mechanisms:
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The DQN Loss Function
 
@@ -306,7 +320,7 @@ This mathematically guarantees that outlier transitions with arbitrarily large r
 
 ---
 
-## 3. Geometric Interpretation: Freezing the Target Manifold
+## Part 3: Geometric Interpretation: Freezing the Target Manifold
 
 
 In parameter space $\mathbb{R}^P$:
@@ -327,7 +341,7 @@ In parameter space $\mathbb{R}^P$:
 
 ---
 
-## 4. Real-World Analogy: The Exam Preparation Strategy
+## Part 4: Real-World Analogy: The Exam Preparation Strategy
 
 Imagine a student studying for the SATs:
 - **No Replay Buffer (Correlated Data):** The student studies 500 geometry questions in a row on Monday, then 500 vocabulary questions on Tuesday. By Friday, the student has completely forgotten geometry due to catastrophic forgetting.
@@ -337,7 +351,7 @@ Imagine a student studying for the SATs:
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 ### 5.1 Problem Setup: 1-Layer Linear Neural Network
 To see the exact arithmetic down to machine precision, consider a single linear layer with 2 inputs and 2 discrete actions:
@@ -470,7 +484,7 @@ Every single arithmetic step is completely crystal clear and verified to exact d
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: The Atari Frame-Skipping & Frame-Stacking Pipeline
 **Problem:**
@@ -651,7 +665,7 @@ Notice that transition 4, which has the highest probability ($55.5\%$) of being 
 
 ---
 
-## 7. Deep Learning Connection & Application
+## Part 7: Deep Learning Connection & Application
 
 ### 1. Convolutional Nature Architecture (Mnih et al., 2015)
 The classic Nature DQN architecture processes $84 \times 84 \times 4$ frames through:
@@ -666,7 +680,7 @@ To ensure stable gradients across vastly different Atari games without tuning ga
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements:
 1. Exact numerical reproduction of the Part 5 hand calculations:
@@ -677,3 +691,7 @@ The accompanying Python script implements:
 
 See implementation in:
 [`11_reinforcement_learning/code/10_deep_q_networks.py`](./code/10_deep_q_networks.py)
+
+---
+
+**Bottom Navigation:** [← Module 11.9: Function Approximation & The Deadly Triad](./09_function_approximation_and_deadly_triad.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Module 11.11: Advanced DQN Extensions: The Rainbow Suite →](./11_rainbow_dqn_suite.md)

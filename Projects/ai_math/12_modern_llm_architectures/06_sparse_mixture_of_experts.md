@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 12:** [Modern LLM Architectures & Engineering from Scratch](./README.md)
+- **Topic:** Sparse Mixture of Experts (MoE): Top-K Routing, Auxiliary Losses & DeepSeek-V3 MoE / MLA
+- **Previous Chapter:** [Memory & Hardware Efficiency: FlashAttention-1/2/3 & Online Softmax](./05_flash_attention_online_softmax.md)
+- **Next Chapter:** [Pre-Training Engineering: Chinchilla Scaling Laws, WSD Schedules & Distributed Training (FSDP/ZeRO)](./07_pretraining_and_scaling_laws.md)
+- **Companion Code:** [06_sparse_mixture_of_experts.py](./code/06_sparse_mixture_of_experts.py)
+- **Prerequisites:** [Memory & Hardware Efficiency: FlashAttention-1/2/3 & Online Softmax](./05_flash_attention_online_softmax.md) · [Module 09: Transformers & LLMs](../09_transformers_and_llms/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~10 min read):** This chapter covers **Sparse Mixture of Experts (MoE): Top-K Routing, Auxiliary Losses & DeepSeek-V3 MoE / MLA** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 In traditional **dense** transformer architectures (like GPT-3, LLaMA 1/2, or Gemma), every single parameter in the network is activated for every single token:
 $$\text{Compute Cost per Token} \propto N_{\text{total}}$$
@@ -31,7 +45,7 @@ Token x -----------------------------------> Shared Expert E_shared (Always Acti
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The Classic Top-$K$ Sparse Gating Mechanism
 
@@ -109,7 +123,7 @@ $$y = \sum_{j=1}^{N_s} \operatorname{FFN}_{\text{shared}, j}(x) + \sum_{i \in \o
 
 ---
 
-## 3. Geometric & Physical Interpretation
+## Part 3: Geometric & Physical Interpretation
 
 ### 3.1 Voronoi Cell Partitioning of Feature Space
 The router weight matrix $W_g \in \mathbb{R}^{d \times E}$ can be viewed as $E$ anchor vectors in $d$-dimensional activation space:
@@ -131,7 +145,7 @@ The router partitions $\mathbb{R}^d$ into polyhedral **Voronoi cells**. When a t
 
 ---
 
-## 4. Real-World Analogy: The Multi-Specialty Hospital
+## Part 4: Real-World Analogy: The Multi-Specialty Hospital
 
 Consider a patient seeking healthcare:
 - **Dense Model:** Every patient must see all 100 doctors in the hospital (Cardiologist, Neurosurgeon, Dermatologist, Pediatrician...). It is enormously expensive, slow, and wasteful.
@@ -140,7 +154,7 @@ Consider a patient seeking healthcare:
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us trace a complete numerical forward pass of **Sparse MoE Top-$K$ Routing ($K = 2, E = 4$) with a Shared Expert** by hand.
 
@@ -214,7 +228,7 @@ $$y_{\text{total}} = \begin{bmatrix} 0.5 \\ 1.0 \end{bmatrix} + \begin{bmatrix} 
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Auxiliary Load Balancing Loss Calculation
 **Problem:**
@@ -310,14 +324,14 @@ Calculate FFN active parameters per token for each model layer.
 
 ---
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 - **Mixtral 8x7B & 8x22B (Mistral AI):** Popularized MoE in the open-weights ecosystem, proving that an 8x7B model (13B active params) could beat LLaMA-2 70B dense in reasoning and coding benchmarks.
 - **DeepSeek-V3 Architecture:** Features 671 billion total parameters with 37 billion active parameters per token, utilizing 1 shared expert and 256 routed experts (Top-8 routed). Trained for just \$6M compute, it redefined the economics of frontier AI!
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements:
 1. **Part 5 'AI by Hand' Numerical Verification:**
@@ -331,3 +345,7 @@ The accompanying Python script implements:
 
 See implementation in:
 [`12_modern_llm_architectures/code/06_sparse_mixture_of_experts.py`](./code/06_sparse_mixture_of_experts.py)
+
+---
+
+**Bottom Navigation:** [← Memory & Hardware Efficiency: FlashAttention-1/2/3 & Online Softmax](./05_flash_attention_online_softmax.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Pre-Training Engineering: Chinchilla Scaling Laws, WSD Schedules & Distributed Training (FSDP/ZeRO) →](./07_pretraining_and_scaling_laws.md)

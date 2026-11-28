@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 12:** [Modern LLM Architectures & Engineering from Scratch](./README.md)
+- **Topic:** Pre-Training Engineering: Chinchilla Scaling Laws, WSD Schedules & Distributed Training (FSDP/ZeRO)
+- **Previous Chapter:** [Sparse Mixture of Experts (MoE): Top-K Routing, Auxiliary Losses & DeepSeek-V3 MoE / MLA](./06_sparse_mixture_of_experts.md)
+- **Next Chapter:** [Parameter-Efficient Fine-Tuning: LoRA, QLoRA (NF4 Quantization) & DoRA](./08_peft_lora_and_qlora.md)
+- **Companion Code:** [07_pretraining_and_scaling_laws.py](./code/07_pretraining_and_scaling_laws.py)
+- **Prerequisites:** [Sparse Mixture of Experts (MoE): Top-K Routing, Auxiliary Losses & DeepSeek-V3 MoE / MLA](./06_sparse_mixture_of_experts.md) · [Module 09: Transformers & LLMs](../09_transformers_and_llms/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~12 min read):** This chapter covers **Pre-Training Engineering: Chinchilla Scaling Laws, WSD Schedules & Distributed Training (FSDP/ZeRO)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 Pre-training accounts for over **99% of the computational budget, energy, and wall-clock time** in the lifecycle of any Large Language Model. A single training run for a frontier foundation model (e.g., LLaMA-3 405B, DeepSeek-V3) requires tens of thousands of GPUs running continuously for months, consuming millions of megawatt-hours and tens of millions of dollars.
 
@@ -22,7 +36,7 @@ At this industrial scale, guessing hyperparameters or model sizes is catastrophi
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The Transformer FLOP Budget Equation
 
@@ -161,7 +175,7 @@ Total communication volume: $3N$ bytes per step vs. $2N$ bytes in DDP (only **50
 
 ---
 
-## 3. Geometric & Physical Interpretation
+## Part 3: Geometric & Physical Interpretation
 
 ### 3.1 Loss Hyperbolas in Iso-FLOP Space
 Plotting $\log N$ on the x-axis and $\log D$ on the y-axis, the compute constraint $C = 6ND \implies \log C = \log 6 + \log N + \log D$ forms straight downward-sloping lines ($45^\circ$ angle: $\log D = \text{const} - \log N$).
@@ -187,7 +201,7 @@ In WSD:
 
 ---
 
-## 4. Real-World Analogy: The Industrial Bakery
+## Part 4: Real-World Analogy: The Industrial Bakery
 
 Imagine opening an industrial bakery:
 - **Parameters $N$:** The number of specialized pastry chefs.
@@ -201,7 +215,7 @@ Imagine opening an industrial bakery:
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us work through a complete, concrete numerical trace of:
 1. **Chinchilla Compute & Token Allocation**
@@ -307,7 +321,7 @@ Trace learning rate at step $t = 50, 500, 900$:
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Chinchilla Optimal Allocation for a 1-Billion Parameter Model
 **Problem:**
@@ -393,7 +407,7 @@ Verify that $\|O\|_F \approx \sqrt{512}$ after orthogonalization. Show the first
 
 ---
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 - **DeepSeek-V3 & LLaMA-3 Pre-Training:**
   - LLaMA-3 8B was trained on **15 trillion tokens** ($D/N \approx 1,875$). This massive overtraining yielded a frontier-grade 8B model that rivals older 70B models, optimizing post-deployment serving economics.
@@ -404,7 +418,7 @@ Verify that $\|O\|_F \approx \sqrt{512}$ after orthogonalization. Show the first
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements:
 1. **Chinchilla Scaling & Compute Calculator:**
@@ -417,3 +431,7 @@ The accompanying Python script implements:
 
 See implementation in:
 [`12_modern_llm_architectures/code/07_pretraining_and_scaling_laws.py`](./code/07_pretraining_and_scaling_laws.py)
+
+---
+
+**Bottom Navigation:** [← Sparse Mixture of Experts (MoE): Top-K Routing, Auxiliary Losses & DeepSeek-V3 MoE / MLA](./06_sparse_mixture_of_experts.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Parameter-Efficient Fine-Tuning: LoRA, QLoRA (NF4 Quantization) & DoRA →](./08_peft_lora_and_qlora.md)

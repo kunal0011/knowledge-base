@@ -1,4 +1,22 @@
-## 1. Intuition & 101 Motivation
+# Reinforcement Learning from Human Feedback (RLHF) with PPO
+
+---
+
+## Pedagogical Navigation
+- **Module 11:** [Reinforcement Learning: Foundations to Frontier Reasoning](./README.md)
+- **Topic:** Reinforcement Learning from Human Feedback (RLHF) with PPO
+- **Previous Chapter:** [Decision Transformers & Trajectory Modeling](./26_decision_transformer.md)
+- **Next Chapter:** [Group Relative Policy Optimization (GRPO) & Frontier Reasoning (DeepSeek-R1)](./28_grpo_deepseek_r1.md)
+- **Companion Code:** [27_rlhf_ppo.py](./code/27_rlhf_ppo.py)
+- **Prerequisites:** [Decision Transformers & Trajectory Modeling](./26_decision_transformer.md) · [3.1 Probability](../03_probability_theory/01_probability_foundations_and_bayes.md), [3.3 Expectation](../03_probability_theory/03_expectation_variance_covariance.md), [5.4 First-Order Optimization](../05_optimization/04_first_order_algorithms.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~43 min read):** This chapter covers **Reinforcement Learning from Human Feedback (RLHF) with PPO** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 
 
@@ -128,7 +146,7 @@ RLHF harnesses this asymmetry by converting human preferences into a mathematica
 
 
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 
 
@@ -690,7 +708,7 @@ This mathematical reformulation is profoundly significant: it transforms the seq
 
 
 
-## 3. Geometric & Physical Interpretation
+## Part 3: Geometric & Physical Interpretation
 
 
 
@@ -742,7 +760,7 @@ Imagine a highly complex, rugged mountain landscape where the elevation represen
 
 
 
-## 4. Real-World Analogy: Speechwriter & Public Opinion Poll
+## Part 4: Real-World Analogy: Speechwriter & Public Opinion Poll
 
 
 
@@ -760,7 +778,7 @@ Imagine a politician (the **Actor**) trying to give a great speech.
 
 
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 
 
@@ -942,7 +960,7 @@ Notice how Token 3 receives a small POSITIVE reward (+0.02) because the Actor wa
 
 
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 
 
@@ -1472,7 +1490,7 @@ $\blacksquare$
 
 
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 
 
@@ -1498,8 +1516,22 @@ Gathering human preference data ($y_w \succ y_l$) is astronomically expensive an
 
 
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 
 
 See companion code: [code/27_rlhf_ppo.py](code/27_rlhf_ppo.py)
+
+---
+
+## Chapter Summary & Review Checklist
+
+- [ ] Can you explain **The Three Phases of RLHF** from first principles?
+- [ ] Can you explain **The Bradley-Terry Preference Model** from first principles?
+- [ ] Can you explain **The RLHF Policy Optimization Objective** from first principles?
+- [ ] Can you explain **Token-Level Reward Decomposition** from first principles?
+- [ ] Have you traced the Part 5 visual grid by hand and verified the Part 8 Python tests?
+
+---
+
+**Bottom Navigation:** [← Module 11.26: Decision Transformer](./26_decision_transformer.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Group Relative Policy Optimization (GRPO) & Frontier Reasoning (DeepSeek-R1) →](./28_grpo_deepseek_r1.md)

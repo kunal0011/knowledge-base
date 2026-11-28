@@ -1,5 +1,18 @@
 # Diffusion Models: DDPM, DDIM, Score-Based SDEs & Classifier-Free Guidance
 
+---
+
+## Pedagogical Navigation
+- **Module 10:** [Generative Modeling (VAEs, GANs, Diffusion, Flow Matching)](./README.md)
+- **Topic:** Diffusion Models: DDPM, DDIM, Score-Based SDEs & Classifier-Free Guidance
+- **Previous Chapter:** [Generative Adversarial Networks (GANs) & Wasserstein GAN](./03_generative_adversarial_networks_and_wgan.md)
+- **Next Chapter:** [Flow Matching Models & Continuous Normalizing Flows (CNFs)](./05_flow_matching_and_continuous_normalizing_flows.md)
+- **Companion Code:** [04_diffusion_models_ddpm_and_score_sdes.py](./code/04_diffusion_models_ddpm_and_score_sdes.py)
+- **Prerequisites:** [Generative Adversarial Networks (GANs) & Wasserstein GAN](./03_generative_adversarial_networks_and_wgan.md) · [3.7 Information Theory](../03_probability_theory/07_information_theory.md), [4.3 MLE](../04_mathematical_statistics/03_maximum_likelihood_estimation.md), [6.4 Backprop](../06_deep_learning_foundations/04_backpropagation_and_scratch_autograd.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
 > **Canonical Literature & Reference Foundations:**
 > - *Deep Learning: Foundations and Concepts* (Christopher M. Bishop & Hugh Bishop, Springer 2024, Ch. 19 "Generative Models")
 > - *Deep Generative Models* (Stefano Ermon & Aditya Grover, Stanford CS236 Monograph)
@@ -12,7 +25,10 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+> [!TIP]
+> **At a Glance (~22 min read):** This chapter covers **Diffusion Models: DDPM, DDIM, Score-Based SDEs & Classifier-Free Guidance** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 ### The Thermodynamic Analogy & The Denoising Paradigm
 In GANs and VAEs, a neural network is asked to perform an impossible, discontinuous leap: transform a simple isotropic Gaussian noise vector $\mathbf{z} \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$ into a complex, high-dimensional image $\mathbf{x} \in \mathbb{R}^{3 \times 512 \times 512}$ in a **single forward step**.
@@ -37,7 +53,7 @@ This single step requires the generator to resolve global semantics, anatomical 
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The Forward Diffusion Process
 
@@ -398,7 +414,7 @@ requiring only a single vector-Jacobian product (VJP)! This enables exact likeli
 
 ---
 
-## 3. Geometric & Algebraic Interpretation
+## Part 3: Geometric & Algebraic Interpretation
 
 ### The Denoising Vector Field Across Timesteps
 The score function $\nabla_{\mathbf{x}} \log p_t(\mathbf{x})$ defines a time-varying vector field:
@@ -408,7 +424,7 @@ The score function $\nabla_{\mathbf{x}} \log p_t(\mathbf{x})$ defines a time-var
 
 ---
 
-## 4. Real-World Analogy
+## Part 4: Real-World Analogy
 
 ### The Glass of Water & The Time-Reversal Movie
 - **The Forward Process (Entropy at Work):**
@@ -418,7 +434,7 @@ The score function $\nabla_{\mathbf{x}} \log p_t(\mathbf{x})$ defines a time-var
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us compute a complete DDPM forward noise injection, network prediction, simple loss, reverse step, and CFG extrapolation by hand with concrete toy numbers.
 
@@ -523,7 +539,7 @@ The conditioning direction $[0.2, -0.3]$ is doubled, aggressively forcing the de
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Analytical Derivation of the Posterior Variance $\tilde{\beta}_t$
 **Problem:** Prove that $\tilde{\beta}_t = \frac{1 - \bar{\alpha}_{t-1}}{1 - \bar{\alpha}_t} \beta_t$ minimizes the KL divergence between reverse transition $p_{\theta}(\mathbf{x}_{t-1} \mid \mathbf{x}_t)$ and true posterior $q(\mathbf{x}_{t-1} \mid \mathbf{x}_t, \mathbf{x}_0)$.
@@ -709,7 +725,7 @@ However, at $s = 15.0$, $\hat{x}_0$ overshoots violently to $-3.625$. When passe
 
 ---
 
-## 7. Deep Learning Connection & Application
+## Part 7: Deep Learning Connection & Application
 
 ### State-of-the-Art Production Architectures (2024–2026)
 1. **Latent Diffusion Models (Stable Diffusion 1.5, SDXL, SD 3):**
@@ -725,7 +741,7 @@ However, at $s = 15.0$, $\hat{x}_0$ overshoots violently to $-3.625$. When passe
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying verification script implements:
 1. Exact numerical verification of Part 5 hand calculations:
@@ -739,3 +755,7 @@ The accompanying verification script implements:
 
 See implementation in:
 [`10_generative_models/code/04_diffusion_models_ddpm_and_score_sdes.py`](./code/04_diffusion_models_ddpm_and_score_sdes.py)
+
+---
+
+**Bottom Navigation:** [← Generative Adversarial Networks (GANs) & Wasserstein GAN](./03_generative_adversarial_networks_and_wgan.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Flow Matching Models & Continuous Normalizing Flows (CNFs) →](./05_flow_matching_and_continuous_normalizing_flows.md)

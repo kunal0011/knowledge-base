@@ -2,6 +2,20 @@
 
 ---
 
+## Pedagogical Navigation
+- **Module 06:** [Deep Learning Foundations (NumPy & PyTorch)](./README.md)
+- **Topic:** Activation Functions & Gradient Flow (Sigmoid, Tanh, ReLU, GELU, Swish, Softmax)
+- **Previous Chapter:** [The Perceptron, Linear Models & Perceptron Convergence Theorem](./01_perceptron_and_linear_models.md)
+- **Next Chapter:** [Multilayer Perceptron (MLP) & Universal Approximation Theorem](./03_multilayer_perceptron_and_universal_approximation.md)
+- **Companion Code:** [02_activation_functions_and_gradient_flow.py](./code/02_activation_functions_and_gradient_flow.py)
+- **Prerequisites:** [The Perceptron, Linear Models & Perceptron Convergence Theorem](./01_perceptron_and_linear_models.md) · [Module 01](../01_linear_algebra/README.md), [Module 02](../02_multivariable_calculus/README.md), [Module 05: Optimization](../05_optimization/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~20 min read):** This chapter covers **Activation Functions & Gradient Flow (Sigmoid, Tanh, ReLU, GELU, Swish, Softmax)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
 ## Part 1: Intuition & 101 Motivation
 
 In deep neural networks, layers perform affine matrix transformations of their inputs:
@@ -702,3 +716,17 @@ Below is the verified, standalone test suite `06_deep_learning_foundations/code/
 4. Empirical 10-layer gradient flow simulation quantifying vanishing gradients in Sigmoid vs. stable flow in ReLU/GELU.
 
 Save the code and run it directly in Python 3.
+
+---
+
+## Chapter Summary & Review Checklist
+
+- [ ] Can you explain **The Sigmoid (Logistic) Function** from first principles?
+- [ ] Can you explain **The Hyperbolic Tangent (Tanh) Function** from first principles?
+- [ ] Can you explain **Rectified Linear Unit (ReLU)** from first principles?
+- [ ] Can you explain **Leaky ReLU & Parametric ReLU (PReLU)** from first principles?
+- [ ] Have you traced the Part 5 visual grid by hand and verified the Part 8 Python tests?
+
+---
+
+**Bottom Navigation:** [← The Perceptron, Linear Models & Perceptron Convergence Theorem](./01_perceptron_and_linear_models.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Multilayer Perceptron (MLP) & Universal Approximation Theorem →](./03_multilayer_perceptron_and_universal_approximation.md)

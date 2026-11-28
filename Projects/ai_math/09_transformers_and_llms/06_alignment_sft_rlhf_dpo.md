@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 09:** [Transformers, Large Language Models & Alignment](./README.md)
+- **Topic:** Alignment & Post-Training (SFT, RLHF with PPO, DPO)
+- **Previous Chapter:** [Pre-training Objectives & Compute-Optimal Scaling Laws (Chinchilla)](./05_pretraining_and_scaling_laws.md)
+- **Next Chapter:** [Taxonomy of Generative Models](../10_generative_models/01_taxonomy_of_generative_models.md)
+- **Companion Code:** [06_alignment_sft_rlhf_dpo.py](./code/06_alignment_sft_rlhf_dpo.py)
+- **Prerequisites:** [Pre-training Objectives & Compute-Optimal Scaling Laws (Chinchilla)](./05_pretraining_and_scaling_laws.md) · [1.2 Vector Norms](../01_linear_algebra/02_vector_norms_and_metrics.md), [6.4 Backprop](../06_deep_learning_foundations/04_backpropagation_and_scratch_autograd.md), [8.4 Seq2Seq & Attention](../08_recurrent_networks/04_seq2seq_and_attention.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~18 min read):** This chapter covers **Alignment & Post-Training (SFT, RLHF with PPO, DPO)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 A raw pre-trained foundation model is an astonishing simulator of internet text, but it is **not an assistant**.
 
@@ -40,7 +54,7 @@ To transform a raw probability distribution over internet text into a **Helpful,
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 Stage 1: Supervised Fine-Tuning (SFT)
 
@@ -246,7 +260,7 @@ KTO matches or exceeds DPO performance while learning directly from cheap, natur
 
 ---
 
-## 3. Geometric & Algebraic Interpretation
+## Part 3: Geometric & Algebraic Interpretation
 
 ```
                    INFORMATION GEOMETRY OF DPO
@@ -268,7 +282,7 @@ KTO matches or exceeds DPO performance while learning directly from cheap, natur
 
 ---
 
-## 4. Real-World Analogy
+## Part 4: Real-World Analogy
 
 ### The Master Sommelier / Wine Judge
 - **Pre-training:** Reading every book on chemistry, agriculture, and fermentation written since 1800.
@@ -279,7 +293,7 @@ KTO matches or exceeds DPO performance while learning directly from cheap, natur
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us trace a complete DPO loss and gradient calculation with exact hand arithmetic.
 
@@ -362,7 +376,7 @@ When the optimizer takes a gradient descent step $\theta \leftarrow \theta - \et
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Goodhart's Law and Reward Hacking in RLHF
 
@@ -581,7 +595,7 @@ $$\frac{\partial \mathcal{L}_{wl}}{\partial r_w} = -(1 - \sigma(r_w - r_l)), \qu
 
 ---
 
-## 7. Deep Learning Connection & Application
+## Part 7: Deep Learning Connection & Application
 
 ### Comparison of Modern Alignment Paradigms
 
@@ -595,7 +609,7 @@ $$\frac{\partial \mathcal{L}_{wl}}{\partial r_w} = -(1 - \sigma(r_w - r_l)), \qu
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying verification script implements:
 1. `sft_loss_with_masking`: Production-grade SFT cross-entropy loss utilizing `-100` label masking.
@@ -606,3 +620,17 @@ The accompanying verification script implements:
 
 See implementation in:
 [`09_transformers_and_llms/code/06_alignment_sft_rlhf_dpo.py`](./code/06_alignment_sft_rlhf_dpo.py)
+
+---
+
+## Chapter Summary & Review Checklist
+
+- [ ] Can you explain **Stage 1: Supervised Fine-Tuning (SFT)** from first principles?
+- [ ] Can you explain **Stage 2: Reward Modeling & The Bradley-Terry Preference Model** from first principles?
+- [ ] Can you explain **Stage 3: RLHF via Proximal Policy Optimization (PPO) (Christiano et al., 2017; Ouyang et al., 2022)** from first principles?
+- [ ] Can you explain **Direct Preference Optimization (DPO) (Rafailov et al., 2023)** from first principles?
+- [ ] Have you traced the Part 5 visual grid by hand and verified the Part 8 Python tests?
+
+---
+
+**Bottom Navigation:** [← Pre-training Objectives & Compute-Optimal Scaling Laws (Chinchilla)](./05_pretraining_and_scaling_laws.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Taxonomy of Generative Models →](../10_generative_models/01_taxonomy_of_generative_models.md)

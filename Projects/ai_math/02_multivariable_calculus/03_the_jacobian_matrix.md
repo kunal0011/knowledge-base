@@ -3,13 +3,18 @@
 ---
 
 ## Pedagogical Navigation
-- **Module 02:** Multivariable Calculus & Automatic Differentiation
-- **Previous Chapter:** [Chapter 2.2: Directional Derivatives & Gradients](./02_directional_derivatives_and_gradients.md)
-- **Next Chapter:** [Chapter 2.4: The Hessian Matrix & Curvature Analysis](./04_the_hessian_matrix.md)
+- **Module 02:** [Multivariable Calculus & Automatic Differentiation](./README.md)
+- **Topic:** The Jacobian Matrix
+- **Previous Chapter:** [Directional Derivatives & Gradients](./02_directional_derivatives_and_gradients.md)
+- **Next Chapter:** [The Hessian Matrix & Curvature Analysis](./04_the_hessian_matrix.md)
 - **Companion Code:** [03_the_jacobian_matrix.py](./code/03_the_jacobian_matrix.py)
+- **Prerequisites:** [Directional Derivatives & Gradients](./02_directional_derivatives_and_gradients.md) · [Module 01: Linear Algebra](../01_linear_algebra/README.md)
 - **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
 
 ---
+
+> [!TIP]
+> **At a Glance (~15 min read):** This chapter covers **The Jacobian Matrix** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
 
 ## Part 1: Intuition & 101 Motivation
 
@@ -516,3 +521,7 @@ The companion Python module [03_the_jacobian_matrix.py](./code/03_the_jacobian_m
 3. **Softmax Jacobian Verification:** Computes the analytical formula $J = \text{diag}(s) - s s^T$ and tests against PyTorch autograd functional Jacobian.
 4. **VJP vs. JVP Efficiency Benchmark:** Compares computational efficiency of matrix-free projections.
 5. **Polar Coordinate Transformation:** Confirms $\det(J) = r$ across random $(r, \theta)$ points.
+
+---
+
+**Bottom Navigation:** [← Directional Derivatives & Gradients](./02_directional_derivatives_and_gradients.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [The Hessian Matrix & Curvature Analysis →](./04_the_hessian_matrix.md)

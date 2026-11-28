@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 08:** [Recurrent Networks & Sequence Modeling](./README.md)
+- **Topic:** Gated Architectures (LSTM & GRU)
+- **Previous Chapter:** [The Exploding and Vanishing Gradient Problem in RNNs](./02_exploding_and_vanishing_gradients.md)
+- **Next Chapter:** [Sequence-to-Sequence Models & Classical Attention (Bahdanau, Luong)](./04_seq2seq_and_attention.md)
+- **Companion Code:** [03_gated_architectures_lstm_and_gru.py](./code/03_gated_architectures_lstm_and_gru.py)
+- **Prerequisites:** [The Exploding and Vanishing Gradient Problem in RNNs](./02_exploding_and_vanishing_gradients.md) · [Module 06: Deep Learning Foundations](../06_deep_learning_foundations/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~17 min read):** This chapter covers **Gated Architectures (LSTM & GRU)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 In Chapter 8.2, we uncovered the fundamental mathematical dilemma of Vanilla Recurrent Neural Networks: repeatedly applying the non-linear recurrent transformation $\mathbf{h}_t = \tanh(\mathbf{W}_{hh} \mathbf{h}_{t-1} + \mathbf{W}_{xh} \mathbf{x}_t)$ creates a long-term Jacobian chain product:
 $$\prod_{k=t+1}^T \operatorname{diag}(1 - \mathbf{h}_k^2) \mathbf{W}_{hh}$$
@@ -24,7 +38,7 @@ In 2014, Kyunghyun Cho et al. introduced the **Gated Recurrent Unit (GRU)**, whi
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ```
                      LONG SHORT-TERM MEMORY (LSTM) CELL
@@ -268,7 +282,7 @@ In both architectures:
 
 ---
 
-## 3. Geometric & Algebraic Interpretation
+## Part 3: Geometric & Algebraic Interpretation
 
 ### The Gated Phase Space Topology
 In a Vanilla RNN, the state transformation $\mathbf{h}_t = \tanh(\mathbf{W}\mathbf{h}_{t-1})$ warps, rotates, and squashes the entire phase space simultaneously.
@@ -279,7 +293,7 @@ In an LSTM:
 
 ---
 
-## 4. Real-World Analogy
+## Part 4: Real-World Analogy
 
 ### The Industrial Factory Assembly Line (LSTM)
 - **Cell State ($\mathbf{c}_t$):** A continuous, heavy-duty industrial conveyor belt running through a massive factory. Items placed on the belt remain on the belt by inertia unless acted upon.
@@ -289,7 +303,7 @@ In an LSTM:
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us trace forward and backward propagation through a complete LSTM cell with concrete hand arithmetic.
 
@@ -372,7 +386,7 @@ Look at this calculation: the gradient flows directly from $c_t$ to $c_{t-1}$ sc
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Parameter Count Derivation: LSTM vs. GRU
 
@@ -550,7 +564,7 @@ This analytical trace proves why initializing forget gate biases to large positi
 
 ---
 
-## 7. Deep Learning Connection & Application
+## Part 7: Deep Learning Connection & Application
 
 ### 1. Fused Gate Kernel Optimization in cuDNN
 In production implementations (`torch.nn.LSTM`), PyTorch does not execute 4 separate matrix-vector products. Instead, it stacks all 4 weight matrices into a single monolithic weight tensor:
@@ -561,7 +575,7 @@ Then, a fused CUDA element-wise kernel applies $\sigma$ and $\tanh$ activations 
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying verification script implements:
 1. `LSTMCellScratch`: Pure NumPy implementation of forward pass and analytical backward pass.
@@ -572,3 +586,7 @@ The accompanying verification script implements:
 
 See implementation in:
 [`08_recurrent_networks/code/03_gated_architectures_lstm_and_gru.py`](./code/03_gated_architectures_lstm_and_gru.py)
+
+---
+
+**Bottom Navigation:** [← The Exploding and Vanishing Gradient Problem in RNNs](./02_exploding_and_vanishing_gradients.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Sequence-to-Sequence Models & Classical Attention (Bahdanau, Luong) →](./04_seq2seq_and_attention.md)

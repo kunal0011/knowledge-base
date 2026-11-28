@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 13:** [Frontier Reasoning & Inference-Time Compute from Scratch](./README.md)
+- **Topic:** Cold-Start Data, Multi-Stage Alignment & Reasoning Distillation
+- **Previous Chapter:** [Pure Reinforcement Learning for Reasoning: DeepSeek-R1-Zero & The "Aha" Moment Emergence](./06_pure_rl_reasoning_r1_zero.md)
+- **Next Chapter:** [Self-Correction, Backtracking & External Verification Loops (Python Sandboxes & Lean 4)](./08_self_correction_and_backtracking.md)
+- **Companion Code:** [07_distillation_and_cold_start.py](./code/07_distillation_and_cold_start.py)
+- **Prerequisites:** [Pure Reinforcement Learning for Reasoning: DeepSeek-R1-Zero & The "Aha" Moment Emergence](./06_pure_rl_reasoning_r1_zero.md) · [9.6 Alignment](../09_transformers_and_llms/06_alignment_sft_rlhf_dpo.md), [11.23 MCTS](../11_reinforcement_learning/23_mcts_and_alphazero.md), [11.28 GRPO](../11_reinforcement_learning/28_grpo_deepseek_r1.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~11 min read):** This chapter covers **Cold-Start Data, Multi-Stage Alignment & Reasoning Distillation** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 While DeepSeek-R1-Zero proved that reasoning capabilities can emerge purely from reinforcement learning without human demonstrations, the resulting model had severe practical limitations:
 1. **Poor Readability & Formatting:** Thoughts were stream-of-consciousness, frequently lacking paragraph breaks or clean mathematical notation.
@@ -46,7 +60,7 @@ DeepSeek proved that fine-tuning small dense models (e.g. Qwen2.5, LLaMA-3) dire
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The 4-Stage DeepSeek-R1 Architecture
 
@@ -117,7 +131,7 @@ $$\nabla_\theta \mathcal{L}_{\text{GRPO}} = \mathbf{0}$$
 
 ---
 
-## 3. Geometric & Physical Interpretation
+## Part 3: Geometric & Physical Interpretation
 
 ### 3.1 Geodesic Transfer in Parameter Space
 The 671B parameter teacher possesses an immense search volume capable of circumnavigating high-dimensional energy barriers. Once the teacher charts a successful geodesic path $(z_1 \to z_2 \to \dots \to y^*)$, sequence-level distillation burns this trajectory directly into the student's lower-dimensional parameter manifold.
@@ -136,7 +150,7 @@ The 671B parameter teacher possesses an immense search volume capable of circumn
 
 ---
 
-## 4. Real-World Analogy: The Master Chef and the Apprentice
+## Part 4: Real-World Analogy: The Master Chef and the Apprentice
 
 - **RL from Scratch on a 1.5B Model:**
   Leaving a novice culinary student alone in an empty kitchen with raw ingredients and saying: *"Invent a Michelin 3-star chocolate soufflé from scratch. If it collapses, you get 0 points. If it's perfect, you pass."* The student bakes 1,000 collapsed soufflés and learns nothing because they never taste success.
@@ -145,7 +159,7 @@ The 671B parameter teacher possesses an immense search volume capable of circumn
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us execute a complete, cell-by-cell numerical trace of:
 1. **Student Model Softmax Probability Generation**
@@ -254,7 +268,7 @@ Let us execute a complete, cell-by-cell numerical trace of:
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Why Small Models Fail at Cold-Start Exploration
 **Problem:**
@@ -357,7 +371,7 @@ $$32 \times 0.798 = \mathbf{25.536}$$ correct solutions per problem.
 
 ---
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 - **DeepSeek-R1-Distill Models:**
   - `DeepSeek-R1-Distill-Qwen-1.5B`: Outperforms all open 7B models on MATH (80.0%).
@@ -367,7 +381,7 @@ $$32 \times 0.798 = \mathbf{25.536}$$ correct solutions per problem.
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements:
 1. **Part 5 'AI by Hand' Numerical Verification:**
@@ -379,3 +393,7 @@ The accompanying Python script implements:
 
 See implementation in:
 [`13_reasoning_and_test_time_compute/code/07_distillation_and_cold_start.py`](./code/07_distillation_and_cold_start.py)
+
+---
+
+**Bottom Navigation:** [← Pure Reinforcement Learning for Reasoning: DeepSeek-R1-Zero & The "Aha" Moment Emergence](./06_pure_rl_reasoning_r1_zero.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Self-Correction, Backtracking & External Verification Loops (Python Sandboxes & Lean 4) →](./08_self_correction_and_backtracking.md)

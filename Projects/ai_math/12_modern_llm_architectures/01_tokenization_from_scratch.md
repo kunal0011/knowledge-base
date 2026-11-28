@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 12:** [Modern LLM Architectures & Engineering from Scratch](./README.md)
+- **Topic:** Modern Tokenization from Scratch: BPE, Byte-Level BPE & Tiktoken
+- **Previous Chapter:** [Group Relative Policy Optimization (GRPO) & Frontier Reasoning (DeepSeek-R1)](../11_reinforcement_learning/28_grpo_deepseek_r1.md)
+- **Next Chapter:** [Modern Core Blocks: Pre-RMSNorm, SwiGLU & Residual Scaling](./02_modern_core_blocks.md)
+- **Companion Code:** [01_tokenization_from_scratch.py](./code/01_tokenization_from_scratch.py)
+- **Prerequisites:** [Module 09: Transformers & LLMs](../09_transformers_and_llms/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~11 min read):** This chapter covers **Modern Tokenization from Scratch: BPE, Byte-Level BPE & Tiktoken** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 Before a Large Language Model can process text, the text must be translated from a stream of human characters into an array of discrete numerical identifiers (**tokens**):
 $$\text{"Hello, world!"} \longrightarrow [15496, 11, 995, 0]$$
@@ -18,7 +32,7 @@ In this chapter, inspired by Sebastian Raschka's *Build a Large Language Model (
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The Classic Byte-Pair Encoding (BPE) Algorithm
 
@@ -87,7 +101,7 @@ By running BPE independently within each regex match, words are prevented from m
 
 ---
 
-## 3. Geometric & Physical Interpretation
+## Part 3: Geometric & Physical Interpretation
 
 ### 3.1 Compression Ratio & Vocabulary Sizing
 Tokenization can be viewed through information theory as an adaptive **Lempel-Ziv dictionary compression transform**:
@@ -110,7 +124,7 @@ Token Count T
 
 ---
 
-## 4. Real-World Analogy: Stenography & Shorthand
+## Part 4: Real-World Analogy: Stenography & Shorthand
 
 Imagine court stenographers taking notes at 250 words per minute:
 - If they wrote out every individual letter (character-level), their hands could never keep up.
@@ -120,7 +134,7 @@ Imagine court stenographers taking notes at 250 words per minute:
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us trace the complete BPE training process by hand on a concrete toy training corpus.
 
@@ -250,7 +264,7 @@ Select `('l', 'o')` (count 7).
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Tokenizing an Unseen Word at Inference Time
 **Problem:**
@@ -351,7 +365,7 @@ By enforcing these boundaries, BPE is explicitly forbidden from merging `"now"` 
 
 ---
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 - **Why LLMs Struggle with "Strawberry":**
   When an LLM is asked *"How many r's are in strawberry?"*, it often answers 2 instead of 3. Why?
@@ -361,7 +375,7 @@ By enforcing these boundaries, BPE is explicitly forbidden from merging `"now"` 
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements:
 1. **Part 5 'AI by Hand' Numerical Verification:**
@@ -374,3 +388,7 @@ The accompanying Python script implements:
 
 See implementation in:
 [`12_modern_llm_architectures/code/01_tokenization_from_scratch.py`](./code/01_tokenization_from_scratch.py)
+
+---
+
+**Bottom Navigation:** [← Group Relative Policy Optimization (GRPO) & Frontier Reasoning (DeepSeek-R1)](../11_reinforcement_learning/28_grpo_deepseek_r1.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Modern Core Blocks: Pre-RMSNorm, SwiGLU & Residual Scaling →](./02_modern_core_blocks.md)

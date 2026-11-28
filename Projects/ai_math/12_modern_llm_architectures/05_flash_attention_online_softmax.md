@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 12:** [Modern LLM Architectures & Engineering from Scratch](./README.md)
+- **Topic:** Memory & Hardware Efficiency: FlashAttention-1/2/3 & Online Softmax
+- **Previous Chapter:** [Attention Evolution: MHA, MQA, Grouped-Query Attention (GQA) & The KV Cache](./04_attention_and_kv_cache.md)
+- **Next Chapter:** [Sparse Mixture of Experts (MoE): Top-K Routing, Auxiliary Losses & DeepSeek-V3 MoE / MLA](./06_sparse_mixture_of_experts.md)
+- **Companion Code:** [05_flash_attention_online_softmax.py](./code/05_flash_attention_online_softmax.py)
+- **Prerequisites:** [Attention Evolution: MHA, MQA, Grouped-Query Attention (GQA) & The KV Cache](./04_attention_and_kv_cache.md) · [Module 09: Transformers & LLMs](../09_transformers_and_llms/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~11 min read):** This chapter covers **Memory & Hardware Efficiency: FlashAttention-1/2/3 & Online Softmax** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 In standard self-attention, given query $Q \in \mathbb{R}^{L \times d}$, key $K \in \mathbb{R}^{L \times d}$, and value $V \in \mathbb{R}^{L \times d}$, the attention operation is expressed as:
 $$\mathbf{S} = Q K^T \in \mathbb{R}^{L \times L}, \quad \mathbf{P} = \operatorname{softmax}\left( \frac{\mathbf{S}}{\sqrt{d}} \right) \in \mathbb{R}^{L \times L}, \quad \mathbf{O} = \mathbf{P} V \in \mathbb{R}^{L \times d}$$
@@ -33,7 +47,7 @@ Enter **FlashAttention** (Tri Dao et al., NeurIPS 2022, 2023, 2024):
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The Standard 3-Pass Softmax vs. Online Softmax
 
@@ -110,7 +124,7 @@ Let on-chip SRAM capacity per Streaming Multiprocessor be $M$ bytes.
 
 ---
 
-## 3. Geometric & Physical Interpretation
+## Part 3: Geometric & Physical Interpretation
 
 ### 3.1 Streaming Center of Mass (Convex Combination)
 The attention output $O$ is a convex combination of value vectors: $O = \sum p_i v_i$.
@@ -132,7 +146,7 @@ When chunk 2 arrives with a higher maximum $m_2 > m_1$, the old mass $d_1$ is co
 
 ---
 
-## 4. Real-World Analogy: Running Average in Your Head
+## Part 4: Real-World Analogy: Running Average in Your Head
 
 Imagine an accountant calculating the average transaction value of 10,000 receipts:
 - **Standard Attention:** Photocopies all 10,000 receipts, lays them out across an entire football field (HBM memory explosion), sums them up, and divides by 10,000.
@@ -144,7 +158,7 @@ Imagine an accountant calculating the average transaction value of 10,000 receip
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us trace **Online Softmax across distinct blocks** by hand on a concrete numerical sequence and prove that it matches the global softmax identically.
 
@@ -224,7 +238,7 @@ We apply the safe softmax trick.
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: FlashAttention-2 vs. FlashAttention-3
 **Problem:**
@@ -340,14 +354,14 @@ Block 2 ($i=1, j=2$): $\mathbf{K}_2 = \mathbf{V}_2 = \begin{bmatrix} 1 & 1 \\ 0 
 
 ---
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 - **PyTorch Native Integration:** In PyTorch 2.0+, `torch.nn.functional.scaled_dot_product_attention` automatically detects GPU capabilities and routes to the FlashAttention CUDA kernel if installed.
 - **Enabling Long Contexts (128k - 1M):** Without FlashAttention, models like LLaMA 3.1 (128k context) and Gemini 1.5 (1M+ context) would run out of GPU memory immediately during pre-training.
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements:
 1. **Part 5 'AI by Hand' Numerical Verification:**
@@ -361,3 +375,7 @@ The accompanying Python script implements:
 
 See implementation in:
 [`12_modern_llm_architectures/code/05_flash_attention_online_softmax.py`](./code/05_flash_attention_online_softmax.py)
+
+---
+
+**Bottom Navigation:** [← Attention Evolution: MHA, MQA, Grouped-Query Attention (GQA) & The KV Cache](./04_attention_and_kv_cache.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Sparse Mixture of Experts (MoE): Top-K Routing, Auxiliary Losses & DeepSeek-V3 MoE / MLA →](./06_sparse_mixture_of_experts.md)

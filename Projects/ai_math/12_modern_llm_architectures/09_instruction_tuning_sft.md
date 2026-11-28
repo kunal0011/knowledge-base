@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 12:** [Modern LLM Architectures & Engineering from Scratch](./README.md)
+- **Topic:** Post-Training I: Supervised Instruction Fine-Tuning (SFT) & Multi-Turn Trajectory Packing
+- **Previous Chapter:** [Parameter-Efficient Fine-Tuning: LoRA, QLoRA (NF4 Quantization) & DoRA](./08_peft_lora_and_qlora.md)
+- **Next Chapter:** [Post-Training II: Direct Preference Alignment (DPO, ORPO & SimPO)](./10_preference_alignment_dpo.md)
+- **Companion Code:** [09_instruction_tuning_sft.py](./code/09_instruction_tuning_sft.py)
+- **Prerequisites:** [Parameter-Efficient Fine-Tuning: LoRA, QLoRA (NF4 Quantization) & DoRA](./08_peft_lora_and_qlora.md) · [Module 09: Transformers & LLMs](../09_transformers_and_llms/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~11 min read):** This chapter covers **Post-Training I: Supervised Instruction Fine-Tuning (SFT) & Multi-Turn Trajectory Packing** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 Pre-training yields a powerful autocomplete engine. However, raw base models do not follow instructions, often continuing a user's question with more questions or generating endless web-scraped boilerplate.
 
@@ -30,7 +44,7 @@ At production scale, SFT engineering relies on two foundational techniques:
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The SFT Loss with Target Masking
 
@@ -79,7 +93,7 @@ $$\operatorname{PosID}(t) = t - \text{start\_index}(\operatorname{DocID}(t))$$
 
 ---
 
-## 3. Geometric & Physical Interpretation
+## Part 3: Geometric & Physical Interpretation
 
 ### 3.1 Block-Diagonal Causal Topology
 In standard attention, the connectivity graph is a single directed acyclic tournament.
@@ -106,7 +120,7 @@ $$I(D_k; D_{k'}) = 0 \quad \forall k \neq k'$$
 
 ---
 
-## 4. Real-World Analogy: The Examination & The Postal Box
+## Part 4: Real-World Analogy: The Examination & The Postal Box
 
 1. **Prompt-Response Masking (The Exam):**
    In a history examination, the question printed on the paper is: *"In what year did the French Revolution begin?"*
@@ -117,7 +131,7 @@ $$I(D_k; D_{k'}) = 0 \quad \forall k \neq k'$$
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us execute a complete, step-by-step numerical trace of:
 1. **Packed Sequence Layout (2 Documents)**
@@ -222,7 +236,7 @@ Only indices $t = 2$ and $t = 4$ have $\text{target} \neq -100$:
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Compute Efficiency Gain of Sample Packing vs. Padding
 **Problem:**
@@ -333,7 +347,7 @@ Identify the special tokens, the total sequence length, and which tokens receive
 
 ---
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 - **Axolotl & LLaMA-Factory:** Open-source LLM post-training harnesses rely on Multipack algorithms that bin-pack sequences into fixed context lengths (e.g. 8192) using the first-fit decreasing (FFD) algorithm.
 - **FlashAttention-2 Varlen Mode:**
@@ -341,7 +355,7 @@ Identify the special tokens, the total sequence length, and which tokens receive
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements:
 1. **Part 5 'AI by Hand' Numerical Verification:**
@@ -357,3 +371,7 @@ The accompanying Python script implements:
 
 See implementation in:
 [`12_modern_llm_architectures/code/09_instruction_tuning_sft.py`](./code/09_instruction_tuning_sft.py)
+
+---
+
+**Bottom Navigation:** [← Parameter-Efficient Fine-Tuning: LoRA, QLoRA (NF4 Quantization) & DoRA](./08_peft_lora_and_qlora.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Post-Training II: Direct Preference Alignment (DPO, ORPO & SimPO) →](./10_preference_alignment_dpo.md)

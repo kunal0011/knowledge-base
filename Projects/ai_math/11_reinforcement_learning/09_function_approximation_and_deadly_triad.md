@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 11:** [Reinforcement Learning: Foundations to Frontier Reasoning](./README.md)
+- **Topic:** Module 11.9: Function Approximation & The Deadly Triad
+- **Previous Chapter:** [Module 11.8: Multi-Step Bootstrapping & Eligibility Traces: TD(λ)](./08_multi_step_and_eligibility_traces.md)
+- **Next Chapter:** [Module 11.10: Deep Q-Networks (DQN)](./10_deep_q_networks.md)
+- **Companion Code:** [09_function_approximation_and_deadly_triad.py](./code/09_function_approximation_and_deadly_triad.py)
+- **Prerequisites:** [Module 11.8: Multi-Step Bootstrapping & Eligibility Traces: TD(λ)](./08_multi_step_and_eligibility_traces.md) · [3.1 Probability](../03_probability_theory/01_probability_foundations_and_bayes.md), [3.3 Expectation](../03_probability_theory/03_expectation_variance_covariance.md), [5.4 First-Order Optimization](../05_optimization/04_first_order_algorithms.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~22 min read):** This chapter covers **Module 11.9: Function Approximation & The Deadly Triad** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 In real-world applications of reinforcement learning, the state space $\mathcal{S}$ is vastly too large to store in a lookup table:
 - Backgammon has $\approx 10^{20}$ states.
@@ -38,7 +52,7 @@ When all three conditions are present, value estimates can blow up to $\pm \inft
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The Mean Squared Value Error (MSVE)
 
@@ -328,7 +342,7 @@ $$-\frac{1}{2} \nabla_{\mathbf{w}} \text{MSPBE}(\mathbf{w}) \approx \mathbf{A}^\
 
 ---
 
-## 3. Geometric Interpretation: Warping of the Projection Manifold
+## Part 3: Geometric Interpretation: Warping of the Projection Manifold
 
 In the $|\mathcal{S}|$-dimensional state space:
 - The realizable function approximations span a low-dimensional flat hyperplane $\mathcal{H} = \operatorname{span}(\mathbf{\Phi})$.
@@ -353,7 +367,7 @@ In the $|\mathcal{S}|$-dimensional state space:
 
 ---
 
-## 4. Real-World Analogy: The Acoustic Feedback Loop (Larsen Effect)
+## Part 4: Real-World Analogy: The Acoustic Feedback Loop (Larsen Effect)
 
 Think of the Deadly Triad as a **screeching PA system at a rock concert**:
 1. **Bootstrapping (The Microphone):** The microphone picks up sound and feeds it back into the audio processor.
@@ -369,7 +383,7 @@ Combine all three, and an infinitesimal whisper creates an explosive, ear-splitt
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 ### 5.1 Problem Setup: Tsitsiklis & Van Roy 2-State Divergence Example
 We consider the simplest possible system that diverges:
@@ -561,7 +575,7 @@ $$\hat{\mathbf{V}}_{\text{TD}} = \mathbf{\Phi} \mathbf{w}_{\text{TD}} = \begin{b
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 3: Numerical Verification of the Tsitsiklis-Van Roy Error Bound
 
@@ -718,7 +732,7 @@ Because $\mathbb{E}[X Y] = \mathbb{E}[X]\mathbb{E}[Y] + \operatorname{Cov}(X, Y)
 
 ---
 
-## 7. Deep Learning Connection & Application
+## Part 7: Deep Learning Connection & Application
 
 ### 1. How Deep Q-Networks (DQN) Tamed the Deadly Triad (Mnih et al., 2015)
 DQN successfully combined all three elements of the Deadly Triad (Neural Networks + Bootstrapping + Off-Policy Replay) through two breakthrough engineering innovations:
@@ -741,7 +755,7 @@ Unlike semi-gradient TD which follows a biased gradient direction, GTD2's two-ti
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script verifies:
 1. Exact numerical reproduction of Part 5 hand calculations ($w_1 = 1.4000, w_2 = 1.9600, w_3 = 2.7440, w_4 = 3.8416, w_5 = 5.37824$) matching machine precision to $< 10^{-14}$.
@@ -750,3 +764,7 @@ The accompanying Python script verifies:
 
 See implementation in:
 [`11_reinforcement_learning/code/09_function_approximation_and_deadly_triad.py`](./code/09_function_approximation_and_deadly_triad.py)
+
+---
+
+**Bottom Navigation:** [← Module 11.8: Multi-Step Bootstrapping & Eligibility Traces: TD(λ)](./08_multi_step_and_eligibility_traces.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Module 11.10: Deep Q-Networks (DQN) →](./10_deep_q_networks.md)

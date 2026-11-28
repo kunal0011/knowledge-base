@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 09:** [Transformers, Large Language Models & Alignment](./README.md)
+- **Topic:** Modern Efficiency (MQA, GQA, FlashAttention, MoE, KV-Cache)
+- **Previous Chapter:** [Transformer Architectures (BERT, GPT, T5)](./03_transformer_architectures.md)
+- **Next Chapter:** [Pre-training Objectives & Compute-Optimal Scaling Laws (Chinchilla)](./05_pretraining_and_scaling_laws.md)
+- **Companion Code:** [04_modern_efficiency.py](./code/04_modern_efficiency.py)
+- **Prerequisites:** [Transformer Architectures (BERT, GPT, T5)](./03_transformer_architectures.md) · [1.2 Vector Norms](../01_linear_algebra/02_vector_norms_and_metrics.md), [6.4 Backprop](../06_deep_learning_foundations/04_backpropagation_and_scratch_autograd.md), [8.4 Seq2Seq & Attention](../08_recurrent_networks/04_seq2seq_and_attention.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~18 min read):** This chapter covers **Modern Efficiency (MQA, GQA, FlashAttention, MoE, KV-Cache)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 As Large Language Models scaled from billions to hundreds of billions of parameters, artificial intelligence hit a fundamental physical bottleneck: **The Memory Bandwidth Wall**.
 
@@ -21,7 +35,7 @@ To conquer this memory wall, modern LLM architecture underwent four seismic engi
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ```
                      MHA vs. GQA vs. MQA ARCHITECTURAL COMPARISON
@@ -254,7 +268,7 @@ $$\mathbf{c}_t^{KV} \in \mathbb{R}^{d_c}, \quad \text{where } d_c \ll H \cdot d_
 
 ---
 
-## 3. Geometric & Algebraic Interpretation
+## Part 3: Geometric & Algebraic Interpretation
 
 ### The Roofline Model for LLM Inference
 
@@ -278,7 +292,7 @@ In the token-by-token decode phase, reading $W$ weights and $K$ cache bytes to p
 
 ---
 
-## 4. Real-World Analogy
+## Part 4: Real-World Analogy
 
 ### The Consulting Firm with Specialist Partners (MoE)
 - **Dense Transformer:** A single generalist consultant answers every single question—from tax law to brain surgery to poetry. Because one brain must hold all human knowledge, they are expensive to query.
@@ -291,7 +305,7 @@ In the token-by-token decode phase, reading $W$ weights and $K$ cache bytes to p
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us trace a complete Grouped-Query Attention (GQA) calculation with exact hand arithmetic.
 
@@ -360,7 +374,7 @@ Notice the massive memory savings: We produced 4 distinct query representations 
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: KV-Cache Memory Calculation (LLaMA-3 70B: MHA vs. GQA)
 
@@ -609,7 +623,7 @@ DeepSeek's MLA drastically outperforms GQA in memory efficiency by compressing a
 
 ---
 
-## 7. Deep Learning Connection & Application
+## Part 7: Deep Learning Connection & Application
 
 ### State-of-the-Art Architecture Implementations
 
@@ -621,7 +635,7 @@ DeepSeek's MLA drastically outperforms GQA in memory efficiency by compressing a
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying verification script implements:
 1. `GroupedQueryAttention`: Complete, vectorized PyTorch implementation supporting MHA, GQA, and MQA.
@@ -632,3 +646,17 @@ The accompanying verification script implements:
 
 See implementation in:
 [`09_transformers_and_llms/code/04_modern_efficiency.py`](./code/04_modern_efficiency.py)
+
+---
+
+## Chapter Summary & Review Checklist
+
+- [ ] Can you explain **The KV-Cache Mechanics** from first principles?
+- [ ] Can you explain **MHA vs. MQA vs. GQA (Ainslie et al., 2023)** from first principles?
+- [ ] Can you explain **FlashAttention & The Online Softmax Algorithm (Dao et al., 2022, 2023)** from first principles?
+- [ ] Can you explain **Sparse Mixture of Experts (MoE) (Shazeer et al., 2017)** from first principles?
+- [ ] Have you traced the Part 5 visual grid by hand and verified the Part 8 Python tests?
+
+---
+
+**Bottom Navigation:** [← Transformer Architectures (BERT, GPT, T5)](./03_transformer_architectures.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Pre-training Objectives & Compute-Optimal Scaling Laws (Chinchilla) →](./05_pretraining_and_scaling_laws.md)

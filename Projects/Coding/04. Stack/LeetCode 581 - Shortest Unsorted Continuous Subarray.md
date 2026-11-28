@@ -183,6 +183,8 @@ class Solution:
 
 ##### Monotonic Stack Approach ($\mathcal{O}(N)$ Space)
 ```python
+from typing import List
+
 class SolutionStack:
     def findUnsortedSubarray(self, nums: List[int]) -> int:
         n = len(nums)

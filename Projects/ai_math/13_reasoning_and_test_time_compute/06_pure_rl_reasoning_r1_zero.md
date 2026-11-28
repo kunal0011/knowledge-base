@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 13:** [Frontier Reasoning & Inference-Time Compute from Scratch](./README.md)
+- **Topic:** Pure Reinforcement Learning for Reasoning: DeepSeek-R1-Zero & The "Aha" Moment Emergence
+- **Previous Chapter:** [Tree Search & Monte Carlo Tree Search (MCTS) for Language Models (Tree of Thoughts & PUCT)](./05_mcts_tree_search.md)
+- **Next Chapter:** [Cold-Start Data, Multi-Stage Alignment & Reasoning Distillation](./07_distillation_and_cold_start.md)
+- **Companion Code:** [06_pure_rl_reasoning_r1_zero.py](./code/06_pure_rl_reasoning_r1_zero.py)
+- **Prerequisites:** [Tree Search & Monte Carlo Tree Search (MCTS) for Language Models (Tree of Thoughts & PUCT)](./05_mcts_tree_search.md) · [9.6 Alignment](../09_transformers_and_llms/06_alignment_sft_rlhf_dpo.md), [11.23 MCTS](../11_reinforcement_learning/23_mcts_and_alphazero.md), [11.28 GRPO](../11_reinforcement_learning/28_grpo_deepseek_r1.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~12 min read):** This chapter covers **Pure Reinforcement Learning for Reasoning: DeepSeek-R1-Zero & The "Aha" Moment Emergence** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 Prior to the release of **DeepSeek-R1** in January 2025, the established dogma of artificial intelligence asserted that Large Language Models could not learn complex reasoning without extensive human-curated demonstration data. Industrial post-training pipelines universally followed a rigid sequence:
 1. Collect tens of thousands of human chain-of-thought demonstrations.
@@ -39,7 +53,7 @@ The result was a historic milestone in machine learning. Without a single human 
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The Rule-Based Verification Reward Function
 
@@ -100,7 +114,7 @@ During pure RL training, the model exhibits two distinct behavioral phenomena:
 
 ---
 
-## 3. Geometric & Physical Interpretation
+## Part 3: Geometric & Physical Interpretation
 
 ### 3.1 Thermodynamic Entropy Expansion and Collapse
 The reasoning process in R1-Zero can be understood through non-equilibrium statistical mechanics:
@@ -122,7 +136,7 @@ The reasoning process in R1-Zero can be understood through non-equilibrium stati
 
 ---
 
-## 4. Real-World Analogy: The Locked Puzzle Box
+## Part 4: Real-World Analogy: The Locked Puzzle Box
 
 Imagine a prisoner given a wooden puzzle box with 10 interlocking sliding tiles:
 - **No Instructions (Zero SFT):** Nobody shows the prisoner how to open the box. There are no tutorial videos or expert demonstrations.
@@ -135,7 +149,7 @@ Imagine a prisoner given a wooden puzzle box with 10 interlocking sliding tiles:
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us execute a complete, step-by-step numerical trace of:
 1. **Rule-Based Reward Evaluation across a Group of $G = 4$ Rollouts**
@@ -260,7 +274,7 @@ To ensure the policy does not collapse during GRPO, a KL penalty is computed per
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Transcript Anatomy of the "Aha!" Moment
 **Problem:**
@@ -398,14 +412,14 @@ Compute the effective regularized reward for both cases using the per-token KL e
 
 ---
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 - **DeepSeek-R1-Zero (671B MoE):** Achieved an AIME 2024 pass rate of **71.0%** (up from 15.6% in the base model), rivaling OpenAI o1-0912 without a single human demonstration!
 - **Kimi k1.5 & QwQ-32B:** Adopted the R1-Zero paradigm of long-trajectory pure reinforcement learning on verifiable domains to build open-weights reasoning systems.
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements:
 1. **Part 5 'AI by Hand' Numerical Verification:**
@@ -419,3 +433,7 @@ The accompanying Python script implements:
 
 See implementation in:
 [`13_reasoning_and_test_time_compute/code/06_pure_rl_reasoning_r1_zero.py`](./code/06_pure_rl_reasoning_r1_zero.py)
+
+---
+
+**Bottom Navigation:** [← Tree Search & Monte Carlo Tree Search (MCTS) for Language Models (Tree of Thoughts & PUCT)](./05_mcts_tree_search.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Cold-Start Data, Multi-Stage Alignment & Reasoning Distillation →](./07_distillation_and_cold_start.md)

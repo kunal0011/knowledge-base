@@ -2,6 +2,20 @@
 
 ---
 
+## Pedagogical Navigation
+- **Module 06:** [Deep Learning Foundations (NumPy & PyTorch)](./README.md)
+- **Topic:** Multilayer Perceptron (MLP) & Universal Approximation Theorem
+- **Previous Chapter:** [Activation Functions & Gradient Flow (Sigmoid, Tanh, ReLU, GELU, Swish, Softmax)](./02_activation_functions_and_gradient_flow.md)
+- **Next Chapter:** [Full Backpropagation Derivation & Scratch Autograd Engine](./04_backpropagation_and_scratch_autograd.md)
+- **Companion Code:** [03_multilayer_perceptron_and_universal_approximation.py](./code/03_multilayer_perceptron_and_universal_approximation.py)
+- **Prerequisites:** [Activation Functions & Gradient Flow (Sigmoid, Tanh, ReLU, GELU, Swish, Softmax)](./02_activation_functions_and_gradient_flow.md) · [Module 01](../01_linear_algebra/README.md), [Module 02](../02_multivariable_calculus/README.md), [Module 05: Optimization](../05_optimization/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~18 min read):** This chapter covers **Multilayer Perceptron (MLP) & Universal Approximation Theorem** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
 ## Part 1: Intuition & 101 Motivation
 
 In Chapter 6.1, we proved the fatal limitation of single-layer perceptrons: they can only classify linearly separable patterns and fail even on the simple XOR gate. In Chapter 6.2, we established that chaining multiple linear layers together without non-linear activations collapses into a single trivial linear transformation.
@@ -626,3 +640,7 @@ Below is the verified, standalone test suite `06_deep_learning_foundations/code/
 4. Depth vs. Width efficiency demonstration on oscillatory sawtooth functions.
 
 Save the code and run it directly in Python 3.
+
+---
+
+**Bottom Navigation:** [← Activation Functions & Gradient Flow (Sigmoid, Tanh, ReLU, GELU, Swish, Softmax)](./02_activation_functions_and_gradient_flow.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Full Backpropagation Derivation & Scratch Autograd Engine →](./04_backpropagation_and_scratch_autograd.md)

@@ -2,6 +2,20 @@
 
 ---
 
+## Pedagogical Navigation
+- **Module 01:** [Linear Algebra for Machine Learning](./README.md)
+- **Topic:** Matrix Algebra, Column Spaces & Systems of Linear Equations
+- **Previous Chapter:** [Vector Norms, Metrics & Inner Products](./02_vector_norms_and_metrics.md)
+- **Next Chapter:** [Linear Transformations & Invertibility](./04_linear_transformations_and_invertibility.md)
+- **Companion Code:** [03_matrix_algebra_and_systems.py](./code/03_matrix_algebra_and_systems.py)
+- **Prerequisites:** [Vector Norms, Metrics & Inner Products](./02_vector_norms_and_metrics.md) · High-school algebra & coordinate geometry
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~16 min read):** This chapter covers **Matrix Algebra, Column Spaces & Systems of Linear Equations** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
 ## Part 1: Intuition & 101 Motivation
 
 In Deep Learning, matrices play a dual role:
@@ -555,3 +569,7 @@ The accompanying Python script [`code/03_matrix_algebra_and_systems.py`](./code/
 - [x] Why is the Row Space orthogonal to the Nullspace ($C(A^T) \perp N(A)$)?
 - [x] Why does an overparameterized linear layer ($n > m$) guarantee the existence of a non-trivial nullspace?
 - [x] How does the general solution $x = x_p + x_n$ explain why diverse inputs can yield identical hidden activations?
+
+---
+
+**Bottom Navigation:** [← Vector Norms, Metrics & Inner Products](./02_vector_norms_and_metrics.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Linear Transformations & Invertibility →](./04_linear_transformations_and_invertibility.md)

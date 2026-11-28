@@ -108,6 +108,15 @@ Iteration i = 3:
 Final Result: [1, 3, 3, 1]
 ```
 
+Bottom-Up 1D DP Table Filling (`row[j] += row[j-1]` right-to-left):
+
+| Row `i` | `j=0` | `j=1` | `j=2` | `j=3` |
+|:---:|:---:|:---:|:---:|:---:|
+| **Init** | `1` | `0` | `0` | `0` |
+| **`i = 1`** | `1` | `1` | `0` | `0` |
+| **`i = 2`** | `1` | `2` | `1` | `0` |
+| **`i = 3`** | **`1`** | **`3`** | **`3`** | **`1`** |
+
 ---
 
 ### Solved Examples with Multiple Inputs

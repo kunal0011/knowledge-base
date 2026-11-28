@@ -165,6 +165,8 @@ public:
 
 #### Java 17
 ```java
+import java.util.List;
+
 class Solution {
     public int minimumTotal(java.util.List<java.util.List<Integer>> triangle) {
         int n = triangle.size();

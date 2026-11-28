@@ -3,13 +3,18 @@
 ---
 
 ## Pedagogical Navigation
-- **Module 02:** Multivariable Calculus & Automatic Differentiation
-- **Previous Chapter:** [Chapter 2.6: Matrix Calculus (Numerator & Denominator Layouts, Trace Tricks)](./06_matrix_calculus.md)
-- **Next Module:** [Module 03: Probability Theory for Deep Learning](../03_probability_theory)
+- **Module 02:** [Multivariable Calculus & Automatic Differentiation](./README.md)
+- **Topic:** Computational Graphs & Automatic Differentiation (Reverse vs. Forward Mode)
+- **Previous Chapter:** [Matrix Calculus (Numerator & Denominator Layouts, Trace Tricks)](./06_matrix_calculus.md)
+- **Next Chapter:** [Probability Foundations, Axioms & Bayes' Theorem](../03_probability_theory/01_probability_foundations_and_bayes.md)
 - **Companion Code:** [07_computational_graphs_and_autodiff.py](./code/07_computational_graphs_and_autodiff.py)
+- **Prerequisites:** [Matrix Calculus (Numerator & Denominator Layouts, Trace Tricks)](./06_matrix_calculus.md) · [Module 01: Linear Algebra](../01_linear_algebra/README.md)
 - **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
 
 ---
+
+> [!TIP]
+> **At a Glance (~13 min read):** This chapter covers **Computational Graphs & Automatic Differentiation (Reverse vs. Forward Mode)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
 
 ## Part 1: Intuition & 101 Motivation
 
@@ -446,3 +451,7 @@ The companion Python module [07_computational_graphs_and_autodiff.py](./code/07_
 2. **PyTorch Autograd Cross-Check:** Asserts 100% agreement between hand-derived adjoints and PyTorch's `loss.backward()`.
 3. **Pure-Python Scratch Autograd Engine:** Features a standalone `Value` class with topological sorting, backward closures for addition, multiplication, sine, exp, and powers.
 4. **Dual Number Forward Autodiff:** Implements a `DualNumber` class and demonstrates exact forward-mode differentiation matching reverse-mode.
+
+---
+
+**Bottom Navigation:** [← Matrix Calculus (Numerator & Denominator Layouts, Trace Tricks)](./06_matrix_calculus.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Probability Foundations, Axioms & Bayes' Theorem →](../03_probability_theory/01_probability_foundations_and_bayes.md)

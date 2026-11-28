@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 11:** [Reinforcement Learning: Foundations to Frontier Reasoning](./README.md)
+- **Topic:** Module 11.11: Advanced DQN Extensions: The Rainbow Suite
+- **Previous Chapter:** [Module 11.10: Deep Q-Networks (DQN)](./10_deep_q_networks.md)
+- **Next Chapter:** [Module 11.12: Distributional Reinforcement Learning (C51 & QR-DQN)](./12_distributional_reinforcement_learning.md)
+- **Companion Code:** [11_rainbow_dqn_suite.py](./code/11_rainbow_dqn_suite.py)
+- **Prerequisites:** [Module 11.10: Deep Q-Networks (DQN)](./10_deep_q_networks.md) · [3.1 Probability](../03_probability_theory/01_probability_foundations_and_bayes.md), [3.3 Expectation](../03_probability_theory/03_expectation_variance_covariance.md), [5.4 First-Order Optimization](../05_optimization/04_first_order_algorithms.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~21 min read):** This chapter covers **Module 11.11: Advanced DQN Extensions: The Rainbow Suite** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 Following the success of Deep Q-Networks (DQN) in 2015, the deep reinforcement learning community developed several independent improvements addressing DQN's specific failure modes:
 - **Double DQN (2015):** Addressed the maximization overestimation bias.
@@ -31,7 +45,7 @@ They combined all six components into a unified architecture named **Rainbow**. 
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 Component 1: Double DQN (DDQN - van Hasselt et al., 2015)
 
@@ -353,7 +367,7 @@ When the agent reaches regions of high reward certainty, the gradient signal con
 
 ---
 
-## 3. Geometric & Physical Interpretation
+## Part 3: Geometric & Physical Interpretation
 
 ### 3.1 The Dueling Subspace Projection
 
@@ -377,7 +391,7 @@ In action-value space $\mathbb{R}^{|\mathcal{A}|}$:
 
 ---
 
-## 4. Real-World Analogy: Formula 1 Championship Team
+## Part 4: Real-World Analogy: Formula 1 Championship Team
 
 Consider how a Formula 1 racing team optimizes performance:
 1. **Dueling Architecture:** Separates the chassis quality ($V(s)$: how competitive the car is on this circuit) from the driver's steering input ($A(s, a)$: the relative advantage of turning left vs. braking late).
@@ -387,7 +401,7 @@ Consider how a Formula 1 racing team optimizes performance:
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 ### 5.1 Problem Setup: Dueling Network Forward Pass
 Consider an agent with $|\mathcal{A}| = 3$ actions ($a_0, a_1, a_2$).
@@ -498,7 +512,7 @@ Sampling completed in exactly $\log_2(4) = 2$ operations!
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Ablation Analysis of the Rainbow Suite
 **Problem:**
@@ -677,7 +691,7 @@ $$\mathbf{y} = \begin{bmatrix} 0.4500(1.0) + 0.1000(2.0) + 0.0250 \\ -0.2000(1.0
 
 ---
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 ### 1. Distributed Rainbow: Apex-DQN & Agent57 (DeepMind, 2018–2020)
 Rainbow's six components enabled a new generation of massively distributed architectures:
@@ -696,7 +710,7 @@ Multi-step returns (Rainbow component 5) became the backbone of model-based plan
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements:
 1. Exact numerical verification of Part 5 Dueling network forward pass ($Q = [3.0, 7.0, 5.0]$ matching PyTorch to $< 10^{-14}$).
@@ -705,3 +719,17 @@ The accompanying Python script implements:
 
 See implementation in:
 [`11_reinforcement_learning/code/11_rainbow_dqn_suite.py`](./code/11_rainbow_dqn_suite.py)
+
+---
+
+## Chapter Summary & Review Checklist
+
+- [ ] Can you explain **Component 1: Double DQN (DDQN - van Hasselt et al., 2015)** from first principles?
+- [ ] Can you explain **Component 2: Prioritized Experience Replay (PER - Schaul et al., 2016)** from first principles?
+- [ ] Can you explain **Component 3: Dueling Network Architecture (Wang et al., 2016)** from first principles?
+- [ ] Can you explain **Component 4: Multi-Step Returns ($n$-Step Bootstrapping)** from first principles?
+- [ ] Have you traced the Part 5 visual grid by hand and verified the Part 8 Python tests?
+
+---
+
+**Bottom Navigation:** [← Module 11.10: Deep Q-Networks (DQN)](./10_deep_q_networks.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Module 11.12: Distributional Reinforcement Learning (C51 & QR-DQN) →](./12_distributional_reinforcement_learning.md)

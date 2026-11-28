@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 13:** [Frontier Reasoning & Inference-Time Compute from Scratch](./README.md)
+- **Topic:** Rationale Bootstrapping: The Self-Taught Reasoner (STaR) & Quiet-STaR
+- **Previous Chapter:** [Foundations of LLM Reasoning: System 1 vs. System 2 & Chain-of-Thought Dynamics](./01_reasoning_foundations_cot.md)
+- **Next Chapter:** [Test-Time Compute & Inference Scaling Laws (Best-of-N, Beam Search & Budget Allocation)](./03_test_time_compute_scaling.md)
+- **Companion Code:** [02_rationale_bootstrapping_star.py](./code/02_rationale_bootstrapping_star.py)
+- **Prerequisites:** [Foundations of LLM Reasoning: System 1 vs. System 2 & Chain-of-Thought Dynamics](./01_reasoning_foundations_cot.md) · [9.6 Alignment](../09_transformers_and_llms/06_alignment_sft_rlhf_dpo.md), [11.23 MCTS](../11_reinforcement_learning/23_mcts_and_alphazero.md), [11.28 GRPO](../11_reinforcement_learning/28_grpo_deepseek_r1.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~24 min read):** This chapter covers **Rationale Bootstrapping: The Self-Taught Reasoner (STaR) & Quiet-STaR** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 While Chain-of-Thought (CoT) prompting demonstrates that intermediate reasoning tokens unlock System 2 computational graphs in Large Language Models, base foundation models cannot generate high-quality rationales out of the box for difficult domains. High-school competition mathematics (AIME, USAMO), formal theorem proving (Lean 4), and competitive programming (Codeforces) require structured, multi-page derivations that base pre-trained models almost never emit by chance.
 
@@ -77,7 +91,7 @@ This fundamental asymmetry motivates a central research question:
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 STaR as Generalized Variational Expectation-Maximization (EM)
 
@@ -403,7 +417,7 @@ The second term $\nabla_\theta R(z_t)$ is the direct supervised backpropagation 
 
 ---
 
-## 3. Geometric & Physical Interpretation
+## Part 3: Geometric & Physical Interpretation
 
 ### 3.1 Diffusion, Random Walks, and Absorbing Boundaries
 
@@ -439,7 +453,7 @@ where $dW_t$ is a Brownian motion vector.
 
 ---
 
-## 4. Real-World Analogy: The Maze Runner with Breadcrumbs
+## Part 4: Real-World Analogy: The Maze Runner with Breadcrumbs
 
 Imagine an explorer dropped into an intricate underground labyrinth with thousands of twisting corridors (a challenging competition math problem $x$):
 
@@ -454,7 +468,7 @@ Imagine an explorer dropped into an intricate underground labyrinth with thousan
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us execute a complete, step-by-step numerical trace of:
 1. **E-Step Verification Filtering on a Toy Problem Set**
@@ -587,7 +601,7 @@ Accuracy Progression: 66.7% (Iter 0) ──────► 100.0% (Iter 1) [Abso
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Detecting and Rejecting False Rationalizations
 **Problem:**
@@ -770,7 +784,7 @@ Assume each rollout requires $2 \cdot N_{\text{params}} \cdot T = 2 \cdot (7 \ti
 
 ---
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 ### 1. The Self-Taught Reasoner (STaR) & Quiet-STaR (Stanford, 2022–2024)
 Published at NeurIPS 2022 by Eric Zelikman, Yuhuai Wu, Jesse Mu, and Noah Goodman, **STaR** was the first paper to demonstrate that models can bootstrap reasoning from scratch using only answer keys. On the CommonsenseQA benchmark, STaR scaled an 8B model's accuracy from $60.0\%$ to $72.5\%$, matching a model $30\times$ larger! **Quiet-STaR** (ICML 2024) demonstrated that this self-taught process can be applied to arbitrary text, predicting Wikipedia tokens more accurately by inserting silent thoughts.
@@ -788,7 +802,7 @@ Modern open-source frontier reasoning models (such as NuminaMath, which won the 
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements and formally verifies all mathematical concepts developed in this chapter:
 
@@ -826,3 +840,7 @@ STaR Bootstrap Loop successfully verified: 66.7% -> 100.0% accuracy progression!
 
 Accompanying code file:
 [`13_reasoning_and_test_time_compute/code/02_rationale_bootstrapping_star.py`](./code/02_rationale_bootstrapping_star.py)
+
+---
+
+**Bottom Navigation:** [← Foundations of LLM Reasoning: System 1 vs. System 2 & Chain-of-Thought Dynamics](./01_reasoning_foundations_cot.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Test-Time Compute & Inference Scaling Laws (Best-of-N, Beam Search & Budget Allocation) →](./03_test_time_compute_scaling.md)

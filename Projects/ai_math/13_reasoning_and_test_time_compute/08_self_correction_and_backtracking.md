@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 13:** [Frontier Reasoning & Inference-Time Compute from Scratch](./README.md)
+- **Topic:** Self-Correction, Backtracking & External Verification Loops (Python Sandboxes & Lean 4)
+- **Previous Chapter:** [Cold-Start Data, Multi-Stage Alignment & Reasoning Distillation](./07_distillation_and_cold_start.md)
+- **Next Chapter:** [Formal Reasoning & Interactive Theorem Proving (Lean 4, AlphaProof & Autoformalization)](./09_formal_reasoning_lean4.md)
+- **Companion Code:** [08_self_correction_and_backtracking.py](./code/08_self_correction_and_backtracking.py)
+- **Prerequisites:** [Cold-Start Data, Multi-Stage Alignment & Reasoning Distillation](./07_distillation_and_cold_start.md) · [9.6 Alignment](../09_transformers_and_llms/06_alignment_sft_rlhf_dpo.md), [11.23 MCTS](../11_reinforcement_learning/23_mcts_and_alphazero.md), [11.28 GRPO](../11_reinforcement_learning/28_grpo_deepseek_r1.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~11 min read):** This chapter covers **Self-Correction, Backtracking & External Verification Loops (Python Sandboxes & Lean 4)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 A defining hallmark of human expertise is the ability to recognize mistakes, backtrack, and self-correct. When a mathematician encounters an impossible step in a proof, they cross out the paragraph, re-read the lemma, and explore an alternate path.
 
@@ -39,7 +53,7 @@ The breakthrough that makes self-correction work at frontier scale relies on **t
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The Self-Correction Impossibility Theorem (Huang et al., 2023)
 
@@ -90,7 +104,7 @@ When the model emits a learned backtrack token $z_{\text{backtrack}} \in \{\text
 
 ---
 
-## 3. Geometric & Physical Interpretation
+## Part 3: Geometric & Physical Interpretation
 
 ### 3.1 Inelastic Collisions with Verification Barriers
 In the geometry of reasoning trajectories:
@@ -114,7 +128,7 @@ In the geometry of reasoning trajectories:
 
 ---
 
-## 4. Real-World Analogy: The Maze with Electric Fences
+## Part 4: Real-World Analogy: The Maze with Electric Fences
 
 - **Ungrounded Self-Correction:**
   A person walks through a dark maze with their eyes closed. Every 5 minutes, they ask themselves: *"Am I on the right path?"* Since they cannot see, their self-doubt simply causes them to spin around in circles and get more lost.
@@ -123,7 +137,7 @@ In the geometry of reasoning trajectories:
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us execute a complete, step-by-step numerical trace of:
 1. **Initial Failed Mental Arithmetic Proposal**
@@ -234,7 +248,7 @@ Before the external verification, the model has multiple hypotheses for the answ
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: The Sycophantic "Are you sure?" Collapse
 **Problem:**
@@ -337,14 +351,14 @@ The model spends roughly $\mathbf{20\%}$ extra compute on backtracking, but this
 
 ---
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 - **OpenAI Operator & ChatGPT Advanced Data Analysis:** Executes Python code behind the scenes to perform arithmetic, plot graphs, and verify mathematical claims before returning answers to users.
 - **Claude Code & Cursor IDE:** Employs execution feedback from bash test runners, linters, and compilers to iteratively patch codebases until all unit tests pass.
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements:
 1. **Part 5 'AI by Hand' Numerical Verification:**
@@ -355,3 +369,7 @@ The accompanying Python script implements:
 
 See implementation in:
 [`13_reasoning_and_test_time_compute/code/08_self_correction_and_backtracking.py`](./code/08_self_correction_and_backtracking.py)
+
+---
+
+**Bottom Navigation:** [← Cold-Start Data, Multi-Stage Alignment & Reasoning Distillation](./07_distillation_and_cold_start.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Formal Reasoning & Interactive Theorem Proving (Lean 4, AlphaProof & Autoformalization) →](./09_formal_reasoning_lean4.md)

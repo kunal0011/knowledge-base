@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 11:** [Reinforcement Learning: Foundations to Frontier Reasoning](./README.md)
+- **Topic:** World Models & Dreamer (Latent Dynamics & Imagination)
+- **Previous Chapter:** [Monte Carlo Tree Search (MCTS) & AlphaZero](./23_mcts_and_alphazero.md)
+- **Next Chapter:** [Offline (Batch) RL & Conservative Q-Learning (CQL)](./25_offline_rl_cql.md)
+- **Companion Code:** [24_world_models_and_dreamer.py](./code/24_world_models_and_dreamer.py)
+- **Prerequisites:** [Monte Carlo Tree Search (MCTS) & AlphaZero](./23_mcts_and_alphazero.md) · [3.1 Probability](../03_probability_theory/01_probability_foundations_and_bayes.md), [3.3 Expectation](../03_probability_theory/03_expectation_variance_covariance.md), [5.4 First-Order Optimization](../05_optimization/04_first_order_algorithms.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~28 min read):** This chapter covers **World Models & Dreamer (Latent Dynamics & Imagination)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 In traditional model-based reinforcement learning (such as Dyna-Q and standard MPC), the transition model operates directly in the raw observation space:
 $$\hat{x}_{t+1} \sim p(x_{t+1} \mid x_t, a_t)$$
@@ -20,7 +34,7 @@ In 2023, **DreamerV3** achieved a historic milestone: it was the first AI system
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The Recurrent State-Space Model (RSSM)
 
@@ -486,7 +500,7 @@ This completes the first-principles derivation. $\blacksquare$
 ---
 
 
-## 3. Geometric & Physical Interpretation
+## Part 3: Geometric & Physical Interpretation
 
 ### 3.1 Latent Space Manifold Projection
 A $64 \times 64 \times 3$ pixel frame lives in $\mathbb{R}^{12,288}$. However, the true physical degrees of freedom (e.g., robot joint angles, cart position) occupy a smooth, compact submanifold of dimension $d \le 30$.
@@ -505,7 +519,7 @@ In latent space, physics is smooth, predictable, and differentiable, enabling gr
 
 ---
 
-## 4. Real-World Analogy: The Flight Simulator in Your Mind
+## Part 4: Real-World Analogy: The Flight Simulator in Your Mind
 
 Imagine an elite stunt pilot preparing for a dangerous aerial maneuver:
 - They sit in a chair with their eyes closed.
@@ -516,7 +530,7 @@ Imagine an elite stunt pilot preparing for a dangerous aerial maneuver:
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us trace the exact numerical calculations of:
 1. **The Variational Gaussian KL Divergence** between Posterior and Prior.
@@ -617,7 +631,7 @@ $$V_1^\lambda = \hat{r}_1 + \gamma \left[ (1 - \lambda) v(s_2) + \lambda V_2^\la
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Why DreamerV2 & V3 Use Discrete Categorical Latents
 **Problem:**
@@ -930,7 +944,7 @@ This demonstrates how analytic gradients flow directly through discrete categori
 
 ---
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 ### 1. DreamerV3: One Agent, All Domains (Hafner et al., Nature 2023)
 DreamerV3 is the decisive validation of the latent world model approach:
@@ -950,7 +964,7 @@ Neural world models are reshaping self-driving development pipelines:
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements:
 1. **Part 5 'AI by Hand' Numerical Verification:**
@@ -971,3 +985,7 @@ The accompanying Python script implements:
 
 See implementation in:
 [`11_reinforcement_learning/code/24_world_models_and_dreamer.py`](./code/24_world_models_and_dreamer.py)
+
+---
+
+**Bottom Navigation:** [← Monte Carlo Tree Search (MCTS) & AlphaZero](./23_mcts_and_alphazero.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Offline (Batch) RL & Conservative Q-Learning (CQL) →](./25_offline_rl_cql.md)

@@ -2,6 +2,20 @@
 
 ---
 
+## Pedagogical Navigation
+- **Module 05:** [Optimization & Convex Analysis](./README.md)
+- **Topic:** Unconstrained Optimization, Stationary Points & Saddle Points
+- **Previous Chapter:** [Convex Sets, Convex Functions & Jensen's Inequality](./01_convexity_and_jensens_inequality.md)
+- **Next Chapter:** [Constrained Optimization, Lagrange Multipliers & KKT Conditions](./03_constrained_optimization_and_kkt.md)
+- **Companion Code:** [02_unconstrained_optimization_and_saddles.py](./code/02_unconstrained_optimization_and_saddles.py)
+- **Prerequisites:** [Convex Sets, Convex Functions & Jensen's Inequality](./01_convexity_and_jensens_inequality.md) · [Module 01: Linear Algebra](../01_linear_algebra/README.md), [Module 02: Multivariable Calculus](../02_multivariable_calculus/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~16 min read):** This chapter covers **Unconstrained Optimization, Stationary Points & Saddle Points** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
 ## Part 1: Intuition & 101 Motivation
 
 In deep learning, almost all training takes place as an **unconstrained optimization problem**:
@@ -547,3 +561,7 @@ The companion Python module [02_unconstrained_optimization_and_saddles.py](./cod
 3. **Rosenbrock Banana Optimization:** Analyzes Hessian eigenspectrum and condition number $\kappa \approx 2500$ at the minimum.
 4. **Monkey Saddle Higher-Order Inconclusive Test:** Confirms $\mathcal{H}(0, 0) = \mathbf{0}$ and verifies 3-fold cyclic valley structure.
 5. **Sharpness-Aware Minimization (SAM) PyTorch Step:** Implements the SAM adversarial perturbation step $\epsilon^* = \rho \frac{\nabla \mathcal{L}}{\|\nabla \mathcal{L}\|_2}$ and verifies flatness penalization.
+
+---
+
+**Bottom Navigation:** [← Convex Sets, Convex Functions & Jensen's Inequality](./01_convexity_and_jensens_inequality.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Constrained Optimization, Lagrange Multipliers & KKT Conditions →](./03_constrained_optimization_and_kkt.md)

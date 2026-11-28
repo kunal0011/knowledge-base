@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 09:** [Transformers, Large Language Models & Alignment](./README.md)
+- **Topic:** Transformer Architectures (BERT, GPT, T5)
+- **Previous Chapter:** [Positional Encodings (Sinusoidal, Learned, RoPE, ALiBi)](./02_positional_encodings.md)
+- **Next Chapter:** [Modern Efficiency (MQA, GQA, FlashAttention, MoE, KV-Cache)](./04_modern_efficiency.md)
+- **Companion Code:** [03_transformer_architectures.py](./code/03_transformer_architectures.py)
+- **Prerequisites:** [Positional Encodings (Sinusoidal, Learned, RoPE, ALiBi)](./02_positional_encodings.md) · [1.2 Vector Norms](../01_linear_algebra/02_vector_norms_and_metrics.md), [6.4 Backprop](../06_deep_learning_foundations/04_backpropagation_and_scratch_autograd.md), [8.4 Seq2Seq & Attention](../08_recurrent_networks/04_seq2seq_and_attention.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~16 min read):** This chapter covers **Transformer Architectures (BERT, GPT, T5)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 The original 2017 Transformer was designed specifically for sequence-to-sequence neural machine translation, consisting of an **Encoder** coupled to a **Decoder** via cross-attention.
 
@@ -29,7 +43,7 @@ Why did the AI industry (OpenAI, Anthropic, Meta, Google) overwhelmingly converg
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The Architectural Taxonomy
 
@@ -240,7 +254,7 @@ where $|\mathcal{M}| \approx 0.15 T$.
 
 ---
 
-## 3. Geometric & Algebraic Interpretation
+## Part 3: Geometric & Algebraic Interpretation
 
 ### Graph Topologies of the Three Architectures
 
@@ -252,7 +266,7 @@ where $|\mathcal{M}| \approx 0.15 T$.
 
 ---
 
-## 4. Real-World Analogy
+## Part 4: Real-World Analogy
 
 ### The Detective, The Novelist, and The Diplomatic Translator
 - **BERT (The Detective):** Arrives at a crime scene where 15% of the evidence is covered with black tape. The detective inspects the entire room simultaneously—looking back and forth between the broken window on the left and the footprint on the right—to deduce what the black tape conceals.
@@ -261,7 +275,7 @@ where $|\mathcal{M}| \approx 0.15 T$.
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us trace forward and backward propagation through a Cross-Attention step with concrete hand arithmetic.
 
@@ -326,7 +340,7 @@ The decoder state $\mathbf{s}_1 = [1, 1]$ has dynamically extracted a context ve
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Why Masked Language Models (BERT) Cannot Generate Efficiently
 
@@ -525,7 +539,7 @@ Under MHA, the KV-cache for just 4 users at 8k context length consumes 80 GB of 
 
 ---
 
-## 7. Deep Learning Connection & Application
+## Part 7: Deep Learning Connection & Application
 
 ### Architecture Selection Guidelines for Real-World AI Systems
 
@@ -538,7 +552,7 @@ Under MHA, the KV-cache for just 4 users at 8k context length consumes 80 GB of 
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying verification script implements:
 1. `PreLNTransformerBlock`: Vectorized Pre-LN Transformer block with self-attention and MLP.
@@ -551,3 +565,17 @@ The accompanying verification script implements:
 
 See implementation in:
 [`09_transformers_and_llms/code/03_transformer_architectures.py`](./code/03_transformer_architectures.py)
+
+---
+
+## Chapter Summary & Review Checklist
+
+- [ ] Can you explain **The Tectonic Shift Toward Decoder-Only Models** from first principles?
+- [ ] Can you explain **The Architectural Taxonomy** from first principles?
+- [ ] Can you explain **Encoder-Only Architecture (BERT & RoBERTa)** from first principles?
+- [ ] Can you explain **Decoder-Only Architecture (GPT & LLaMA)** from first principles?
+- [ ] Have you traced the Part 5 visual grid by hand and verified the Part 8 Python tests?
+
+---
+
+**Bottom Navigation:** [← Positional Encodings (Sinusoidal, Learned, RoPE, ALiBi)](./02_positional_encodings.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Modern Efficiency (MQA, GQA, FlashAttention, MoE, KV-Cache) →](./04_modern_efficiency.md)

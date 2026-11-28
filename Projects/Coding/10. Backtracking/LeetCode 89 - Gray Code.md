@@ -116,6 +116,19 @@ Result for n=3: [0, 1, 3, 2, 6, 7, 5, 4]
 Notice that 0 ("000") and 4 ("100") also differ by exactly 1 bit (cyclic).
 ```
 
+Backtracking / Mirroring Tree ($n = 3$):
+```
+                  [0] (n=0)
+                   |  mirror + (1<<0)
+                [0, 1] (n=1)
+                   |  mirror + (1<<1)
+             [0, 1, 3, 2] (n=2)
+            /            \  mirror + (1<<2)
+    [0, 1, 3, 2]      [6, 7, 5, 4]
+            \            /
+       [0, 1, 3, 2, 6, 7, 5, 4] (n=3)
+```
+
 ---
 
 ### Solved Examples with Multiple Inputs

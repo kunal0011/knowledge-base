@@ -122,6 +122,14 @@ State (3, 2):
 Optimal Minimum Cost = min(16, 15, 14) = 14!
 ```
 
+Top-Down Memoization Table (`memo[needs]`):
+
+| State `needs` | Baseline Cost | Offer `[3,0,5]` Cost | Offer `[1,2,10]` Cost | `memo[needs]` |
+|:---:|:---:|:---:|:---:|:---:|
+| **`(0, 2)`** | `10` | N/A | N/A | `10` |
+| **`(2, 0)`** | `4` | N/A | N/A | `4` |
+| **`(3, 2)`** | `16` | `5 + memo[(0,2)] = 15` | `10 + memo[(2,0)] = 14` | **`14`** |
+
 ---
 
 ### Solved Examples with Multiple Inputs

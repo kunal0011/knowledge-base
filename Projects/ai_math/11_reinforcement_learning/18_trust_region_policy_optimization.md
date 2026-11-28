@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 11:** [Reinforcement Learning: Foundations to Frontier Reasoning](./README.md)
+- **Topic:** Module 11.18: Trust Region Policy Optimization (TRPO)
+- **Previous Chapter:** [Module 11.17: Natural Policy Gradients & Information Geometry](./17_natural_policy_gradients.md)
+- **Next Chapter:** [Module 11.19: Proximal Policy Optimization (PPO)](./19_proximal_policy_optimization.md)
+- **Companion Code:** [18_trust_region_policy_optimization.py](./code/18_trust_region_policy_optimization.py)
+- **Prerequisites:** [Module 11.17: Natural Policy Gradients & Information Geometry](./17_natural_policy_gradients.md) · [3.1 Probability](../03_probability_theory/01_probability_foundations_and_bayes.md), [3.3 Expectation](../03_probability_theory/03_expectation_variance_covariance.md), [5.4 First-Order Optimization](../05_optimization/04_first_order_algorithms.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~31 min read):** This chapter covers **Module 11.18: Trust Region Policy Optimization (TRPO)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 In Chapter 11.17, we saw that **Natural Policy Gradients (NPG)** solve the fundamental coordinate-dependency problem of standard policy gradients by taking steps bounded in distribution space:
 $$\bar{D}_{\text{KL}}(\pi_{\theta} \parallel \pi_{\theta + \Delta \theta}) \le \delta$$
@@ -39,7 +53,7 @@ In 2015, John Schulman et al. introduced **Trust Region Policy Optimization (TRP
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The Performance Difference Lemma (Kakade & Langford, 2002)
 
@@ -552,7 +566,7 @@ Crucially, every single iteration requires only one matrix-vector product $\math
 
 ---
 
-## 3. Geometric & Physical Interpretation
+## Part 3: Geometric & Physical Interpretation
 
 ### The Trust Region Ellipsoid
 In parameter space $\mathbb{R}^d$:
@@ -577,7 +591,7 @@ In parameter space $\mathbb{R}^d$:
 
 ---
 
-## 4. Real-World Analogy: The Rock Climber's Safety Harness
+## Part 4: Real-World Analogy: The Rock Climber's Safety Harness
 
 Imagine a rock climber navigating a sheer vertical cliff:
 - **Vanilla Policy Gradient:** Takes a blind 3-foot leap upward toward the next handhold. If the hold breaks, the climber plummets to the ground.
@@ -589,7 +603,7 @@ Imagine a rock climber navigating a sheer vertical cliff:
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 ### 5.1 Problem Setup: 2-Parameter Quadratic System
 Let us execute the exact **Conjugate Gradient (CG)** solver and **Trust Region Scaling** step-by-step by hand!
@@ -723,7 +737,7 @@ $$\frac{1}{2} (\Delta \theta^*)^\top \mathbf{F} (\Delta \theta^*) = \frac{1}{2} 
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Implementation of Hessian-Vector Product in PyTorch
 **Problem:**
@@ -1038,7 +1052,7 @@ The Pearlmutter double-backward autodiff output reproduces the direct matrix-vec
 
 ---
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 ### 1. The PPO Succession: Simplifying the Trust Region (Schulman et al., 2017)
 PPO's design is directly motivated by TRPO's theoretical guarantees, simplified for practical scale:
@@ -1058,7 +1072,7 @@ This is exactly the TRPO-optimal policy under an infinite-sample KL constraint. 
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements:
 1. Exact numerical verification of Part 5 Conjugate Gradient hand calculations:
@@ -1075,3 +1089,7 @@ The accompanying Python script implements:
 
 See implementation in:
 [`11_reinforcement_learning/code/18_trust_region_policy_optimization.py`](./code/18_trust_region_policy_optimization.py)
+
+---
+
+**Bottom Navigation:** [← Module 11.17: Natural Policy Gradients & Information Geometry](./17_natural_policy_gradients.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Module 11.19: Proximal Policy Optimization (PPO) →](./19_proximal_policy_optimization.md)

@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 11:** [Reinforcement Learning: Foundations to Frontier Reasoning](./README.md)
+- **Topic:** Markov Decision Processes (MDPs) & Formal Definitions
+- **Previous Chapter:** [Multi-Armed Bandits & The Exploration-Exploitation Dilemma](./01_multi_armed_bandits.md)
+- **Next Chapter:** [The Bellman Equations: State-Value & Action-Value Functions](./03_bellman_equations.md)
+- **Companion Code:** [02_markov_decision_processes.py](./code/02_markov_decision_processes.py)
+- **Prerequisites:** [Multi-Armed Bandits & The Exploration-Exploitation Dilemma](./01_multi_armed_bandits.md) · [3.1 Probability](../03_probability_theory/01_probability_foundations_and_bayes.md), [3.3 Expectation](../03_probability_theory/03_expectation_variance_covariance.md), [5.4 First-Order Optimization](../05_optimization/04_first_order_algorithms.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~23 min read):** This chapter covers **Markov Decision Processes (MDPs) & Formal Definitions** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 ### From Bandits to Sequential Decision Making
 In the Multi-Armed Bandit (Chapter 11.1), decisions were **non-associative**: an action yielded an immediate reward, but had **zero impact** on subsequent situations. The world reset identically after every pull.
@@ -29,7 +43,7 @@ The **Markov Decision Process (MDP)** provides the formal, universal mathematica
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The Formal MDP 5-Tuple
 A discrete-time Markov Decision Process is formally defined by the 5-tuple:
@@ -390,7 +404,7 @@ If $F(s, a, s')$ preserves optimal policies for all arbitrary transition models 
 
 ---
 
-## 3. Geometric & Physical Interpretation
+## Part 3: Geometric & Physical Interpretation
 
 ### 1. The Markov Chain as a Strongly Connected Directed Graph
 An MDP can be visualized as a directed bipartite graph:
@@ -404,7 +418,7 @@ Transitions under $\mathbf{P}^\pi$ act as geometric contractions that shrink any
 
 ---
 
-## 4. Real-World Analogy
+## Part 4: Real-World Analogy
 
 ### The Master Chess Grandmaster vs. The ICU Doctor
 - **The MDP (Chess):** A grandmaster looks at the board. The position of all 32 pieces constitutes the complete state $S_t$. You do not need to know whether the opponent took 10 seconds or 2 hours to play their bishop, or what sequence of moves led to this board. The board state is **Markovian**: everything needed to plan the winning combination is visible right now.
@@ -412,7 +426,7 @@ Transitions under $\mathbf{P}^\pi$ act as geometric contractions that shrink any
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us compute an induced Markov Reward Process, trajectory return, and POMDP belief state update with exact concrete toy numbers.
 
@@ -551,7 +565,7 @@ Because observation $o_1$ is strongly indicative of state $S_1$ (80% probability
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Converting Non-Markovian Observations to Markovian (Frame Stacking)
 **Problem:** A video game agent observes a single grayscale image $I_t \in \mathbb{R}^{84 \times 84}$ of a Pong ball at position $(x, y)$. Why is this single frame non-Markovian, and how does **Frame Stacking** restore the Markov Property?
@@ -767,7 +781,7 @@ The optimal policy $\pi'^*(S_1) = a_1, \pi'^*(S_2) = a_1$ is **strictly identica
 
 ---
 
-## 7. Deep Learning Connection & Application
+## Part 7: Deep Learning Connection & Application
 
 ### 1. Recurrent Policies for POMDPs (DRQN: Hausknecht & Stone, 2015)
 When frame stacking is insufficient (e.g., long-term memory requirements in 3D Minecraft or Doom), deep RL replaces feedforward networks with **Deep Recurrent Q-Networks (DRQN)** or Transformer memory backbones:
@@ -784,7 +798,7 @@ This guarantees the agent solves the original task without reward hacking!
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying verification script implements:
 1. Exact numerical verification of Part 5 hand calculations:
@@ -797,3 +811,17 @@ The accompanying verification script implements:
 
 See implementation in:
 [`11_reinforcement_learning/code/02_markov_decision_processes.py`](./code/02_markov_decision_processes.py)
+
+---
+
+## Chapter Summary & Review Checklist
+
+- [ ] Can you explain **From Bandits to Sequential Decision Making** from first principles?
+- [ ] Can you explain **The Formal MDP 5-Tuple** from first principles?
+- [ ] Can you explain **The Markov Property** from first principles?
+- [ ] Can you explain **Trajectories & The Discounted Return** from first principles?
+- [ ] Have you traced the Part 5 visual grid by hand and verified the Part 8 Python tests?
+
+---
+
+**Bottom Navigation:** [← Multi-Armed Bandits & The Exploration-Exploitation Dilemma](./01_multi_armed_bandits.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [The Bellman Equations: State-Value & Action-Value Functions →](./03_bellman_equations.md)

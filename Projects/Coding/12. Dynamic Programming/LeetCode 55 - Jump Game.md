@@ -110,6 +110,13 @@ i = 4 (val = 4):
   Returns False!
 ```
 
+Bottom-Up Reachability Table (`dp[i] = true` if index `i` is reachable):
+
+| Index `i` | `0` (`2`) | `1` (`3`) | `2` (`1`) | `3` (`1`) | `4` (`4`) |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| **`max_reach`** | `2` | `4` | `4` | `4` | **`4`** |
+| **Reachable?** | `T` | `T` | `T` | `T` | **`T`** |
+
 ---
 
 ### Solved Examples with Multiple Inputs

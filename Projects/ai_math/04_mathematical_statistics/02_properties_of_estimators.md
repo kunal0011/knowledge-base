@@ -2,6 +2,20 @@
 
 ---
 
+## Pedagogical Navigation
+- **Module 04:** [Mathematical Statistics & Estimation](./README.md)
+- **Topic:** Properties of Estimators (Bias, Variance, Consistency, Cramér-Rao)
+- **Previous Chapter:** [Statistical Inference Foundations & Sampling](./01_statistical_inference_and_sampling.md)
+- **Next Chapter:** [Maximum Likelihood Estimation (MLE) & Loss Function Derivations](./03_maximum_likelihood_estimation.md)
+- **Companion Code:** [02_properties_of_estimators.py](./code/02_properties_of_estimators.py)
+- **Prerequisites:** [Statistical Inference Foundations & Sampling](./01_statistical_inference_and_sampling.md) · [Module 03: Probability Theory](../03_probability_theory/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~15 min read):** This chapter covers **Properties of Estimators (Bias, Variance, Consistency, Cramér-Rao)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
 ## Part 1: Intuition & 101 Motivation
 
 When training a machine learning model, you have dozens of design choices: loss functions, normalization layers, regularization penalties, and gradient estimators. How do we rigorously judge whether one estimator is superior to another?
@@ -513,3 +527,7 @@ The companion Python module [02_properties_of_estimators.py](./code/02_propertie
 3. **Cramér-Rao Lower Bound Verification:** Simulates Bernoulli trials to confirm that the variance of the sample mean reaches the theoretical CRLB $\frac{p(1-p)}{N}$ with 100% efficiency.
 4. **Uniform Distribution Super-Efficiency:** Demonstrates that the unbiased sample maximum estimator for $\text{Uniform}(0, \theta)$ achieves variance decay at $\mathcal{O}(1/N^2)$, verifying CRLB regularity breakdown.
 5. **Fisher Information Preconditioned Natural Gradient Step:** Implements a toy 2-parameter logistic regression model comparing standard Euclidean gradient descent against the Natural Gradient step.
+
+---
+
+**Bottom Navigation:** [← Statistical Inference Foundations & Sampling](./01_statistical_inference_and_sampling.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Maximum Likelihood Estimation (MLE) & Loss Function Derivations →](./03_maximum_likelihood_estimation.md)

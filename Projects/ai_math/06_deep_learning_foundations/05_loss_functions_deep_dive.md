@@ -2,6 +2,20 @@
 
 ---
 
+## Pedagogical Navigation
+- **Module 06:** [Deep Learning Foundations (NumPy & PyTorch)](./README.md)
+- **Topic:** Loss Functions Deep-Dive (MSE, BCE, Cross-Entropy, Focal, Triplet Loss)
+- **Previous Chapter:** [Full Backpropagation Derivation & Scratch Autograd Engine](./04_backpropagation_and_scratch_autograd.md)
+- **Next Chapter:** [Weight Initialization Schemes (Xavier/Glorot, He/Kaiming, Orthogonal)](./06_weight_initialization_schemes.md)
+- **Companion Code:** [05_loss_functions_deep_dive.py](./code/05_loss_functions_deep_dive.py)
+- **Prerequisites:** [Full Backpropagation Derivation & Scratch Autograd Engine](./04_backpropagation_and_scratch_autograd.md) · [Module 01](../01_linear_algebra/README.md), [Module 02](../02_multivariable_calculus/README.md), [Module 05: Optimization](../05_optimization/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~22 min read):** This chapter covers **Loss Functions Deep-Dive (MSE, BCE, Cross-Entropy, Focal, Triplet Loss)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
 ## Part 1: Intuition & 101 Motivation
 
 An optimization algorithm (SGD, AdamW) possesses no inherent common sense. It is a blind mathematical engine that relentlessly follows a single command: **minimize the scalar loss function $\mathcal{L}(\theta)$**.
@@ -755,3 +769,7 @@ Below is the verified, standalone test suite `06_deep_learning_foundations/code/
 4. Empirical class imbalance experiment demonstrating Focal Loss achieving higher average precision on an imbalanced dataset (99% negative, 1% positive) compared to standard BCE.
 
 Save the code and run it directly in Python 3.
+
+---
+
+**Bottom Navigation:** [← Full Backpropagation Derivation & Scratch Autograd Engine](./04_backpropagation_and_scratch_autograd.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Weight Initialization Schemes (Xavier/Glorot, He/Kaiming, Orthogonal) →](./06_weight_initialization_schemes.md)

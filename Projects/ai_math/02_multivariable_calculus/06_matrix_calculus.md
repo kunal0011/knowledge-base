@@ -3,13 +3,18 @@
 ---
 
 ## Pedagogical Navigation
-- **Module 02:** Multivariable Calculus & Automatic Differentiation
-- **Previous Chapter:** [Chapter 2.5: Multivariate Chain Rule](./05_multivariate_chain_rule.md)
-- **Next Chapter:** [Chapter 2.7: Computational Graphs & Automatic Differentiation (Reverse vs. Forward Mode)](./07_computational_graphs_and_autodiff.md)
+- **Module 02:** [Multivariable Calculus & Automatic Differentiation](./README.md)
+- **Topic:** Matrix Calculus (Numerator & Denominator Layouts, Trace Tricks)
+- **Previous Chapter:** [Multivariate Chain Rule](./05_multivariate_chain_rule.md)
+- **Next Chapter:** [Computational Graphs & Automatic Differentiation (Reverse vs. Forward Mode)](./07_computational_graphs_and_autodiff.md)
 - **Companion Code:** [06_matrix_calculus.py](./code/06_matrix_calculus.py)
+- **Prerequisites:** [Multivariate Chain Rule](./05_multivariate_chain_rule.md) · [Module 01: Linear Algebra](../01_linear_algebra/README.md)
 - **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
 
 ---
+
+> [!TIP]
+> **At a Glance (~12 min read):** This chapter covers **Matrix Calculus (Numerator & Denominator Layouts, Trace Tricks)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
 
 ## Part 1: Intuition & 101 Motivation
 
@@ -429,3 +434,7 @@ The companion Python module [06_matrix_calculus.py](./code/06_matrix_calculus.py
 2. **Finite-Difference Matrix Gradient Checker:** Verifies numerical gradient entry-by-entry against analytical $X^T R$.
 3. **Linear Layer Backward Pass Implementation:** Custom PyTorch-style `LinearFunction` with analytical backward pass matching `torch.autograd.gradcheck`.
 4. **Log-Determinant Derivative:** Validates $\nabla_X \log\det(X) = X^{-T}$ against central difference.
+
+---
+
+**Bottom Navigation:** [← Multivariate Chain Rule](./05_multivariate_chain_rule.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Computational Graphs & Automatic Differentiation (Reverse vs. Forward Mode) →](./07_computational_graphs_and_autodiff.md)

@@ -3,13 +3,18 @@
 ---
 
 ## Pedagogical Navigation
-- **Module 02:** Multivariable Calculus & Automatic Differentiation
-- **Previous Chapter:** [Chapter 2.4: The Hessian Matrix & Curvature Analysis](./04_the_hessian_matrix.md)
-- **Next Chapter:** [Chapter 2.6: Matrix Calculus (Numerator & Denominator Layouts, Trace Tricks)](./06_matrix_calculus.md)
+- **Module 02:** [Multivariable Calculus & Automatic Differentiation](./README.md)
+- **Topic:** Multivariate Chain Rule
+- **Previous Chapter:** [The Hessian Matrix & Curvature Analysis](./04_the_hessian_matrix.md)
+- **Next Chapter:** [Matrix Calculus (Numerator & Denominator Layouts, Trace Tricks)](./06_matrix_calculus.md)
 - **Companion Code:** [05_multivariate_chain_rule.py](./code/05_multivariate_chain_rule.py)
+- **Prerequisites:** [The Hessian Matrix & Curvature Analysis](./04_the_hessian_matrix.md) · [Module 01: Linear Algebra](../01_linear_algebra/README.md)
 - **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
 
 ---
+
+> [!TIP]
+> **At a Glance (~13 min read):** This chapter covers **Multivariate Chain Rule** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
 
 ## Part 1: Intuition & 101 Motivation
 
@@ -461,3 +466,7 @@ The companion Python module [05_multivariate_chain_rule.py](./code/05_multivaria
 2. **Symbolic vs. Autograd vs. Chain Rule Equality:** Asserts 100% agreement between hand-multiplied Jacobians and PyTorch autograd.
 3. **ResNet Skip Connection Gradient Highway:** Demonstrates non-vanishing identity gradient flow.
 4. **Deep Composition Chain Multiplication:** Multiplies 5 layer Jacobians forward vs backward and verifies identical results up to machine precision.
+
+---
+
+**Bottom Navigation:** [← The Hessian Matrix & Curvature Analysis](./04_the_hessian_matrix.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Matrix Calculus (Numerator & Denominator Layouts, Trace Tricks) →](./06_matrix_calculus.md)

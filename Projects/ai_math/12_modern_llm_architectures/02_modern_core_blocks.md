@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 12:** [Modern LLM Architectures & Engineering from Scratch](./README.md)
+- **Topic:** Modern Core Blocks: Pre-RMSNorm, SwiGLU & Residual Scaling
+- **Previous Chapter:** [Modern Tokenization from Scratch: BPE, Byte-Level BPE & Tiktoken](./01_tokenization_from_scratch.md)
+- **Next Chapter:** [Advanced Positional Encodings: RoPE, YaRN & NTK-Aware Scaling](./03_rope_and_long_context.md)
+- **Companion Code:** [02_modern_core_blocks.py](./code/02_modern_core_blocks.py)
+- **Prerequisites:** [Modern Tokenization from Scratch: BPE, Byte-Level BPE & Tiktoken](./01_tokenization_from_scratch.md) · [Module 09: Transformers & LLMs](../09_transformers_and_llms/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~11 min read):** This chapter covers **Modern Core Blocks: Pre-RMSNorm, SwiGLU & Residual Scaling** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 When the original Transformer was published in 2017 (*"Attention Is All You Need"*), it relied on three foundational components:
 1. **Post-LayerNorm:** Normalization applied *after* the residual addition: $x_{l+1} = \operatorname{LN}(x_l + f(x_l))$.
@@ -21,7 +35,7 @@ Today, foundation models across the entire AI ecosystem—including **LLaMA 1/2/
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 LayerNorm vs. RMSNorm
 
@@ -114,7 +128,7 @@ Because the identity matrix $\mathbf{I}$ passes through unattenuated, **gradient
 
 ---
 
-## 3. Geometric & Physical Interpretation
+## Part 3: Geometric & Physical Interpretation
 
 ### 3.1 Hypersphere Projection
 RMSNorm projects any arbitrary vector $x \in \mathbb{R}^d$ onto the surface of a centered hypersphere of radius $\sqrt{d}$:
@@ -136,7 +150,7 @@ This guarantees that regardless of how large or small intermediate activations b
 
 ---
 
-## 4. Real-World Analogy: The Express Train
+## Part 4: Real-World Analogy: The Express Train
 
 Consider high-speed commuter rail:
 - **Post-LN:** Every passenger train must pass through a crowded downtown security terminal (normalization) at every single station before proceeding. If there are 80 stations, traffic grinds to a halt.
@@ -144,7 +158,7 @@ Consider high-speed commuter rail:
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us trace the complete numerical calculations of:
 1. **RMSNorm** on a concrete 4-dimensional vector.
@@ -264,7 +278,7 @@ $$\text{Out} = 4.403985 \times 1.0 + 0.806824 \times 2.0 = 4.403985 + 1.613648 =
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Invariance to Scale in RMSNorm
 **Problem:**
@@ -343,7 +357,7 @@ Given the activation vector $x = [2.0, -1.0, 3.0, -2.0]$, compute its output usi
 
 ---
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 ### Modern Architectural Matrix (Sebastian Raschka Taxonomy)
 The following table summarizes the foundational building blocks chosen across premier open-weights models:
@@ -359,7 +373,7 @@ The following table summarizes the foundational building blocks chosen across pr
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements:
 1. **Part 5 'AI by Hand' Numerical Verification:**
@@ -372,3 +386,7 @@ The accompanying Python script implements:
 
 See implementation in:
 [`12_modern_llm_architectures/code/02_modern_core_blocks.py`](./code/02_modern_core_blocks.py)
+
+---
+
+**Bottom Navigation:** [← Modern Tokenization from Scratch: BPE, Byte-Level BPE & Tiktoken](./01_tokenization_from_scratch.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Advanced Positional Encodings: RoPE, YaRN & NTK-Aware Scaling →](./03_rope_and_long_context.md)

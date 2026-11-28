@@ -84,7 +84,7 @@ Located in **[Chapter 03](./Part-1-Foundations-of-Data-Systems/03.%20Storage%20%
 - **MemTable Architecture**: Why SkipLists with lock-free CAS and arena allocators outperform balanced BSTs.
 - **Write-Ahead Log (WAL)**: 32KB block framing, CRC32, and group commit fsync batching.
 - **SSTable File Layout**: Data blocks with prefix delta compression, restart points, index blocks, and trailing 48-byte footers.
-- **Bloom Filter Mathematics**: Derivation of optimal hash functions ($k = rac{m}{n} \ln 2$), bit budgets, and double-hashing.
+- **Bloom Filter Mathematics**: Derivation of optimal hash functions ($k = \frac{m}{n} \ln 2$), bit budgets, and double-hashing.
 - **Compaction Strategies**: Algorithmic comparison of **Size-Tiered (STCS)**, **Leveled (LCS)**, and **Time-Window (TWCS)**.
 - **The RUM Conjecture**: Exact mathematical formulas for Read Amplification (RA), Write Amplification (WA), and Space Amplification (SA).
 - **Tombstones**: Deletion lifecycle, garbage collection boundaries, and avoiding tombstone scan overwhelm.

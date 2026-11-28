@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 11:** [Reinforcement Learning: Foundations to Frontier Reasoning](./README.md)
+- **Topic:** Trajectory Optimization & Model Predictive Control (MPC)
+- **Previous Chapter:** [Module 11.21: Model-Based Foundations & Dyna-Q](./21_model_based_dyna_q.md)
+- **Next Chapter:** [Monte Carlo Tree Search (MCTS) & AlphaZero](./23_mcts_and_alphazero.md)
+- **Companion Code:** [22_trajectory_optimization_and_mpc.py](./code/22_trajectory_optimization_and_mpc.py)
+- **Prerequisites:** [Module 11.21: Model-Based Foundations & Dyna-Q](./21_model_based_dyna_q.md) · [3.1 Probability](../03_probability_theory/01_probability_foundations_and_bayes.md), [3.3 Expectation](../03_probability_theory/03_expectation_variance_covariance.md), [5.4 First-Order Optimization](../05_optimization/04_first_order_algorithms.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~32 min read):** This chapter covers **Trajectory Optimization & Model Predictive Control (MPC)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 In the previous chapter on **Dyna-Q**, we saw how learning an explicit transition model allows an agent to mentally rehearse experiences and update its value function offline. However, Dyna-Q still relied on a global value table $Q(s, a)$ or parameterized policy to select actions.
 
@@ -37,7 +51,7 @@ By constantly re-anchoring the plan to real sensory feedback, MPC converts an op
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The Finite-Horizon Optimal Control Problem
 
@@ -579,7 +593,7 @@ with region of attraction $\mathcal{X}_N$. $\blacksquare$
 
 ---
 
-## 3. Geometric & Physical Interpretation
+## Part 3: Geometric & Physical Interpretation
 
 ### 3.1 The Diverging Funnel of Open-Loop vs. Closed-Loop Tube
 In dynamical systems theory, non-linear trajectories exhibit positive Lyapunov exponents: small initial errors or disturbances $\delta s_0$ grow exponentially as $\|\delta s_t\| \sim e^{\lambda t} \|\delta s_0\|$.
@@ -601,7 +615,7 @@ State Space
 
 ---
 
-## 4. Real-World Analogy: Driving at Night in Thick Fog
+## Part 4: Real-World Analogy: Driving at Night in Thick Fog
 
 Imagine driving a car down a winding mountain road at midnight in dense fog:
 - Your headlights can only illuminate **50 meters ahead** (the planning horizon $H$).
@@ -612,7 +626,7 @@ Imagine driving a car down a winding mountain road at midnight in dense fog:
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us trace the complete mathematical mechanics of **Backward Riccati LQR Optimization** and **Forward Closed-Loop Rollout** by hand on a concrete 1D dynamical system.
 
@@ -724,7 +738,7 @@ $$\mathbf{J_{\text{rollout}} \equiv V_0(s_0) = 136.842105} \quad \text{(Exact Ma
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Disturbance Rejection in MPC vs. Open-Loop Failure
 **Problem:**
@@ -1064,7 +1078,7 @@ $$\mathbf{\Delta J = J^{\text{ol}} - J^{\text{mpc}} = 191.7895 - 175.1436 = +16.
 
 ---
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 ### 1. Probabilistic Ensembles with Trajectory Sampling (PETS, Chua et al., NeurIPS 2018)
 Instead of a single deterministic neural network, PETS trains an ensemble of bootstrapped probabilistic neural networks $p_\theta(s_{t+1} \mid s_t, a_t) = \mathcal{N}(\mu_\theta, \sigma_\theta^2)$ to capture both aleatoric and epistemic uncertainty. At every timestep, CEM plans action trajectories by propagating particles across the ensemble, achieving human-level sample efficiency on MuJoCo benchmarks in under 100 episodes!
@@ -1077,7 +1091,7 @@ SpaceX uses Real-Time Convex Optimization (Successive Convexification) and MPC r
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements:
 1. **Part 5 'AI by Hand' Numerical Verification:**
@@ -1092,3 +1106,7 @@ The accompanying Python script implements:
 
 See implementation in:
 [`11_reinforcement_learning/code/22_trajectory_optimization_and_mpc.py`](./code/22_trajectory_optimization_and_mpc.py)
+
+---
+
+**Bottom Navigation:** [← Module 11.21: Model-Based Foundations & Dyna-Q](./21_model_based_dyna_q.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Monte Carlo Tree Search (MCTS) & AlphaZero →](./23_mcts_and_alphazero.md)

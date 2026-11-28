@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 08:** [Recurrent Networks & Sequence Modeling](./README.md)
+- **Topic:** Sequence Processing, Autoregressive Models & Vanilla RNN (BPTT)
+- **Previous Chapter:** [Vision Transformers (ViT) & Patch Embeddings](../07_convolutional_networks/04_vision_transformers_and_patch_embeddings.md)
+- **Next Chapter:** [The Exploding and Vanishing Gradient Problem in RNNs](./02_exploding_and_vanishing_gradients.md)
+- **Companion Code:** [01_sequence_processing_and_vanilla_rnn.py](./code/01_sequence_processing_and_vanilla_rnn.py)
+- **Prerequisites:** [Module 06: Deep Learning Foundations](../06_deep_learning_foundations/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~18 min read):** This chapter covers **Sequence Processing, Autoregressive Models & Vanilla RNN (BPTT)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 Feedforward networks and Convolutional Neural Networks operate under the foundational assumption that input samples are **independent and identically distributed (I.I.D.)**:
 $$\mathcal{D} = \{(\mathbf{x}^{(1)}, \mathbf{y}^{(1)}), (\mathbf{x}^{(2)}, \mathbf{y}^{(2)}), \dots, (\mathbf{x}^{(N)}, \mathbf{y}^{(N)})\}$$
@@ -27,7 +41,7 @@ The hidden state $\mathbf{h}_t$ acts as a lossy, fixed-dimensional dynamical mem
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ```
       UNFOLDED RECURRENT NEURAL NETWORK (COMPUTATIONAL GRAPH)
@@ -272,7 +286,7 @@ Thus, checkpointing reduces peak memory from $\mathcal{O}(T)$ to $\mathcal{O}(\s
 
 ---
 
-## 3. Geometric & Algebraic Interpretation
+## Part 3: Geometric & Algebraic Interpretation
 
 ### The Discrete-Time Non-Linear Dynamical System
 An RNN is fundamentally an autonomous non-linear dynamical map:
@@ -286,7 +300,7 @@ Operating in hidden state phase space $\mathbb{R}^{d_h}$:
 
 ---
 
-## 4. Real-World Analogy
+## Part 4: Real-World Analogy
 
 ### The Courtroom Stenographer vs. The Snapshot Photographer
 - **Feedforward / CNN (The Photographer):** Takes a single instant photograph of a static room. Every detail must be visible in that single frame. The camera has no memory of what happened 5 minutes ago.
@@ -297,7 +311,7 @@ Operating in hidden state phase space $\mathbb{R}^{d_h}$:
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us trace a full forward pass and complete BPTT backward pass on a concrete toy sequence of length $T = 2$.
 
@@ -417,7 +431,7 @@ Every calculation above is exact and mathematically transparent.
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Teacher Forcing vs. Free-Running Autoregression
 
@@ -583,7 +597,7 @@ Because $\rho \approx 0.49 < 1$, the dynamical system is strictly contractive. T
 
 ---
 
-## 7. Deep Learning Connection & Application
+## Part 7: Deep Learning Connection & Application
 
 ### 1. Modern Roles of RNNs / State Space Models
 While Transformers dominate language modeling, the recurrent formulation $\mathbf{h}_t = f(\mathbf{h}_{t-1}, \mathbf{x}_t)$ has experienced a massive resurgence through **Linear Recurrent Networks and State Space Models (SSMs)**:
@@ -592,7 +606,7 @@ While Transformers dominate language modeling, the recurrent formulation $\mathb
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying verification script implements:
 1. `VanillaRNNScratch`: Pure NumPy implementation of forward pass and backward BPTT.
@@ -602,3 +616,17 @@ The accompanying verification script implements:
 
 See implementation in:
 [`08_recurrent_networks/code/01_sequence_processing_and_vanilla_rnn.py`](./code/01_sequence_processing_and_vanilla_rnn.py)
+
+---
+
+## Chapter Summary & Review Checklist
+
+- [ ] Can you explain **The Challenges of Sequential Modeling** from first principles?
+- [ ] Can you explain **The Autoregressive Factorization** from first principles?
+- [ ] Can you explain **The Forward Pass (Elman RNN Formulation)** from first principles?
+- [ ] Can you explain **Backpropagation Through Time (BPTT) Derivation** from first principles?
+- [ ] Have you traced the Part 5 visual grid by hand and verified the Part 8 Python tests?
+
+---
+
+**Bottom Navigation:** [← Vision Transformers (ViT) & Patch Embeddings](../07_convolutional_networks/04_vision_transformers_and_patch_embeddings.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [The Exploding and Vanishing Gradient Problem in RNNs →](./02_exploding_and_vanishing_gradients.md)

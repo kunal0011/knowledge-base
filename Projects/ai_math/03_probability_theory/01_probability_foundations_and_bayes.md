@@ -3,13 +3,18 @@
 ---
 
 ## Pedagogical Navigation
-- **Module 03:** Probability Theory for Deep Learning
-- **Previous Module:** [Module 02: Multivariable Calculus & Automatic Differentiation](../02_multivariable_calculus)
-- **Next Chapter:** [Chapter 3.2: Random Variables (Discrete vs. Continuous), PMF, PDF, CDF](./02_random_variables_pmf_pdf_cdf.md)
+- **Module 03:** [Probability Theory for Deep Learning](./README.md)
+- **Topic:** Probability Foundations, Axioms & Bayes' Theorem
+- **Previous Chapter:** [Computational Graphs & Automatic Differentiation (Reverse vs. Forward Mode)](../02_multivariable_calculus/07_computational_graphs_and_autodiff.md)
+- **Next Chapter:** [Random Variables (Discrete vs. Continuous), PMF, PDF, CDF](./02_random_variables_pmf_pdf_cdf.md)
 - **Companion Code:** [01_probability_foundations_and_bayes.py](./code/01_probability_foundations_and_bayes.py)
+- **Prerequisites:** [Module 01: Linear Algebra](../01_linear_algebra/README.md), [Module 02: Multivariable Calculus](../02_multivariable_calculus/README.md)
 - **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
 
 ---
+
+> [!TIP]
+> **At a Glance (~15 min read):** This chapter covers **Probability Foundations, Axioms & Bayes' Theorem** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
 
 ## Part 1: Intuition & 101 Motivation
 
@@ -528,3 +533,7 @@ The companion Python module [01_probability_foundations_and_bayes.py](./code/01_
 3. **Naive Bayes Text Classifier from Scratch:** Implements training (frequency counting) and inference on a multi-feature text dataset.
 4. **Simpson's Paradox Verification:** Numerically confirms reversal of aggregated conditional distributions.
 5. **MAP vs. Weight Decay Numerical Optimization:** Demonstrates exact parameter trajectory equivalence between Gaussian log-prior optimization and PyTorch $L_2$ penalty.
+
+---
+
+**Bottom Navigation:** [← Computational Graphs & Automatic Differentiation (Reverse vs. Forward Mode)](../02_multivariable_calculus/07_computational_graphs_and_autodiff.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Random Variables (Discrete vs. Continuous), PMF, PDF, CDF →](./02_random_variables_pmf_pdf_cdf.md)

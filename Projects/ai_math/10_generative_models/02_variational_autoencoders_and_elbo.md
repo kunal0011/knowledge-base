@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 10:** [Generative Modeling (VAEs, GANs, Diffusion, Flow Matching)](./README.md)
+- **Topic:** Variational Autoencoders (VAEs) & ELBO Derivation
+- **Previous Chapter:** [Taxonomy of Generative Models](./01_taxonomy_of_generative_models.md)
+- **Next Chapter:** [Generative Adversarial Networks (GANs) & Wasserstein GAN](./03_generative_adversarial_networks_and_wgan.md)
+- **Companion Code:** [02_variational_autoencoders_and_elbo.py](./code/02_variational_autoencoders_and_elbo.py)
+- **Prerequisites:** [Taxonomy of Generative Models](./01_taxonomy_of_generative_models.md) · [3.7 Information Theory](../03_probability_theory/07_information_theory.md), [4.3 MLE](../04_mathematical_statistics/03_maximum_likelihood_estimation.md), [6.4 Backprop](../06_deep_learning_foundations/04_backpropagation_and_scratch_autograd.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~22 min read):** This chapter covers **Variational Autoencoders (VAEs) & ELBO Derivation** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 ### The Fatal Flaw of Deterministic Autoencoders
 In a classical Autoencoder (AE), an encoder network compresses an input $\mathbf{x} \in \mathbb{R}^D$ into a deterministic latent code $\mathbf{z} = f_{\phi}(\mathbf{x}) \in \mathbb{R}^d$, and a decoder reconstructs $\hat{\mathbf{x}} = g_{\theta}(\mathbf{z})$.
@@ -35,7 +49,7 @@ To guarantee that the entire latent space is continuous, smooth, and easily samp
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The Intractable Marginal Likelihood
 Let $\mathbf{x} \in \mathcal{X}$ be observed data and $\mathbf{z} \in \mathcal{Z}$ be continuous latent variables.
@@ -359,7 +373,7 @@ which identically matches Kingma & Welling's diagonal Gaussian formulation in Se
 
 ---
 
-## 3. Geometric & Algebraic Interpretation
+## Part 3: Geometric & Algebraic Interpretation
 
 ### Latent Manifold & Spherical Interpolation (SLERP)
 
@@ -404,7 +418,7 @@ SLERP preserves norm $\|\mathbf{z}\| \approx \sqrt{d}$ across the entire morphin
 
 ---
 
-## 4. Real-World Analogy
+## Part 4: Real-World Analogy
 
 ### The Master Perfume Blender & The Recipe Dial
 Imagine an artisanal perfume house cataloging 10,000 scents:
@@ -418,7 +432,7 @@ Imagine an artisanal perfume house cataloging 10,000 scents:
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us compute a complete forward pass, reparameterization, loss computation, and backpropagation gradient of a VAE by hand with concrete toy numbers.
 
@@ -536,7 +550,7 @@ Every single floating point value above is exact and verified by autograd!
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Zero KL Divergence Benchmark Case
 **Problem:** Prove that when the approximate posterior matches the prior exactly ($\mu = \mathbf{0}, \sigma^2 = \mathbf{I}$), $D_{\text{KL}}$ evaluates to exactly $0.0$.
@@ -743,7 +757,7 @@ The IWAE bound is strictly closer to the true marginal log-likelihood $\log p(x)
 
 ---
 
-## 7. Deep Learning Connection & Application
+## Part 7: Deep Learning Connection & Application
 
 ### 1. Latent Diffusion Models (Stable Diffusion AutoencoderKL)
 In Stable Diffusion (SD 1.5, SDXL, SD 3), diffusion is never executed in raw pixel space ($512 \times 512 \times 3 \approx 786\text{k}$ floats).
@@ -757,7 +771,7 @@ Since a VAE trained on normal data learns the distribution $p(\mathbf{x})$, anom
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying verification script implements:
 1. Exact numerical verification of the Part 5 hand arithmetic (reparameterization, BCE, analytical KL, total loss, and autograd gradient equivalence to $< 10^{-6}$).
@@ -768,3 +782,7 @@ The accompanying verification script implements:
 
 See implementation in:
 [`10_generative_models/code/02_variational_autoencoders_and_elbo.py`](./code/02_variational_autoencoders_and_elbo.py)
+
+---
+
+**Bottom Navigation:** [← Taxonomy of Generative Models](./01_taxonomy_of_generative_models.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Generative Adversarial Networks (GANs) & Wasserstein GAN →](./03_generative_adversarial_networks_and_wgan.md)

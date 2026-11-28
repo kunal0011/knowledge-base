@@ -106,6 +106,17 @@ Verification:
 "111" is guaranteed not in nums!
 ```
 
+Backtracking Binary Decision Tree (`nums = ["01", "10"]`, `n = 2`):
+```
+                 ""
+               /    \
+            "0"      "1"
+           /   \    /   \
+         "00" "01" "10" "11"
+        [NEW!] [IN] [IN] [NEW!]
+```
+DFS returns `"00"` on the first unseen leaf (or Cantor's Diagonalization returns `"11"` in $O(N)$!).
+
 ---
 
 ### Solved Examples with Multiple Inputs

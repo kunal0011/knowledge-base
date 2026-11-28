@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 11:** [Reinforcement Learning: Foundations to Frontier Reasoning](./README.md)
+- **Topic:** Module 11.20: Soft Actor-Critic (SAC)
+- **Previous Chapter:** [Module 11.19: Proximal Policy Optimization (PPO)](./19_proximal_policy_optimization.md)
+- **Next Chapter:** [Module 11.21: Model-Based Foundations & Dyna-Q](./21_model_based_dyna_q.md)
+- **Companion Code:** [20_soft_actor_critic.py](./code/20_soft_actor_critic.py)
+- **Prerequisites:** [Module 11.19: Proximal Policy Optimization (PPO)](./19_proximal_policy_optimization.md) · [3.1 Probability](../03_probability_theory/01_probability_foundations_and_bayes.md), [3.3 Expectation](../03_probability_theory/03_expectation_variance_covariance.md), [5.4 First-Order Optimization](../05_optimization/04_first_order_algorithms.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~29 min read):** This chapter covers **Module 11.20: Soft Actor-Critic (SAC)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 Standard reinforcement learning algorithms seek a policy that maximizes expected cumulative discounted rewards:
 $$\pi^* = \arg\max_\pi \sum_{t=0}^\infty \mathbb{E}_{(S_t, A_t) \sim \pi} \left[ \gamma^t R(S_t, A_t) \right]$$
@@ -37,7 +51,7 @@ In 2018, Tuomas Haarnoja et al. introduced **Soft Actor-Critic (SAC)**, which co
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The Soft Bellman Equations
 
@@ -584,7 +598,7 @@ Moreover, when $\alpha$ is small, the effective gradient $\alpha \nabla_\alpha \
 
 ---
 
-## 3. Geometric & Physical Interpretation: Helmholtz Free Energy
+## Part 3: Geometric & Physical Interpretation: Helmholtz Free Energy
 
 In statistical mechanics:
 - The internal energy of a system is $E = -Q(s, a)$.
@@ -609,7 +623,7 @@ At high temperature $\alpha \to \infty$, the policy becomes uniform gas-like dif
 
 ---
 
-## 4. Real-World Analogy: The Maze Runner with Multiple Exits
+## Part 4: Real-World Analogy: The Maze Runner with Multiple Exits
 
 Imagine navigating a labyrinth with two exits:
 - **Standard RL (Deterministic):** Finds Exit A is 10 meters shorter than Exit B. It commits 100% of its resources to memorizing Exit A. If a boulder blocks Exit A during a test run, the agent is trapped and perishes.
@@ -617,7 +631,7 @@ Imagine navigating a labyrinth with two exits:
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 ### 5.1 Problem Setup: 1D Continuous Action SAC Step
 Let us compute the exact numerical forward and backward pass of a Soft Actor-Critic step!
@@ -738,7 +752,7 @@ Since entropy was higher than required ($-\log \pi < 1.0$), the temperature $\al
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Derivation and Verification of the $\tanh$ Jacobian Correction
 **Problem:**
@@ -976,7 +990,7 @@ Both parameter gradients are negative, meaning gradient descent ($\theta \leftar
 
 ---
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 ### 1. The King of Model-Free Continuous Control: Real-Robot SAC (2019–2024)
 SAC is the dominant off-policy continuous RL algorithm in both research and industry:
@@ -997,7 +1011,7 @@ where $\bar{\mathcal{H}} = -|\mathcal{A}|$ is the target entropy (typically $-\d
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements:
 1. Exact numerical reproduction of Part 5 Soft Actor-Critic hand calculations:
@@ -1009,3 +1023,7 @@ The accompanying Python script implements:
 
 See implementation in:
 [`11_reinforcement_learning/code/20_soft_actor_critic.py`](./code/20_soft_actor_critic.py)
+
+---
+
+**Bottom Navigation:** [← Module 11.19: Proximal Policy Optimization (PPO)](./19_proximal_policy_optimization.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Module 11.21: Model-Based Foundations & Dyna-Q →](./21_model_based_dyna_q.md)

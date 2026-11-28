@@ -2,6 +2,20 @@
 
 ---
 
+## Pedagogical Navigation
+- **Module 05:** [Optimization & Convex Analysis](./README.md)
+- **Topic:** Constrained Optimization, Lagrange Multipliers & KKT Conditions
+- **Previous Chapter:** [Unconstrained Optimization, Stationary Points & Saddle Points](./02_unconstrained_optimization_and_saddles.md)
+- **Next Chapter:** [First-Order Algorithms (Batch GD, SGD, Mini-batch SGD)](./04_first_order_algorithms.md)
+- **Companion Code:** [03_constrained_optimization_and_kkt.py](./code/03_constrained_optimization_and_kkt.py)
+- **Prerequisites:** [Unconstrained Optimization, Stationary Points & Saddle Points](./02_unconstrained_optimization_and_saddles.md) · [Module 01: Linear Algebra](../01_linear_algebra/README.md), [Module 02: Multivariable Calculus](../02_multivariable_calculus/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~15 min read):** This chapter covers **Constrained Optimization, Lagrange Multipliers & KKT Conditions** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
 ## Part 1: Intuition & 101 Motivation
 
 In Chapter 5.2, we assumed parameters could wander freely through all of Euclidean space $\mathbb{R}^n$.
@@ -515,3 +529,17 @@ The companion Python module [03_constrained_optimization_and_kkt.py](./code/03_c
 2. **SciPy SLSQP Constrained Solver Comparison:** Confirms that SciPy's Sequential Least Squares Programming solver converges to the exact analytical KKT solution within $10^{-9}$.
 3. **Hard-Margin SVM Dual Quadratic Program:** Implements the dual SVM optimization problem using quadratic programming, confirming complementary slackness $\alpha_i [y_i(w^T x_i + b) - 1] = 0$ on toy 2D classification data.
 4. **Projected Gradient Descent (PGD) on $L_2$ Ball:** Simulates PGD projecting steps back onto the ball $\|x\|_2 \le R$, verifying that the trajectory hugs the boundary where $\nabla f + \lambda x = 0$.
+
+---
+
+## Chapter Summary & Review Checklist
+
+- [ ] Can you explain **General Non-Linear Constrained Optimization** from first principles?
+- [ ] Can you explain **The Lagrangian Function & Dual Multipliers** from first principles?
+- [ ] Can you explain **The Lagrange Dual Problem** from first principles?
+- [ ] Can you explain **The Karush-Kuhn-Tucker (KKT) Conditions** from first principles?
+- [ ] Have you traced the Part 5 visual grid by hand and verified the Part 8 Python tests?
+
+---
+
+**Bottom Navigation:** [← Unconstrained Optimization, Stationary Points & Saddle Points](./02_unconstrained_optimization_and_saddles.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [First-Order Algorithms (Batch GD, SGD, Mini-batch SGD) →](./04_first_order_algorithms.md)

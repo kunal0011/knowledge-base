@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 11:** [Reinforcement Learning: Foundations to Frontier Reasoning](./README.md)
+- **Topic:** Module 11.21: Model-Based Foundations & Dyna-Q
+- **Previous Chapter:** [Module 11.20: Soft Actor-Critic (SAC)](./20_soft_actor_critic.md)
+- **Next Chapter:** [Trajectory Optimization & Model Predictive Control (MPC)](./22_trajectory_optimization_and_mpc.md)
+- **Companion Code:** [21_model_based_dyna_q.py](./code/21_model_based_dyna_q.py)
+- **Prerequisites:** [Module 11.20: Soft Actor-Critic (SAC)](./20_soft_actor_critic.md) · [3.1 Probability](../03_probability_theory/01_probability_foundations_and_bayes.md), [3.3 Expectation](../03_probability_theory/03_expectation_variance_covariance.md), [5.4 First-Order Optimization](../05_optimization/04_first_order_algorithms.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~29 min read):** This chapter covers **Module 11.21: Model-Based Foundations & Dyna-Q** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 Throughout Sub-Modules 2 through 5, we focused exclusively on **model-free reinforcement learning** (Q-learning, Actor-Critic, PPO, SAC). Model-free agents learn policy or value functions directly from raw environmental experience through pure trial and error. 
 
@@ -44,7 +58,7 @@ In 1990, Richard Sutton introduced the **Dyna architecture**, which seamlessly u
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The Environmental Model
 
@@ -521,7 +535,7 @@ This contradiction proves that no state-action pair can remain unvisited indefin
 
 ---
 
-## 3. Geometric & Physical Interpretation: Bellman Flow Along the Empirical Graph
+## Part 3: Geometric & Physical Interpretation: Bellman Flow Along the Empirical Graph
 
 In state-action space $\mathcal{S} \times \mathcal{A}$:
 - Real physical transitions carve out a directed multigraph $G = (V, E)$.
@@ -538,14 +552,14 @@ In state-action space $\mathcal{S} \times \mathcal{A}$:
 
 ---
 
-## 4. Real-World Analogy: The Chess Grandmaster vs. The Novice
+## Part 4: Real-World Analogy: The Chess Grandmaster vs. The Novice
 
 - **The Model-Free Novice:** The novice must physically sit at the board, make a move, play through 40 moves to checkmate, lose, and only then realize that move 3 was bad. They need to play 100,000 physical games to discover opening theory.
 - **The Dyna Grandmaster:** The grandmaster plays one physical move on the board (real step). Between moves, while the opponent's clock is ticking, the grandmaster closes their eyes and mentally simulates 100 different branching move sequences in their head ($N = 100$ planning steps), updating their evaluation of the board state before touching another physical piece.
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 ### 5.1 Problem Setup: 3-State Maze
 Consider a 3-state deterministic environment:
@@ -640,7 +654,7 @@ Look at what just happened:
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Dyna-Q vs. Dyna-Q+ in a Changing Environment (Shortcut Maze Quantitative Analysis)
 **Problem (Sutton's Shortcut Maze):**
@@ -970,7 +984,7 @@ Regressor: $\mathbf{x}_2 = [1.8000, -1.0000]^\top$, observed target $y_2 = s_2 =
 
 ---
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 ### 1. World Models: Ha & Schmidhuber → DreamerV1/V2/V3 (2018–2023)
 Dyna's latent model planning lineage culminates in the DreamerV series:
@@ -991,7 +1005,7 @@ MuZero eliminates Dyna's requirement for a reconstruction-capable world model:
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements:
 1. Exact numerical reproduction of Part 5 Dyna-Q hand calculations:
@@ -1003,3 +1017,7 @@ The accompanying Python script implements:
 
 See implementation in:
 [`11_reinforcement_learning/code/21_model_based_dyna_q.py`](./code/21_model_based_dyna_q.py)
+
+---
+
+**Bottom Navigation:** [← Module 11.20: Soft Actor-Critic (SAC)](./20_soft_actor_critic.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Trajectory Optimization & Model Predictive Control (MPC) →](./22_trajectory_optimization_and_mpc.md)

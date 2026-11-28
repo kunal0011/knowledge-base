@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 10:** [Generative Modeling (VAEs, GANs, Diffusion, Flow Matching)](./README.md)
+- **Topic:** Taxonomy of Generative Models
+- **Previous Chapter:** [Alignment & Post-Training (SFT, RLHF with PPO, DPO)](../09_transformers_and_llms/06_alignment_sft_rlhf_dpo.md)
+- **Next Chapter:** [Variational Autoencoders (VAEs) & ELBO Derivation](./02_variational_autoencoders_and_elbo.md)
+- **Companion Code:** [01_taxonomy_of_generative_models.py](./code/01_taxonomy_of_generative_models.py)
+- **Prerequisites:** [3.7 Information Theory](../03_probability_theory/07_information_theory.md), [4.3 MLE](../04_mathematical_statistics/03_maximum_likelihood_estimation.md), [6.4 Backprop](../06_deep_learning_foundations/04_backpropagation_and_scratch_autograd.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~21 min read):** This chapter covers **Taxonomy of Generative Models** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 Machine learning models fall into two foundational probabilistic paradigms:
 1. **Discriminative Models:** Model the conditional probability distribution $P(Y \mid \mathbf{X})$. Given an image $\mathbf{X}$, they partition the input space into decision regions to predict a target label $Y \in \{0, 1\}$. They do not need to understand what makes an image realistic; they only care about differences between classes.
@@ -59,7 +73,7 @@ Historically, no single architecture maximized all three:
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ```
                      THE MATHEMATICAL TAXONOMY OF GENERATIVE MODELS
@@ -336,7 +350,7 @@ As $k \to \infty$ and $\epsilon \to 0$, the distribution of $\mathbf{x}_k$ conve
 
 ---
 
-## 3. Geometric & Algebraic Interpretation
+## Part 3: Geometric & Algebraic Interpretation
 
 ### Push-Forward Measure & Diffeomorphic Warping
 
@@ -361,7 +375,7 @@ The generator acts as a non-linear geometric deformation that stretches, compres
 
 ---
 
-## 4. Real-World Analogy
+## Part 4: Real-World Analogy
 
 ### The Five Art Studios
 1. **Autoregressive (The Mosaic Tile Worker):** Lays one tiny colored tile at a time from top-left to bottom-right. Each tile depends on all previous tiles. The final mosaic is exquisite, but placing 1,000,000 tiles takes a very long time.
@@ -372,7 +386,7 @@ The generator acts as a non-linear geometric deformation that stretches, compres
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us trace a complete 1D Change of Variables and probability density transformation with exact hand arithmetic.
 
@@ -438,7 +452,7 @@ The probability mass is perfectly conserved. This is the foundational mathematic
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Mode-Covering vs. Mode-Collapsing on Bimodal Target
 
@@ -683,7 +697,7 @@ Finally, Wasserstein distance ($W_1$) is continuous, linear with metric displace
 
 ---
 
-## 7. Deep Learning Connection & Application
+## Part 7: Deep Learning Connection & Application
 
 ### Where Each Architecture Dominates in Production AI (2024–2026)
 1. **Diffusion Models:** Dominate **Visual & Continuous Media Generation**:
@@ -699,7 +713,7 @@ Finally, Wasserstein distance ($W_1$) is continuous, linear with metric displace
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying verification script implements:
 1. Analytical and numerical verification of the Part 5 Change of Variables 1D transformation ($z \sim \mathcal{U}[0, 2] \to x = z^2 \implies p_x(x) = \frac{1}{4\sqrt{x}}$).
@@ -709,3 +723,7 @@ The accompanying verification script implements:
 
 See implementation in:
 [`10_generative_models/code/01_taxonomy_of_generative_models.py`](./code/01_taxonomy_of_generative_models.py)
+
+---
+
+**Bottom Navigation:** [← Alignment & Post-Training (SFT, RLHF with PPO, DPO)](../09_transformers_and_llms/06_alignment_sft_rlhf_dpo.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Variational Autoencoders (VAEs) & ELBO Derivation →](./02_variational_autoencoders_and_elbo.md)

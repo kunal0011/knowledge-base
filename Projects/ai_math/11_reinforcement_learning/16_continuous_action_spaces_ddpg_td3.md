@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 11:** [Reinforcement Learning: Foundations to Frontier Reasoning](./README.md)
+- **Topic:** Module 11.16: Continuous Action Spaces: DDPG & TD3
+- **Previous Chapter:** [Module 11.15: Generalized Advantage Estimation (GAE)](./15_generalized_advantage_estimation.md)
+- **Next Chapter:** [Module 11.17: Natural Policy Gradients & Information Geometry](./17_natural_policy_gradients.md)
+- **Companion Code:** [16_continuous_action_spaces_ddpg_td3.py](./code/16_continuous_action_spaces_ddpg_td3.py)
+- **Prerequisites:** [Module 11.15: Generalized Advantage Estimation (GAE)](./15_generalized_advantage_estimation.md) · [3.1 Probability](../03_probability_theory/01_probability_foundations_and_bayes.md), [3.3 Expectation](../03_probability_theory/03_expectation_variance_covariance.md), [5.4 First-Order Optimization](../05_optimization/04_first_order_algorithms.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~26 min read):** This chapter covers **Module 11.16: Continuous Action Spaces: DDPG & TD3** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 In the previous chapters, we focused primarily on **discrete action spaces** (e.g., choosing among 4 joystick directions or 2 CartPole moves). However, the vast majority of physical real-world control systems operate in **continuous action spaces**:
 - Autonomous vehicles: Steering angle $\theta \in [-180^\circ, +180^\circ]$, throttle $T \in [0, 1]$, braking $B \in [0, 1]$.
@@ -43,7 +57,7 @@ David Silver et al. (ICML 2014) showed that we do not need to search over all ac
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The Deterministic Policy Gradient Theorem (Silver et al., 2014)
 
@@ -473,7 +487,7 @@ The sharper the spike (greater $|\Delta_{\mathbf{a}} Q|$), the more severe the p
 
 ---
 
-## 3. Geometric & Physical Interpretation
+## Part 3: Geometric & Physical Interpretation
 
 ### 3.1 The Action Gradient Vector Field
 In continuous action space $\mathbb{R}^m$:
@@ -495,7 +509,7 @@ In continuous action space $\mathbb{R}^m$:
 
 ---
 
-## 4. Real-World Analogy: The Robotic Surgery Precision Team
+## Part 4: Real-World Analogy: The Robotic Surgery Precision Team
 
 Consider a robotic surgical system performing delicate suturing:
 - **DDPG (A single aggressive surgeon):** The robotic arm commands precise sub-millimeter motor angles. If the evaluator network hallucinates a tiny spike of reward at an unstable motor angle, the arm jerks violently into that spike, damaging surrounding tissue.
@@ -506,7 +520,7 @@ Consider a robotic surgical system performing delicate suturing:
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 ### 5.1 Problem Setup: 1D Continuous State & Action
 Let us trace an exact, cell-by-cell numerical forward and backward pass of a TD3 step!
@@ -636,7 +650,7 @@ $$\theta_{\text{new}} = \theta + \alpha g_\theta = 0.5000 + 0.1000 \times 4.0000
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Why Clipped Double Q Fixes Continuous Overestimation (Order Statistics of Independent Errors)
 **Problem:**
@@ -853,7 +867,7 @@ This proves that TD3's Clipped Double Q completely extinguishes positive overest
 
 ---
 
-## 7. Deep Learning Connection & Modern Applications
+## Part 7: Deep Learning Connection & Modern Applications
 
 ### 1. Continuous Control Benchmarks: MuJoCo & Isaac Gym
 TD3 remains the most reliable deterministic continuous control baseline in the research community:
@@ -874,7 +888,7 @@ SAC (Chapter 11.20) adopted all three TD3 improvements as its foundation and add
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying Python script implements:
 1. Exact numerical verification of the Part 5 hand calculations:
@@ -886,3 +900,7 @@ The accompanying Python script implements:
 
 See implementation in:
 [`11_reinforcement_learning/code/16_continuous_action_spaces_ddpg_td3.py`](./code/16_continuous_action_spaces_ddpg_td3.py)
+
+---
+
+**Bottom Navigation:** [← Module 11.15: Generalized Advantage Estimation (GAE)](./15_generalized_advantage_estimation.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Module 11.17: Natural Policy Gradients & Information Geometry →](./17_natural_policy_gradients.md)

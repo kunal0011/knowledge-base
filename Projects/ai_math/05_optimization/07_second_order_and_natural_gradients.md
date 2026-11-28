@@ -2,6 +2,20 @@
 
 ---
 
+## Pedagogical Navigation
+- **Module 05:** [Optimization & Convex Analysis](./README.md)
+- **Topic:** Second-Order Optimization & Natural Gradients (Newton, BFGS, Fisher Information)
+- **Previous Chapter:** [Adaptive Learning Rates (AdaGrad, RMSprop, Adam, AdamW)](./06_adaptive_learning_rates.md)
+- **Next Chapter:** [The Perceptron, Linear Models & Perceptron Convergence Theorem](../06_deep_learning_foundations/01_perceptron_and_linear_models.md)
+- **Companion Code:** [07_second_order_and_natural_gradients.py](./code/07_second_order_and_natural_gradients.py)
+- **Prerequisites:** [Adaptive Learning Rates (AdaGrad, RMSprop, Adam, AdamW)](./06_adaptive_learning_rates.md) · [Module 01: Linear Algebra](../01_linear_algebra/README.md), [Module 02: Multivariable Calculus](../02_multivariable_calculus/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~21 min read):** This chapter covers **Second-Order Optimization & Natural Gradients (Newton, BFGS, Fisher Information)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
 ## Part 1: Intuition & 101 Motivation
 
 Throughout Chapters 5.4, 5.5, and 5.6, we focused on **first-order optimization methods**. First-order methods rely solely on the gradient $\nabla f(\theta)$, which represents the linear tangent hyperplane of the loss surface. Because a linear tangent has zero curvature, first-order algorithms are fundamentally blind to how rapidly the landscape curves, forcing them to use cautious, manually tuned step sizes or heuristic coordinate-wise dampening.
@@ -731,3 +745,7 @@ Below is the verified, standalone test suite `05_optimization/code/07_second_ord
 4. Natural Gradient Descent on a softmax classification head verifying coordinate invariance.
 
 Save the code and run it directly in Python 3.
+
+---
+
+**Bottom Navigation:** [← Adaptive Learning Rates (AdaGrad, RMSprop, Adam, AdamW)](./06_adaptive_learning_rates.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [The Perceptron, Linear Models & Perceptron Convergence Theorem →](../06_deep_learning_foundations/01_perceptron_and_linear_models.md)

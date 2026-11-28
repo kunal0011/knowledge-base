@@ -110,6 +110,17 @@ When trying candidate 5 at (0, 7) [Row 0, Col 7, Box 2]:
 - Check rows[0] has 5? -> YES (Conflict!) -> Skip candidate 5 immediately in O(1)!
 ```
 
+Backtracking Recursion Tree (First Two Empty Cells):
+```
+dfs(k=0, cell=(0,2))
+├── try '1' -> conflict in row[0]            [PRUNED]
+├── try '2' -> conflict in box[0]            [PRUNED]
+├── try '4' -> valid -> dfs(k=1, cell=(0,3))
+│              ├── try '1'..'9' -> dead end  [BACKTRACK]
+└── try '5' -> valid -> dfs(k=1, cell=(0,3))
+               └── try '6' -> ... -> k==N    [SOLVED!]
+```
+
 ---
 
 ### Solved Examples with Multiple Inputs

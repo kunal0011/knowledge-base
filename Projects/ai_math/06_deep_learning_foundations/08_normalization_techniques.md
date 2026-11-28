@@ -2,6 +2,20 @@
 
 ---
 
+## Pedagogical Navigation
+- **Module 06:** [Deep Learning Foundations (NumPy & PyTorch)](./README.md)
+- **Topic:** Normalization Techniques (BatchNorm, LayerNorm, RMSNorm)
+- **Previous Chapter:** [Regularization Techniques (Weight Decay, Dropout, Label Smoothing)](./07_regularization_techniques.md)
+- **Next Chapter:** [The Convolution Operation (Strides, Padding, Dilation, Receptive Field)](../07_convolutional_networks/01_convolution_operation_and_receptive_field.md)
+- **Companion Code:** [08_normalization_techniques.py](./code/08_normalization_techniques.py)
+- **Prerequisites:** [Regularization Techniques (Weight Decay, Dropout, Label Smoothing)](./07_regularization_techniques.md) · [Module 01](../01_linear_algebra/README.md), [Module 02](../02_multivariable_calculus/README.md), [Module 05: Optimization](../05_optimization/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~20 min read):** This chapter covers **Normalization Techniques (BatchNorm, LayerNorm, RMSNorm)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
 ## Part 1: Intuition & 101 Motivation
 
 In deep neural networks, each layer's inputs are the outputs of all preceding layers. During training, as parameter updates are applied across all layers simultaneously, the distribution of activations arriving at deep layers drifts continuously.
@@ -699,3 +713,17 @@ Below is the verified, standalone test suite `06_deep_learning_foundations/code/
 4. Scale-invariance experiment demonstrating that multiplying inputs by $10^4$ does not alter normalized outputs.
 
 Save the code and run it directly in Python 3.
+
+---
+
+## Chapter Summary & Review Checklist
+
+- [ ] Can you explain **Batch Normalization (BatchNorm1d)** from first principles?
+- [ ] Can you explain **Layer Normalization (LayerNorm)** from first principles?
+- [ ] Can you explain **Root Mean Square Normalization (RMSNorm)** from first principles?
+- [ ] Can you explain **Complete Analytical Backward Passes** from first principles?
+- [ ] Have you traced the Part 5 visual grid by hand and verified the Part 8 Python tests?
+
+---
+
+**Bottom Navigation:** [← Regularization Techniques (Weight Decay, Dropout, Label Smoothing)](./07_regularization_techniques.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [The Convolution Operation (Strides, Padding, Dilation, Receptive Field) →](../07_convolutional_networks/01_convolution_operation_and_receptive_field.md)

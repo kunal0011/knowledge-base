@@ -3,13 +3,18 @@
 ---
 
 ## Pedagogical Navigation
-- **Module 03:** Probability Theory for Deep Learning
-- **Previous Chapter:** [Chapter 3.3: Expectation, Variance, Covariance & Covariance Matrices](./03_expectation_variance_covariance.md)
-- **Next Chapter:** [Chapter 3.5: Joint, Marginal & Conditional Distributions](./05_joint_marginal_conditional.md)
+- **Module 03:** [Probability Theory for Deep Learning](./README.md)
+- **Topic:** Parametric Distributions (Bernoulli, Categorical, Gaussian, Beta, Dirichlet)
+- **Previous Chapter:** [Expectation, Variance, Covariance & Covariance Matrices](./03_expectation_variance_covariance.md)
+- **Next Chapter:** [Joint, Marginal & Conditional Distributions](./05_joint_marginal_conditional.md)
 - **Companion Code:** [04_parametric_distributions.py](./code/04_parametric_distributions.py)
+- **Prerequisites:** [Expectation, Variance, Covariance & Covariance Matrices](./03_expectation_variance_covariance.md) · [Module 01: Linear Algebra](../01_linear_algebra/README.md), [Module 02: Multivariable Calculus](../02_multivariable_calculus/README.md)
 - **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
 
 ---
+
+> [!TIP]
+> **At a Glance (~17 min read):** This chapter covers **Parametric Distributions (Bernoulli, Categorical, Gaussian, Beta, Dirichlet)** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
 
 ## Part 1: Intuition & 101 Motivation
 
@@ -581,3 +586,7 @@ The companion Python module [04_parametric_distributions.py](./code/04_parametri
 3. **Beta-Binomial Conjugacy Test:** Generates synthetic flips and confirms analytical posterior parameter updating.
 4. **Dirichlet Simplex Sampling & Sparsity:** Visualizes and tests corner concentration when $\alpha < 1$ vs. center concentration when $\alpha > 1$.
 5. **Gaussian Conditioning Closed-Form Verification:** Implements Schur complement conditional formulas and verifies via Monte Carlo slicing.
+
+---
+
+**Bottom Navigation:** [← Expectation, Variance, Covariance & Covariance Matrices](./03_expectation_variance_covariance.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Joint, Marginal & Conditional Distributions →](./05_joint_marginal_conditional.md)

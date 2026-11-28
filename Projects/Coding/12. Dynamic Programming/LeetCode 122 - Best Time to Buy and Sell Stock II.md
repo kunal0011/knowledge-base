@@ -114,6 +114,13 @@ Final Result: not_hold = 7.
 (Buy at 1, sell at 5 -> +4; Buy at 3, sell at 6 -> +3. Total = 7).
 ```
 
+Bottom-Up DP State Table (`not_hold[i]` vs `hold[i]`):
+
+| Day `i` | `0` (`7`) | `1` (`1`) | `2` (`5`) | `3` (`3`) | `4` (`6`) | `5` (`4`) |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **`hold[i]`** | `-7` | `-1` | `-1` | `1` | `1` | `3` |
+| **`not_hold[i]`** | `0` | `0` | `4` | `4` | `7` | **`7`** |
+
 ---
 
 ### Solved Examples with Multiple Inputs

@@ -106,6 +106,13 @@ Reaches: (0, 4), (1, 3), (1, 4), (2, 2), (3, 0), (3, 1), (4, 0), etc.
 
 Intersection (cells marked in parentheses):
 [[0,4], [1,3], [1,4], [2,2], [3,0], [3,1], [4,0]]
+
+Reachability Graph Matrix (`P` = Pacific, `A` = Atlantic, `*` = Both):
+  Pacific ->  P   P   P   P   *
+              P   P   P   *   *
+              P   P   *   A   A
+              *   *   A   A   A
+              *   A   A   A   A  <- Atlantic
 ```
 
 ---

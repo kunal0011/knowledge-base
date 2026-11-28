@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 11:** [Reinforcement Learning: Foundations to Frontier Reasoning](./README.md)
+- **Topic:** Dynamic Programming & The Banach Contraction Mapping Theorem
+- **Previous Chapter:** [The Bellman Equations: State-Value & Action-Value Functions](./03_bellman_equations.md)
+- **Next Chapter:** [Monte Carlo Methods for Prediction and Control](./05_monte_carlo_methods.md)
+- **Companion Code:** [04_dynamic_programming_and_contraction.py](./code/04_dynamic_programming_and_contraction.py)
+- **Prerequisites:** [The Bellman Equations: State-Value & Action-Value Functions](./03_bellman_equations.md) · [3.1 Probability](../03_probability_theory/01_probability_foundations_and_bayes.md), [3.3 Expectation](../03_probability_theory/03_expectation_variance_covariance.md), [5.4 First-Order Optimization](../05_optimization/04_first_order_algorithms.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~21 min read):** This chapter covers **Dynamic Programming & The Banach Contraction Mapping Theorem** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 ### The Grand Guarantee of Convergence
 In Chapter 11.3, we formulated the recursive Bellman equations for state and action values. But a critical theoretical question remains:
@@ -32,7 +46,7 @@ In this chapter, we explore **Dynamic Programming (DP)** in reinforcement learni
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ### 2.1 The Bellman Operators as Functional Mappings
 
@@ -334,7 +348,7 @@ $$\limsup_{k \to \infty} \|V^{\pi_k} - V^*\|_\infty \le \frac{2 \gamma \epsilon 
 
 ---
 
-## 3. Geometric & Physical Interpretation
+## Part 3: Geometric & Physical Interpretation
 
 ### The Funnel Geometry of Contractions
 In the vector space $\mathbb{R}^{|\mathcal{S}|}$:
@@ -360,7 +374,7 @@ In the vector space $\mathbb{R}^{|\mathcal{S}|}$:
 
 ---
 
-## 4. Real-World Analogy
+## Part 4: Real-World Analogy
 
 ### The Photocopier Scaling Loop
 Imagine taking a sheet of paper with a drawing and putting it through a photocopier set to **$50\%$ reduction** ($\gamma = 0.50$), then taking the smaller copy, centering it, and reducing it by $50\%$ again:
@@ -370,7 +384,7 @@ Imagine taking a sheet of paper with a drawing and putting it through a photocop
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us trace 3 full iterations of Value Iteration on a concrete 3-state MDP by hand, verifying the exact contraction ratio $\|V_{k+1} - V_k\|_\infty \le \gamma \|V_k - V_{k-1}\|_\infty$.
 
@@ -509,7 +523,7 @@ Notice that the optimal policy $\pi^* = [a_1, a_2, a_2]$ **stabilized by iterati
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Analytical Proof of the Contraction Bound on Error
 **Problem:** In Value Iteration with discount factor $\gamma = 0.90$, we observe $\|V_6 - V_5\|_\infty = 0.02$.
@@ -701,7 +715,7 @@ At $\gamma = 0.99$, any slight neural network fitting error $\epsilon = 0.01$ is
 
 ---
 
-## 7. Deep Learning Connection & Application
+## Part 7: Deep Learning Connection & Application
 
 ### 1. Value Iteration Networks (VIN - Tamar et al., NIPS 2016 Best Paper)
 Can a neural network learn to plan?
@@ -716,7 +730,7 @@ MuZero does not use human-designed MDP rules. It learns an internal representati
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying verification script implements:
 1. Exact numerical verification of Part 5 hand calculations:
@@ -730,3 +744,7 @@ The accompanying verification script implements:
 
 See implementation in:
 [`11_reinforcement_learning/code/04_dynamic_programming_and_contraction.py`](./code/04_dynamic_programming_and_contraction.py)
+
+---
+
+**Bottom Navigation:** [← The Bellman Equations: State-Value & Action-Value Functions](./03_bellman_equations.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Monte Carlo Methods for Prediction and Control →](./05_monte_carlo_methods.md)

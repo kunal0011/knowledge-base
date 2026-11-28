@@ -29,7 +29,7 @@ Every topic is authored in an uncompromised 8-part pedagogical framework:
 | **Module 06** | [Deep Learning Foundations](./06_deep_learning_foundations) | 8 Chapters | Perceptron, Backpropagation, Loss Functions, Init Schemes, Normalization |
 | **Module 07** | [Convolutional Networks & Computer Vision](./07_convolutional_networks) | 4 Chapters | Spatial Convolutions, Backprop through Convs, Modern ConvNets, ViTs |
 | **Module 08** | [Recurrent Networks & Sequence Modeling](./08_recurrent_networks) | 4 Chapters | BPTT, Exploding/Vanishing Gradients, LSTM, GRU, Classical Attention |
-| **Module 09** | [Transformers, LLMs & Alignment](./09_transformers_and_llms) | 8 Chapters | Scaled Dot-Product, RoPE, FlashAttention, Scaling Laws, RLHF, DPO |
+| **Module 09** | [Transformers, LLMs & Alignment](./09_transformers_and_llms) | 6 Chapters | Scaled Dot-Product, RoPE, Transformer Architectures, Modern Efficiency, Scaling Laws, RLHF & DPO |
 | **Module 10** | [Generative Modeling](./10_generative_models) | 5 Chapters | VAEs & ELBO, GANs & WGAN, Diffusion Models (DDPM, DDIM, Score SDEs), Flow Matching (OT-CFM, CNFs & Rectified Flow) |
 | **Module 11** | [Reinforcement Learning](./11_reinforcement_learning) | 28 Chapters | Bellman Equations, Policy Gradients, TRPO, PPO, SAC, MCTS, GRPO |
 | **Module 12** | [Modern LLM Architectures](./12_modern_llm_architectures) | 12 Chapters | Tokenization, SwiGLU, GQA, MoE, LoRA/QLoRA, DiTs, Vision-Language |

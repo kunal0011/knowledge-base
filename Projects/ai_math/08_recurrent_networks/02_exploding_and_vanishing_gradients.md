@@ -2,7 +2,21 @@
 
 ---
 
-## 1. Intuition & 101 Motivation
+## Pedagogical Navigation
+- **Module 08:** [Recurrent Networks & Sequence Modeling](./README.md)
+- **Topic:** The Exploding and Vanishing Gradient Problem in RNNs
+- **Previous Chapter:** [Sequence Processing, Autoregressive Models & Vanilla RNN (BPTT)](./01_sequence_processing_and_vanilla_rnn.md)
+- **Next Chapter:** [Gated Architectures (LSTM & GRU)](./03_gated_architectures_lstm_and_gru.md)
+- **Companion Code:** [02_exploding_and_vanishing_gradients.py](./code/02_exploding_and_vanishing_gradients.py)
+- **Prerequisites:** [Sequence Processing, Autoregressive Models & Vanilla RNN (BPTT)](./01_sequence_processing_and_vanilla_rnn.md) · [Module 06: Deep Learning Foundations](../06_deep_learning_foundations/README.md)
+- **Tracker & Index:** [Course Index & Progress Tracker](../00_index_and_tracker.md)
+
+---
+
+> [!TIP]
+> **At a Glance (~17 min read):** This chapter covers **The Exploding and Vanishing Gradient Problem in RNNs** using the 8-part framework — from intuition and first-principles proofs to a hand-worked **Tom Yeh visual grid** (Part 5) and runnable **Python verification** (Part 8).
+
+## Part 1: Intuition & 101 Motivation
 
 In Chapter 8.1, we saw that Backpropagation Through Time (BPTT) unrolls a Recurrent Neural Network across $T$ temporal steps, forming a deep computational graph of depth $T$.
 However, unlike a standard feedforward deep network where each layer has its own distinct weight matrix $\mathbf{W}_l$, an RNN applies the **exact same weight matrix $\mathbf{W}_{hh}$** at every single time step.
@@ -22,7 +36,7 @@ Yoshua Bengio et al. proved a mathematical dilemma:
 
 ---
 
-## 2. Rigorous Mathematical Formulation
+## Part 2: Rigorous Mathematical Formulation
 
 ```
                  THE TEMPORAL JACOBIAN CHAIN PRODUCT
@@ -284,7 +298,7 @@ By optimizing unconstrained skew-symmetric parameters $\mathbf{A} \in \mathbb{R}
 
 ---
 
-## 3. Geometric & Algebraic Interpretation
+## Part 3: Geometric & Algebraic Interpretation
 
 ### The Eigenspectrum on the Complex Unit Circle
 
@@ -317,7 +331,7 @@ The complex plane partitions the dynamical behavior into three distinct regimes 
 
 ---
 
-## 4. Real-World Analogy
+## Part 4: Real-World Analogy
 
 ### The Public Address Feedback Loop vs. The Whispering Gallery
 - **Exploding Gradient (The Acoustic Feedback Loop):**
@@ -327,7 +341,7 @@ The complex plane partitions the dynamical behavior into three distinct regimes 
 
 ---
 
-## 5. Prof. Tom Yeh "AI by Hand" Visual Grids
+## Part 5: Prof. Tom Yeh "AI by Hand" Visual Grids
 
 Let us trace concrete numerical walkthroughs of both vanishing/exploding dynamics and gradient clipping arithmetic.
 
@@ -400,7 +414,7 @@ The direction angle $\theta = \arctan(8/6) \approx 53.13^\circ$ is preserved exa
 
 ---
 
-## 6. Solved Illustrations
+## Part 6: Solved Illustrations
 
 ### Illustration 1: Why ReLU in Recurrent Layers Causes Severe Catastrophic Explosion
 
@@ -572,7 +586,7 @@ The gradient vector norm is preserved to machine precision without scaling disto
 
 ---
 
-## 7. Deep Learning Connection & Application
+## Part 7: Deep Learning Connection & Application
 
 ### 1. The Historical Catalyst for Gated Networks (LSTM & GRU)
 The mathematical impossibility of training Vanilla RNNs across long horizons directly drove Sepp Hochreiter and Jürgen Schmidhuber (1997) to invent the **Long Short-Term Memory (LSTM)** network.
@@ -584,7 +598,7 @@ where the cell state $\mathbf{C}_t$ updates via linear addition. When the forget
 
 ---
 
-## 8. Code Implementation & Verification
+## Part 8: Code Implementation & Verification
 
 The accompanying verification script implements:
 1. Pure NumPy simulations comparing gradient norm decay ($w < 1$) and explosion ($w > 1$) across sequence lengths $T \in [2, 5, 10, 20, 50]$.
@@ -594,3 +608,17 @@ The accompanying verification script implements:
 
 See implementation in:
 [`08_recurrent_networks/code/02_exploding_and_vanishing_gradients.py`](./code/02_exploding_and_vanishing_gradients.py)
+
+---
+
+## Chapter Summary & Review Checklist
+
+- [ ] Can you explain **The Fundamental Information Trade-off (Bengio et al., 1994)** from first principles?
+- [ ] Can you explain **The Long-Term Jacobian Chain Product** from first principles?
+- [ ] Can you explain **Upper and Lower Bounds: The Vanishing and Exploding Theorems** from first principles?
+- [ ] Can you explain **Pascanu's Gradient Clipping by Norm (Pascanu et al., 2013)** from first principles?
+- [ ] Have you traced the Part 5 visual grid by hand and verified the Part 8 Python tests?
+
+---
+
+**Bottom Navigation:** [← Sequence Processing, Autoregressive Models & Vanilla RNN (BPTT)](./01_sequence_processing_and_vanilla_rnn.md) | [Module Overview](./README.md) | [Course Index](../00_index_and_tracker.md) | [Gated Architectures (LSTM & GRU) →](./03_gated_architectures_lstm_and_gru.md)

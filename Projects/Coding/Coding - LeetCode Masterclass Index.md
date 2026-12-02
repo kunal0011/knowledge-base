@@ -31,6 +31,7 @@ tags:
 - [13. Greedy (48 problems)](#13-greedy)
 - [14. Bit Manipulation (16 problems)](#14-bit-manipulation)
 - [15. Languages (45 technical guides)](#15-languages)
+- [16. Advanced Data Structures (5 guides + pattern guide)](16.%20Advanced%20Data%20Structures/pattern.md)
 
 ---
 

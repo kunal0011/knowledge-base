@@ -30,29 +30,31 @@ Projects/Coding/
 ├── 13. Greedy                          # 48 problems
 ├── 14. Bit Manipulation                # 16 problems
 ├── 15. Languages                       # 45 technical guides & textbooks (Python, Java, C++)
+└── 16. Advanced Data Structures        # Segment Tree, Fenwick Tree, Red-Black/AVL, Suffix Array/Tree, Sparse Table & DSU
 ```
 
 ---
 
 ## 📊 Pattern Overview
 
-| # | Algorithmic Pattern | Problems | Core Paradigms & Focus | Navigation |
-|:---:|:---|:---:|:---|:---:|
-| **01** | **Arrays & Hashing** | `19` | Hash maps, frequency counters, prefix sums, matrix transformations, and sorting tricks. | [Browse](01.%20Arrays%20%26%20Hashing/) |
-| **02** | **Two Pointers** | `18` | Inward-converging pointers, fast/slow runners, sorted array transformations, and partition strategies. | [Browse](02.%20Two%20Pointers/) |
-| **03** | **Sliding Window** | `39` | Fixed and dynamic size windows, monotonic deques, substring frequencies, and constraint optimization. | [Browse](03.%20Sliding%20Window/) |
-| **04** | **Stack** | `24` | Monotonic stacks, expression evaluators, parenthesis matching, and next greater element patterns. | [Browse](04.%20Stack/) |
-| **05** | **Queue** | `13` | FIFO scheduling, circular queues, rate limiting hit counters, and shortest subarray monotonic queues. | [Browse](05.%20Queue/) |
-| **06** | **Binary Search** | `17` | Search space reduction, monotonic predicate functions, rotated arrays, and boundary detection. | [Browse](06.%20Binary%20Search/) |
-| **07** | **Linked List** | `15` | In-place reversal, Floyd cycle detection, fast & slow pointers, dummy heads, and LRU/LFU caches. | [Browse](07.%20Linked%20List/) |
-| **08** | **Trees** | `26` | DFS/BFS traversals, lowest common ancestor, path sum validation, BSTs, and Trie prefix trees. | [Browse](08.%20Trees/) |
-| **09** | **Heap & Priority Queue** | `22` | Top-K elements, streaming medians, interval scheduling, and greedy priority queues. | [Browse](09.%20Heap%20%26%20Priority%20Queue/) |
-| **10** | **Backtracking** | `37` | State space tree search, permutations, combinations, subset generation, pruning, and constraint satisfaction. | [Browse](10.%20Backtracking/) |
-| **11** | **Graphs** | `25` | BFS shortest paths, DFS connectivity, topological sort, Dijkstra, union-find, and bipartite graphs. | [Browse](11.%20Graphs/) |
-| **12** | **Dynamic Programming** | `72` | 1D/2D memoization, knapsack variants, longest common subsequences, interval DP, and state compression. | [Browse](12.%20Dynamic%20Programming/) |
-| **13** | **Greedy** | `48` | Locally optimal choice paradigms, interval scheduling, jump games, and exchange arguments. | [Browse](13.%20Greedy/) |
-| **14** | **Bit Manipulation** | `16` | Bitwise XOR/AND/OR tricks, bitmasks, 2's complement properties, and subset bitmasking. | [Browse](14.%20Bit%20Manipulation/) |
-| **15** | **Languages** | `45 Guides` | Deep-dive runtime internals, memory models, canonical textbooks (Stroustrup, Fluent Python, Effective Java). | [Browse](15.%20Languages/) |
+| # | Algorithmic Pattern | Problems | Core Paradigms & Focus | Navigation | Pattern Guide |
+|:---:|:---|:---:|:---|:---:|:---:|
+| **01** | **Arrays & Hashing** | `19` | Hash maps, frequency counters, prefix sums, matrix transformations, and sorting tricks. | [Browse](01.%20Arrays%20%26%20Hashing/) | [pattern.md](01.%20Arrays%20%26%20Hashing/pattern.md) |
+| **02** | **Two Pointers** | `18` | Inward-converging pointers, fast/slow runners, sorted array transformations, and partition strategies. | [Browse](02.%20Two%20Pointers/) | [pattern.md](02.%20Two%20Pointers/pattern.md) |
+| **03** | **Sliding Window** | `39` | Fixed and dynamic size windows, monotonic deques, substring frequencies, and constraint optimization. | [Browse](03.%20Sliding%20Window/) | [pattern.md](03.%20Sliding%20Window/pattern.md) |
+| **04** | **Stack** | `24` | Monotonic stacks, expression evaluators, parenthesis matching, and next greater element patterns. | [Browse](04.%20Stack/) | [pattern.md](04.%20Stack/pattern.md) |
+| **05** | **Queue** | `13` | FIFO scheduling, circular queues, rate limiting hit counters, and shortest subarray monotonic queues. | [Browse](05.%20Queue/) | [pattern.md](05.%20Queue/pattern.md) |
+| **06** | **Binary Search** | `17` | Search space reduction, monotonic predicate functions, rotated arrays, and boundary detection. | [Browse](06.%20Binary%20Search/) | [pattern.md](06.%20Binary%20Search/pattern.md) |
+| **07** | **Linked List** | `15` | In-place reversal, Floyd cycle detection, fast & slow pointers, dummy heads, and LRU/LFU caches. | [Browse](07.%20Linked%20List/) | [pattern.md](07.%20Linked%20List/pattern.md) |
+| **08** | **Trees** | `26` | DFS/BFS traversals, lowest common ancestor, path sum validation, BSTs, and Trie prefix trees. | [Browse](08.%20Trees/) | [pattern.md](08.%20Trees/pattern.md) |
+| **09** | **Heap & Priority Queue** | `22` | Top-K elements, streaming medians, interval scheduling, and greedy priority queues. | [Browse](09.%20Heap%20%26%20Priority%20Queue/) | [pattern.md](09.%20Heap%20%26%20Priority%20Queue/pattern.md) |
+| **10** | **Backtracking** | `37` | State space tree search, permutations, combinations, subset generation, pruning, and constraint satisfaction. | [Browse](10.%20Backtracking/) | [pattern.md](10.%20Backtracking/pattern.md) |
+| **11** | **Graphs** | `25` | BFS shortest paths, DFS connectivity, topological sort, Dijkstra, union-find, and bipartite graphs. | [Browse](11.%20Graphs/) | [pattern.md](11.%20Graphs/pattern.md) |
+| **12** | **Dynamic Programming** | `72` | 1D/2D memoization, knapsack variants, longest common subsequences, interval DP, and state compression. | [Browse](12.%20Dynamic%20Programming/) | [pattern.md](12.%20Dynamic%20Programming/pattern.md) |
+| **13** | **Greedy** | `48` | Locally optimal choice paradigms, interval scheduling, jump games, and exchange arguments. | [Browse](13.%20Greedy/) | [pattern.md](13.%20Greedy/pattern.md) |
+| **14** | **Bit Manipulation** | `16` | Bitwise XOR/AND/OR tricks, bitmasks, 2's complement properties, and subset bitmasking. | [Browse](14.%20Bit%20Manipulation/) | [pattern.md](14.%20Bit%20Manipulation/pattern.md) |
+| **15** | **Languages** | `45 Guides` | Deep-dive runtime internals, memory models, canonical textbooks (Stroustrup, Fluent Python, Effective Java). | [Browse](15.%20Languages/) | — |
+| **16** | **Advanced Data Structures** | `5 Guides + 8 Problems` | Fenwick Tree (BIT), Segment Tree & Lazy Propagation, Red-Black/AVL Trees, Suffix Array/Tree, Sparse Table & Advanced DSU. | [Browse](16.%20Advanced%20Data%20Structures/) | [pattern.md](16.%20Advanced%20Data%20Structures/pattern.md) |
 
 ---
 

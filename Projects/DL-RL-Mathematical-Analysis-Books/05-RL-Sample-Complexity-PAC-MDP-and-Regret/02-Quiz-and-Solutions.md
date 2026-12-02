@@ -1,7 +1,7 @@
 # Chapter 05 Quiz & Detailed Solutions
 
-> **Topic:** Generative Model Sample Complexity, Hoeffding vs. Bernstein & UCBVI Regret  
-> **Instructions:** Solve all 4 questions before expanding the solutions.
+> **Topic:** Generative Model Sample Complexity, Bernstein vs. Hoeffding & UCBVI Regret  
+> **Instructions:** Solve all 6 questions before expanding the solutions.
 
 ---
 
@@ -18,7 +18,7 @@ What is the **minimax optimal** total sample complexity (ignoring log factors) t
 **Correct Answer:** **(B)**
 
 **Step-by-Step Explanation:**
-Azar et al. (2013) proved the $\Omega\big(\frac{SA}{(1-\gamma)^3 \epsilon^2}\big)$ lower bound, and Agarwal, Kakade & Yang (2020) proved Model-Based Planning achieves it for all $\epsilon \in (0, 1/(1-\gamma)]$ via the absorbing MDP construction.
+Azar et al. (2013) proved the $\Omega\big(\frac{SA}{(1-\gamma)^3 \epsilon^2}\big)$ lower bound, and Agarwal, Kakade & Yang (2020) proved Model-Based Planning achieves it across all $\epsilon \in (0, 1/(1-\gamma)]$ via variance-aware Bernstein concentration and absorbing MDPs.
 
 </details>
 
@@ -37,7 +37,7 @@ In **UCBVI** (Optimistic Value Iteration), why do we add the bonus $b_k(s, a) \p
 **Correct Answer:** **(A)**
 
 **Step-by-Step Explanation:**
-Optimism ensures that either the agent achieves near-optimal reward, or it visits an uncertain state-action pair and shrinks $b_k(s, a)$, bounding cumulative regret by the sum of bonuses $\tilde{O}(\sqrt{H^3 S A K})$.
+Optimism ensures that either the agent achieves near-optimal reward, or it visits an uncertain $(s, a)$ and shrinks $b_k(s, a)$, bounding cumulative regret by the sum of bonuses $\tilde{O}(\sqrt{H^3 S A K})$.
 
 </details>
 
@@ -52,14 +52,14 @@ If the discount factor increases from $\gamma = 0.9$ (horizon $10$) to $\gamma =
 **Correct Answer:** **`125x`**
 
 **Step-by-Step Explanation:**
-Effective horizon grows by $\frac{1 - 0.9}{1 - 0.98} = \frac{0.1}{0.02} = 5\times$. Cubing the horizon factor gives $5^3 = 125\times$ more samples!
+Effective horizon grows by $\frac{1 - 0.9}{1 - 0.98} = 5\times$, so $(1 - \gamma)^{-3}$ grows by $5^3 = 125\times$.
 
 </details>
 
 ---
 
 ### Question 4 (Numerical)
-In an online bandit/tabular RL problem with $T = 10{,}000$ episodes, an algorithm achieves cumulative regret $\text{Regret}(T) = 50 \sqrt{T}$. What is the **average per-episode regret** $\frac{\text{Regret}(T)}{T}$?
+In an online episodic RL problem with $T = 10{,}000$ episodes, an algorithm achieves cumulative regret $\text{Regret}(T) = 50 \sqrt{T}$. What is the **average per-episode regret** $\frac{\text{Regret}(T)}{T}$?
 
 <details>
 <summary>Show Solution</summary>
@@ -67,7 +67,44 @@ In an online bandit/tabular RL problem with $T = 10{,}000$ episodes, an algorith
 **Correct Answer:** **`0.5`**
 
 **Step-by-Step Explanation:**
-$$\frac{50\sqrt{10{,}000}}{10{,}000} = \frac{50 \times 100}{10{,}000} = \frac{5{,}000}{10{,}000} = 0.5$$
-Because regret is sublinear $O(\sqrt{T})$, average regret decays as $O(1/\sqrt{T}) \to 0$!
+$\frac{50\sqrt{10{,}000}}{10{,}000} = \frac{5000}{10000} = 0.5$.
+
+</details>
+
+---
+
+### Question 5
+Why does naive **$\epsilon$-greedy** exploration fail on an $H$-step "combination lock" MDP?
+- (A) Because random exploration takes $\Omega(A^H)$ episodes (exponential in horizon $H$) to accidentally hit the single rewarding sequence, whereas UCBVI explores systematically in polynomial time.
+- (B) Because $\epsilon$-greedy is not Markovian.
+- (C) Because $\epsilon$-greedy requires a generative model.
+- (D) Because $H$ must be infinite.
+
+<details>
+<summary>Show Solution</summary>
+
+**Correct Answer:** **(A)**
+
+**Step-by-Step Explanation:**
+Randomly guessing the right action at $H$ consecutive steps has probability $(1/A)^H$, requiring exponential episodes, whereas optimistic bonuses guide the agent directly to unvisited states.
+
+</details>
+
+---
+
+### Question 6
+How does **Bernstein's inequality** improve the horizon dependence in RL sample complexity / regret by a factor of $\frac{1}{1-\gamma}$ (or $\sqrt{H}$) over **Hoeffding's inequality**?
+- (A) Because Bernstein uses the *true per-step transition variance* $\text{Var}_{P(\cdot \mid s, a)}(V^*)$ instead of the worst-case range $\frac{1}{1-\gamma}$, and the Law of Total Variance caps the discounted sum of per-step variances at $\frac{1}{(1-\gamma)^2}$ rather than $\frac{1}{(1-\gamma)^3}$.
+- (B) Because Bernstein ignores the discount factor.
+- (C) Because Bernstein assumes deterministic transitions.
+- (D) Because Bernstein removes the dependence on $S$ and $A$.
+
+<details>
+<summary>Show Solution</summary>
+
+**Correct Answer:** **(A)**
+
+**Step-by-Step Explanation:**
+Total return variance along a trajectory cannot exceed $\frac{1}{(1-\gamma)^2}$, so summing step-wise transition variances saves a full factor of $\frac{1}{1-\gamma}$!
 
 </details>

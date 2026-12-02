@@ -584,3 +584,24 @@ graph TD
 - *Redis 7.0 Release Notes: Sharded Pub/Sub Specification (redis.io)*.
 - *Google S2 Geometry: Hierarchical Spatial Cell Coverings*.
 - *Differential Privacy in Real-Time Geospatial Telemetry Systems*.
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Shard **Pub/Sub location channels** by `user_id` across regional WebSocket cells; cap per-user fan-out (users with >5k friends switch to pull-on-open) to prevent broadcast storms.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Geo-local WebSocket clusters with cross-region Pub/Sub bridge only for cross-region friendships; **RPO = N/A** (ephemeral location), **RTO <3s**.
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Throttle client location pings (e.g., every 15–30s or $>50	ext{ m}$ movement) + **Redis TTL (60s)** auto-expiring stale coordinates without cleanup jobs.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Canary new WebSocket binary heartbeat protocol on 1% of mobile clients; fall back to HTTP polling on firewall blocks.
+
+### 5. FinOps & Cost-per-Request Governance
+- Ephemereal location updates skip disk persistence completely (pure RAM Redis Pub/Sub + Geo), saving **90%+ storage IOPS**.

@@ -594,3 +594,24 @@ ORDER BY (timestamp, client_id, tool_name);
 3. **gVisor Container Sandboxing vs. Standard Docker**:
    * *Trade-off*: Standard Docker has native performance but shares the host kernel.
    * *Decision*: Community MCP servers represent untrusted user code; gVisor user-space syscall interception is mandatory to eliminate container breakout risks.
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Isolate third-party MCP servers in **per-connector sandboxed workers** with **mTLS, OAuth token vaulting**, and **per-tool circuit breakers** so a hung SaaS connector trips without stalling other tools.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Stateless regional MCP gateways with **federated schema registry** replicated globally (**RPO = 0** for registry, **RTO <2s**).
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Maintain **warm stdio/SSE connection pools**, **schema-level caching**, and **strict per-tool timeouts** + idempotent retry guards for read-only tools.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Versioned MCP tool contracts (`v1`/`v2` schema negotiation) + shadow-routing tool calls during connector upgrades.
+
+### 5. FinOps & Cost-per-Request Governance
+- **Dynamic tool discovery (lazy schema loading)** instead of stuffing 100+ tool schemas into every LLM prompt saves **thousands of input tokens per turn**.

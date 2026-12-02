@@ -429,3 +429,24 @@ res = app.get_result(poison_id, timeout=3.0)
 assert res.state == "FAILURE"
 assert len(broker.get_dlq_messages()) == dlq_before + 1
 ```
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Isolate **task queues by priority & SLA** (`critical`, `default`, `bulk`) and quarantine poison-pill tasks after $N$ retries into a **Dead-Letter Queue (DLQ)** so they cannot starve healthy workers.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Regional broker + Redis/DB visibility-timeout leases with **fencing tokens**; **RPO = 0** for persisted tasks, **RTO <10s** via lease expiry re-enqueue.
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Use **two-tier delay scheduling** (DB/Timing-Wheel -> ready Redis/Kafka queue), **heartbeat lease extension** for long jobs, and **idempotent task handlers**.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Dual-enqueue new tasks to new broker while draining legacy workers; monitor DLQ and completion-latency parity.
+
+### 5. FinOps & Cost-per-Request Governance
+- Autoscale worker pools on **queue depth / oldest-message-age** using **Spot/Preemptible VMs** (since tasks are idempotent and checkpointable), cutting compute bills by **60–70%**.

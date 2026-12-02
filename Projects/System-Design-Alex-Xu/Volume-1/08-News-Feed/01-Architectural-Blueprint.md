@@ -597,3 +597,24 @@ LIMIT 20;
 3. **Read-Your-Writes is a First-Class Requirement**: Asynchronous fan-out over message queues breaks the author's user experience unless the Post Service **synchronously pre-injects** the new `post_id` into the author's own timeline cache before returning HTTP 201.
 4. **Feeds are Machine Learning Recommendation Engines**: Pure reverse-chronological feeds are a tiny fraction of the challenge. The core intellectual difficulty is the **3-Stage Recommendation Funnel**: Two-Tower ANN Retrieval $\to$ DLRM Multi-Task Heavy Ranking $\to$ Diversity & Compliance Re-ranking.
 5. **Protect Caches from Tombstone Poisoning and Counter Stampedes**: Deleted posts must be actively scrubbed from Redis Sorted Sets via asynchronous `ZREM` pipelines, and viral likes must be partitioned across sharded counter keys to prevent single-shard meltdown.
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Split **fan-out-on-write** (normal users) from **fan-out-on-read** (celebrities >100k followers) into separate worker pools; cap per-post fan-out queue depth with load shedding for non-critical ranking.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Write-local post ingestion + async cross-region CDC to regional feed caches; **RPO ~1–3s** (eventual consistency acceptable for feeds), **RTO <5s**.
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Pre-warm top-N feed caches in Redis (`ZSET`) and bound ranking model inference with a **strict 50ms deadline** (falling back to chronological merge on timeout).
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Dual-write new posts to both legacy timeline DB and new hybrid fan-out pipeline; run shadow feed comparison checking recall@50 parity.
+
+### 5. FinOps & Cost-per-Request Governance
+- Store only `(post_id, score)` 16-byte tuples in Redis feed ZSETs (hydrating full post bodies from a shared post cache) and evict inactive users (>30d) to save **70%+ RAM**.

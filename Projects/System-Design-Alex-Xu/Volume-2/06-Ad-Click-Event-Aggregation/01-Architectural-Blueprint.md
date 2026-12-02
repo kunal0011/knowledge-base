@@ -587,3 +587,24 @@ state.backend.rocksdb.thread.num: 8
 - [`01-Architectural-Blueprint.md`](01-Architectural-Blueprint.md) - Edge ingress shielding and API protection.
 - [`01-Architectural-Blueprint.md`](01-Architectural-Blueprint.md) - Data sharding and key distribution principles.
 - [`01-Architectural-Blueprint.md`](01-Architectural-Blueprint.md) - Snowflake 64-bit UUID generation for click tracking.
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Partition Flink/Kafka streams by `ad_id`, and apply **two-stage pre-aggregation (local combiner + global reducer)** with **salted keys** for viral ads to prevent single-task backpressure.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Active-active Kafka ingestion with **watermarks + late-event side outputs**; **RPO = 0** (checkpointed Flink state to S3), **RTO <30s**.
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Separate **real-time billing/pacing** (1-min tumbling window, low-latency) from **exact reconciliation** (hourly Lambda/Kappa batch replay) to guarantee **zero revenue leakage**.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Run new Flink aggregation job from a Kafka savepoint in shadow mode, diffing hourly billing totals against legacy pipeline to `$0.01` parity.
+
+### 5. FinOps & Cost-per-Request Governance
+- Incremental RocksDB checkpoints + Zstd-compressed Parquet sinks for raw click logs reduce both Flink RAM and S3 query scan costs.

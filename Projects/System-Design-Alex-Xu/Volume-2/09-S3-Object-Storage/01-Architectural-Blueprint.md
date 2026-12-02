@@ -714,3 +714,24 @@ Object data lifecycle policies require transitioning aging data from expensive N
 ├── Self-Healing Subsystem: Continuous 30-Day CRC32C Scrubber, Background Galois Field Repair
 └── Operational Verification: 6 / 6 Mermaid Diagrams Validated (HTTP 200 via mermaid.ink)
 ```
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Decouple **Metadata Service** (sharded Raft/Paxos groups) from **Data Nodes** (erasure-coded chunks); **placement groups** isolate disk failures to small blast radii.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Cross-region async replication (CRR) for bucket DR + **multi-AZ Reed-Solomon erasure coding** (e.g., `8+4`) within region (**RPO = 0** intra-region, **RTO <5s**).
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Use **multipart parallel uploads**, **hedged chunk reads** across erasure-coded stripes (reconstruct from first $k$ of $n$ shards), and **range-GET caching**.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Lazy background re-encoding / rebalancing of placement groups with strict IOPS throttling so customer $P_{99}$ is unaffected.
+
+### 5. FinOps & Cost-per-Request Governance
+- **Erasure coding (`8+4` = $1.5	imes$ overhead)** saves **50% raw disk** vs. $3	imes$ replication ($3.0	imes$ overhead), paired with automatic lifecycle tiering (Standard -> IA -> Glacier).

@@ -330,3 +330,19 @@ From executing [`consistent_hashing_lab.py`](consistent_hashing_lab.py):
   - Chapter 1 (Rate Limiter) Full Walkthrough & Code Lab ✅
   - Chapter 2 (Consistent Hashing) Full Walkthrough & Code Lab ✅
 - **Up Next in Volume 1**: **Chapter 3 — Design a Distributed Unique ID Generator (Snowflake & UUIDv7)**.
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: A single celebrity key receives 40% of all cluster traffic. Consistent hashing balances key count, not QPS—how do you fix hot-key skew?
+- **Staff-Level Answer:** Use **Consistent Hashing with Bounded Loads** (cap each node at $(1 + \epsilon) \times \text{avg\_load}$ and spill to the next clockwise node) combined with **key salting** (`key#0..k`) or an **L1 in-process cache** on the router tier.
+
+### Follow-Up 2: When a node joins or leaves, how do you prevent a thundering herd of cache misses hitting the origin DB?
+- **Staff-Level Answer:** Keep the **previous ring generation** active during a brief drain window (dual-read from new owner, fallback to old owner on miss) and warm the new node asynchronously via key-range streaming before shifting primary ownership.
+
+### Follow-Up 3: Why use Maglev or Jump Consistent Hash instead of a standard Red-Black Tree / binary search ring?
+- **Staff-Level Answer:** A standard vnode ring takes $O(\log(N \cdot V))$ per lookup and suffers pointer-chasing cache misses. **Maglev** builds a flat $O(1)$ lookup table of size $M$ (e.g., 65,537) with minimal disruption, and **Jump Hash** needs $O(1)$ memory for fixed-size dense clusters.
+

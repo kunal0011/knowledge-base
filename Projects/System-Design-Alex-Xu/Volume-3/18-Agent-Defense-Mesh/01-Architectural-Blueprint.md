@@ -526,3 +526,24 @@ Every `security_threat_events` row is published to a partitioned Kafka topic (`"
 - **Prompt Injection is an Architecture Problem, Not a Prompt Problem**: Attempting to solve prompt injection with more system prompt instructions is mathematically doomed. The only production-grade defense is **structural segregation**: isolating untrusted data reading to a zero-privilege model (Simon Willison's Dual-LLM pattern) and strictly gating tool execution behind an independent firewall.
 - **Defense in Depth is Mandatory**: No single security layer is impenetrable. A production defense mesh layers **Tier 0 Preprocessors** (unicode/entropy), **Tier 1 Classifiers** (Llama-Guard), **Bifurcated Model Topology** (Dual-LLM), **Cryptographic Canary Tripwires**, and **Capability-Based Tool Firewalls** to ensure that if any single layer fails, subsequent layers neutralize the exploit.
 - **Assume the LLM Will Be Compromised**: The hallmark of zero-trust AI architecture is designing the system assuming the Privileged Controller *will* occasionally be tricked. By stripping ambient credentials, enforcing Macaroon capabilities, and gating destructive actions behind Human-in-the-Loop approvals, the blast radius of a successful injection is reduced to zero.
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Deploy **multi-stage defense-in-depth** (L1 fast regex/classifier <5ms -> L2 semantic guardrail <30ms -> L3 policy/tool-parameter sandbox) with **fail-closed** on high-risk tools (payments, SQL write, shell).
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Stateless edge guardrail proxies + **globally replicated threat-signature Bloom filters** (**RPO ~seconds** for new jailbreak signatures, **RTO <1s**).
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Run **L1/L2 input guardrails in parallel with speculative prefix processing** (aborting stream before first token emits if flagged) to add **$<10	ext{ ms}$ $P_{99}$ overhead**.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Run new guardrail models in **audit-only shadow mode** for 7 days to measure **False Positive Rate (FPR)** before flipping to blocking mode.
+
+### 5. FinOps & Cost-per-Request Governance
+- Filter 90% of obvious injections at **CPU-only L1 heuristics/DeBERTa-small** before invoking expensive LLM-as-a-Judge L2 verifiers.

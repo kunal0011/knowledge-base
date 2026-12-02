@@ -230,3 +230,19 @@ Let $S = \{w_1, w_2, \dots, w_n\}$ be the set of all wallet accounts with a stri
 2. **Conservation of Money**: Verified over 50,000 concurrent transfers ($1,000,000.00 total volume) with **zero cent drift**.
 3. **Deadlock Freedom**: 4,000 concurrent bidirectional transfers completed with **zero deadlocks**.
 4. **Overdraft Prevention**: 100% invariant verification under simultaneous multi-device races.
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: Two users transfer money to each other simultaneously (`A->B` and `B->A`). How do you prevent deadlocks?
+- **Staff-Level Answer:** Always **acquire account locks in canonical sorted `account_id` order** (`min(A, B)` then `max(A, B)`), or route all balance mutations through a deterministic single-threaded **Raft shard actor**.
+
+### Follow-Up 2: How do you handle a hot merchant/platform fee account receiving 50,000 credits/sec?
+- **Staff-Level Answer:** Split the hot account into **$K$ sub-accounts** (`merchant#0..63`), randomly credit one sub-account per transaction (cutting row-lock contention by $64\times$), and periodically sweep sub-accounts into the main treasury.
+
+### Follow-Up 3: Why use Double-Entry Bookkeeping + Event Sourcing instead of a single `UPDATE balance = balance - 10` column?
+- **Staff-Level Answer:** A mutable column overwrites history and hides rounding/race bugs. **Immutable double-entry rows** (`debit` + `credit` summing to `0`) provide a cryptographically auditable invariant (`sum == 0`) and time-travel debugging.
+

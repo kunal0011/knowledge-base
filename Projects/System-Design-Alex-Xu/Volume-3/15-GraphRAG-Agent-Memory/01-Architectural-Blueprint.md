@@ -697,3 +697,24 @@ CREATE (u)-[r:RESIDES_IN {
 - **GraphRAG is the antidote to Naive RAG's Global Blindspot**: Point-to-point vector embeddings can never synthesize corpus-wide themes. Precomputing hierarchical community summaries via the Leiden algorithm transforms an intractable brute-force scanning problem into an efficient Map-Reduce summarization task.
 - **Agent Memory Must Be Multi-Tiered**: An agent cannot rely purely on an infinite context window or an unstructured vector store. The quad-tier separation (**Working Context**, **Episodic Stream**, **Semantic Graph**, and **Procedural Playbooks**) provides the exact structural scaffolding needed for true multi-month agent autonomy.
 - **Time Is a First-Class Graph Dimension**: Without bi-temporal modeling (`valid_time` vs. `transaction_time`), knowledge graphs become quickly poisoned by outdated, conflicting, or hallucinated assertions. Immutable event ledgers with reversible superseding edges are mandatory for enterprise auditability and compliance.
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Partition **Knowledge Graph + Vector Store** by `tenant_id` / `namespace` and cap **multi-hop traversal depth ($k \le 2	ext{--}3$)** + **hub-node fan-out limits** to prevent graph-explosion OOMs.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Multi-AZ graph/vector storage with async cross-region read replicas (**RPO ~seconds**, **RTO <5s**).
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Precompute **Leiden community summaries** offline and run **1-hop PPR (Personalized PageRank) + vector fusion** in $<80	ext{ ms}$ at $P_{99}$.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Dual-write new entity/edge extractions to a versioned graph namespace; validate entity-resolution precision before switching queries.
+
+### 5. FinOps & Cost-per-Request Governance
+- Use **SLMs (Small Language Models)** for offline entity/relation extraction and deduplicate canonical entities to shrink graph size by **40%+**.

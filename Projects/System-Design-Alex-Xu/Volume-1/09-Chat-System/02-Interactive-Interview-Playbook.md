@@ -297,3 +297,19 @@ Latency P99:               0.933 ms
 ```
 
 Every invariant—monotonic sequence allocation, client gap detection, offline inbox queuing, delta sync catch-up, and presence TTL expiration—is verified and verified runnable in production code.
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: How do you guarantee strict message ordering and zero message loss when a mobile client hops from Wi-Fi to 5G?
+- **Staff-Level Answer:** Assign **client-generated `client_msg_id` (UUIDv7/idempotency)** + **server-assigned monotonic `seq_id` per conversation** (via Redis/Raft counter). Persist to the DB/WAL *before* sending the `sent` ACK, and let reconnecting clients sync with `GET /messages?after_seq=X`.
+
+### Follow-Up 2: A 10,000-member community channel sends 50 messages/sec. How do you avoid WebSocket broadcast storms?
+- **Staff-Level Answer:** Above ~500 members, switch from push-per-message fan-out to **lightweight `channel_has_new_msg` notifications** + **batched pull/cursor sync** every 1–2s for active viewers.
+
+### Follow-Up 3: How do you scale 'Online / Last Seen' presence without saturating the message DB?
+- **Staff-Level Answer:** Never write heartbeats to the main DB. Keep presence in **ephemeral Redis keys with 45s TTL**, debounce client status fan-out (publish only on state transitions or every 30s), and fetch presence lazily only for visible chat list items.
+

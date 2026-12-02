@@ -223,3 +223,19 @@ Code search index files (trigram postings, AST symbol maps) are stored in immuta
 2. **Content-Addressable Deduplication**: Verified CAS SHA-256 absorption of duplicate files across forks.
 3. **MCP Security**: Neutralized indirect prompt injection attempts with automated redaction.
 4. **Autonomous RAG Agent**: Synthesized multi-step grounded answer with exact line-level citations.
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: How do you prevent a user from seeing code snippets from a private repo they don't have access to via RAG?
+- **Staff-Level Answer:** Never filter permissions *after* LLM generation. Perform **Early ACL Filtering** inside the retrieval engine (attach `repo_acl_id` bitmasks/filters to both Zoekt trigram search and HNSW vector pre-filtering).
+
+### Follow-Up 2: Why combine Trigram/BM25 search with Dense Vector Embeddings instead of pure vector search?
+- **Staff-Level Answer:** Dense embeddings fail on **exact symbol names, error codes, and regexes** (`ERR_SSL_0x84`, `getUserById_v2`), while trigram indices match exact substrings in $<10\text{ ms}$. Hybrid RRF (Reciprocal Rank Fusion) gets the best of both.
+
+### Follow-Up 3: A monorepo has 100k commits/day. How do you keep the index fresh without re-embedding the whole repo?
+- **Staff-Level Answer:** Subscribe to **Git push/commit CDC webhooks**, compute changed file diffs, and re-chunk/re-embed **only modified AST functions/classes** incrementally.
+

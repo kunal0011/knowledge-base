@@ -2,7 +2,7 @@
 title: "Volume 3: Frontier AI Platforms & Autonomous Agent Architectures"
 type: "system-design-volume"
 volume: 3
-total_chapters: 18
+total_chapters: 19
 status: "Completed & Verified"
 ---
 
@@ -35,6 +35,7 @@ status: "Completed & Verified"
 | 16 | Low-Latency Full-Duplex Voice | Very Hard | [`16-Full-Duplex-Voice/`](16-Full-Duplex-Voice/README.md) | [`Blueprint`](16-Full-Duplex-Voice/01-Architectural-Blueprint.md) | [`Playbook`](16-Full-Duplex-Voice/02-Interactive-Interview-Playbook.md) | [`Explainability`](16-Full-Duplex-Voice/03-Deep-Explainability-Guide.md) | [`voice_agent_engine.py`](16-Full-Duplex-Voice/voice_agent_engine.py) |
 | 17 | LLM Gateway & Distributed KV-Cache | Very Hard | [`17-Distributed-KV-Cache/`](17-Distributed-KV-Cache/README.md) | [`Blueprint`](17-Distributed-KV-Cache/01-Architectural-Blueprint.md) | [`Playbook`](17-Distributed-KV-Cache/02-Interactive-Interview-Playbook.md) | [`Explainability`](17-Distributed-KV-Cache/03-Deep-Explainability-Guide.md) | [`kv_cache_gateway_engine.py`](17-Distributed-KV-Cache/kv_cache_gateway_engine.py) |
 | 18 | AI Agent Defense Mesh | Very Hard | [`18-Agent-Defense-Mesh/`](18-Agent-Defense-Mesh/README.md) | [`Blueprint`](18-Agent-Defense-Mesh/01-Architectural-Blueprint.md) | [`Playbook`](18-Agent-Defense-Mesh/02-Interactive-Interview-Playbook.md) | [`Explainability`](18-Agent-Defense-Mesh/03-Deep-Explainability-Guide.md) | [`agent_defense_mesh_engine.py`](18-Agent-Defense-Mesh/agent_defense_mesh_engine.py) |
+| 19 | Enterprise AI Marketplace | Very Hard | [`19-Enterprise-AI-Marketplace/`](19-Enterprise-AI-Marketplace/README.md) | [`Blueprint`](19-Enterprise-AI-Marketplace/01-Architectural-Blueprint.md) | [`Playbook`](19-Enterprise-AI-Marketplace/02-Interactive-Interview-Playbook.md) | [`Explainability`](19-Enterprise-AI-Marketplace/03-Deep-Explainability-Guide.md) | [`ai_marketplace_engine.py`](19-Enterprise-AI-Marketplace/ai_marketplace_engine.py) |
 
 ---
 

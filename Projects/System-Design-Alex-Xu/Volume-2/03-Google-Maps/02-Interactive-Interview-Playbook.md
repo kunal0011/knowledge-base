@@ -266,3 +266,19 @@ Web Mercator Slippy Tile:  Verified with Base-4 quadkeys & bounding boxes
 ```
 
 Every invariant—Bidirectional Dijkstra, dynamic traffic rerouting under congestion, turn-by-turn bearing instructions, and Web Mercator quadkey tile encoding—is verified and production-ready.
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: Why does standard Dijkstra/A* time out on cross-continental routes, and how do you make it <15ms?
+- **Staff-Level Answer:** Standard Dijkstra touches millions of local residential edges. **Customizable Contraction Hierarchies (CCH)** precompute shortcut edges across road hierarchy levels so cross-country queries visit only **hundreds** of highway nodes, while allowing fast O(seconds) weight updates for live traffic.
+
+### Follow-Up 2: How do you map noisy GPS pings (jumping 30m into buildings/parallel streets) onto the road network?
+- **Staff-Level Answer:** Use a **Hidden Markov Model (HMM) Map-Matching** filter (Viterbi algorithm) combining emission probability (distance to road) and transition probability (route continuity + heading).
+
+### Follow-Up 3: What if live traffic telemetry stops updating during an outage?
+- **Staff-Level Answer:** Routing tiles store **time-dependent historical speed profiles** (e.g., Tuesday 5 PM) as the baseline; if live traffic staleness $>5\text{ min}$, fall back cleanly to historical speeds.
+

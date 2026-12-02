@@ -245,3 +245,19 @@ Scoping      Sizing     System Topology          Deep Dives          5 Lethal   
 │ Invariant 6: Poison Pill │ Enforce max_retries = 3 and route exhausted tasks to DLQ.   │
 └──────────────────────────┴─────────────────────────────────────────────────────────────┘
 ```
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: A worker picks up a task, suffers a 40s GC pause (exceeding its 30s visibility timeout), and another worker re-runs the task. How do you prevent duplicate side effects?
+- **Staff-Level Answer:** Issue **monotonic fencing tokens** on every lease acquisition (reject late writes with stale token) + require **idempotent task handlers** + **background lease heartbeats** for long-running jobs.
+
+### Follow-Up 2: How do you schedule 10M delayed tasks (`run_at = now + 2 hours`) without polling a SQL table every second?
+- **Staff-Level Answer:** Use **Hierarchical Timing Wheels** in memory (backed by partitioned DB/RocksDB time-buckets like `bucket = run_at // 60`) so workers only scan the *current minute's* bucket.
+
+### Follow-Up 3: One tenant enqueues 5M slow tasks and starves all other tenants. How do you ensure fairness?
+- **Staff-Level Answer:** Use **Weighted Fair Queueing (WFQ)** across per-tenant virtual queues (or shuffle-sharded worker pools) instead of a single global FIFO queue.
+

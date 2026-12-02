@@ -617,3 +617,24 @@ Structuring (smurfing) is the practice of breaking large transactions into multi
 ├── Financial Invariant: In-Stream 1-Second Flink Tumbling Audit Window (Delta Cents == 0)
 └── Operational Verification: 6 / 6 Mermaid Diagrams Validated (HTTP 200 via mermaid.ink)
 ```
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Partition **double-entry ledger accounts** into Raft/consensus shards (`account_id % S`); **hot merchant/treasury accounts** are split into $K$ **sub-ledgers** (`treasury#0..K`) to avoid single-row lock contention.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Partitioned Raft / Spanner-style consensus across 3 AZs (**RPO = 0**, **RTO <5s**) with **fencing tokens** on distributed locks.
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Order multi-account transfers by canonical `account_id` to **prevent deadlocks**, use **Event Sourcing + Snapshots** for fast balance reads, and keep hot balances in memory-mapped Raft logs.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Dual-ledger verification: replay immutable wallet events into new ledger engine and assert `sum(debits) == sum(credits)` per account before cutover.
+
+### 5. FinOps & Cost-per-Request Governance
+- Compact old ledger events into **cryptographically hashed daily snapshots** and archive raw event logs to cold object storage.

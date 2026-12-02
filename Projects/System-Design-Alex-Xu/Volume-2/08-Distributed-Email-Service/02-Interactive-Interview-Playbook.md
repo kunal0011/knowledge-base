@@ -247,3 +247,19 @@ Full-Text Search Latency:  0.079 ms (Found 5,500 matching messages)
 ```
 
 Every invariant—JMAP stateless delta sync, JWZ conversation threading, SHA-256 CAS deduplication, and full-text search—is verified and production-ready.
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: How do you store a 20MB attachment sent to 5,000 employees without storing 100GB?
+- **Staff-Level Answer:** Store attachments in **content-addressed object storage** keyed by `SHA-256(bytes)` with **reference counting**; all 5,000 mailbox records simply point to the same immutable object key.
+
+### Follow-Up 2: How do you handle spam/phishing spikes without delaying legitimate transactional emails?
+- **Staff-Level Answer:** Separate **inbound SMTP MX receivers + ML spam/AV sandboxes** from **internal mailbox delivery**, and enforce per-sender reputation rate limits.
+
+### Follow-Up 3: How do you make full-text mailbox search fast across 10 years of emails per user?
+- **Staff-Level Answer:** Maintain **per-user sharded inverted indices** (Lucene/Elasticsearch) partitioned by `user_id`, keeping the recent 90 days on hot NVMe and older indices on warm storage.
+

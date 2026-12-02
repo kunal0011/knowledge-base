@@ -251,3 +251,19 @@ flowchart TD
   2. The workflow coordinator queries `step_checkpoints[run_id]` from durable storage.
   3. Nodes 1, 2, and 3 are identified as `COMPLETED` with persisted output payloads.
   4. Work is re-dispatched to an available worker starting directly at Node 4 with predecessor inputs rehydrated from checkpoints. Completed side-effects are never re-executed.
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: An agent calls `send_email()` and the worker crashes before recording the step completion. On replay, how do you avoid sending the email twice?
+- **Staff-Level Answer:** Require **deterministic `idempotency_key = hash(run_id, step_id)`** passed to external side-effect APIs, and record a **two-phase step intent** (`PENDING` -> `COMPLETED`) in the durable state store.
+
+### Follow-Up 2: A human-in-the-loop approval step waits 3 days. How do you avoid wasting container RAM?
+- **Staff-Level Answer:** Persist the serialized workflow state to DB/S3 and **suspend/dehydrate** the worker completely; wake it up via an event-driven webhook when the approval arrives.
+
+### Follow-Up 3: How do you deploy new workflow code while thousands of multi-hour runs are active?
+- **Staff-Level Answer:** Use **workflow version pinning** (`v1` workers drain existing runs, `v2` workers take new runs) or deterministic `patched('fix_v2')` replay branches.
+

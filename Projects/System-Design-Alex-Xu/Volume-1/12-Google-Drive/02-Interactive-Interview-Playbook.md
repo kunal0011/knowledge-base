@@ -294,3 +294,19 @@ FastCDC Boundary Reuse:    99.0% chunk preservation across byte insertions
 ```
 
 Every invariant—FastCDC boundary shift resilience, CAS global deduplication, $O(1)$ inode directory moves, Merkle tree delta sync, and OCC conflict branching—is verified and production-ready.
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: Two users edit the same file offline and reconnect simultaneously. How do you prevent silent data loss?
+- **Staff-Level Answer:** Use **Optimistic Concurrency Control (ETags / `base_version`)** on file commit: the first sync succeeds (`v2 -> v3`); the second fails with `409 Conflict` and either merges via **OT/CRDT** (for docs) or creates a **conflicted copy** (for binary blobs).
+
+### Follow-Up 2: A user edits 10 bytes in a 2GB video file. How do you avoid re-uploading 2GB?
+- **Staff-Level Answer:** Use **Content-Defined Chunking (Rabin fingerprinting)** to split files into ~4MB chunks; the client hashes each chunk (`SHA-256`), queries `POST /chunks/exists`, and uploads **only the 1 modified chunk**.
+
+### Follow-Up 3: How do you deliver instant sync notifications to 10M connected desktop clients without polling?
+- **Staff-Level Answer:** Use **long-lived WebSocket / HTTP/2 push channels** for lightweight `sync_required` invalidation pings, and fall back to **exponentially backed-off long-polling** for restricted corporate networks.
+

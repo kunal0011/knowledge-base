@@ -269,3 +269,19 @@ for i in range(req_count):
 print(f"Chaos test completed: {hits}/{req_count} requests achieved instant prefix cache hits!")
 '
 ```
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: Why does standard round-robin load balancing destroy KV-cache hit rates?
+- **Staff-Level Answer:** Round-robin scatters consecutive turns of the same conversation (and shared system prompts) across different GPUs. Use **Prefix-Aware Consistent Hashing** (hashing the first $N$ tokens of the prompt) with **bounded load** so shared prefixes always hit the same HBM/DRAM cache node.
+
+### Follow-Up 2: How do you prevent long prefill requests (100k tokens) from stalling decode latency (TPOT) for interactive users?
+- **Staff-Level Answer:** Use **Prefill-Decode (PD) Disaggregation**: run compute-bound Prefill on dedicated GPU pools, transfer the resulting KV blocks asynchronously over **RDMA/NVLink** to memory-bandwidth-bound Decode pools, and use **chunked prefill**.
+
+### Follow-Up 3: How do you fit 10x more concurrent sessions into limited GPU HBM?
+- **Staff-Level Answer:** Combine **PagedAttention** (zero fragmentation), **FP8 KV-cache quantization** ($2\times$ capacity), and **hierarchical offloading** (HBM -> Host DRAM -> NVMe via async prefetch).
+

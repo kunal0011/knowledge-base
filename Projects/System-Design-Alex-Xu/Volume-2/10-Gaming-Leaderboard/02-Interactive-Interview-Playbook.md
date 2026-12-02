@@ -275,3 +275,19 @@ Fenwick Tree Prefix Sum:   O(log B) verified
 ```
 
 Every invariant—Redis-style SkipList with pointer spans, O(log B) Fenwick tree bucket counting, microsecond tie-breaking, and relative window extraction—is verified and production-ready.
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: A global battle-royale game has 50M active players. Can a single Redis `ZSET` handle all `ZADD` and `ZRANK` calls?
+- **Staff-Level Answer:** No—a single-threaded Redis instance caps around ~100k ops/sec and 50M `ZSET` entries consume >4GB RAM. Partition into **score-bucketed shards** (or **segment tree / bucketed counts** `[0..999]`, `[1000..1999]`) for exact/approximate global rank, plus a dedicated small `ZSET` for Top-1000.
+
+### Follow-Up 2: How do you handle tie-breaking when two players have the exact same score?
+- **Staff-Level Answer:** Encode the score as a **composite 64-bit float/integer**: `(score << 32) | (MAX_TS - timestamp)` so earlier achievers deterministically rank higher.
+
+### Follow-Up 3: What if Redis crashes and loses in-memory `ZSET` state?
+- **Staff-Level Answer:** Persist every score update to a **Kafka `score-events` topic + periodic Redis RDB snapshots** so the `ZSET` can be deterministically replayed in seconds.
+

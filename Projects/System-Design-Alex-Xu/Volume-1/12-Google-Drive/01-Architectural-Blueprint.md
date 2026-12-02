@@ -623,3 +623,24 @@ func ChunkStream(reader io.Reader) ([]ChunkDescriptor, error) {
 - *FastCDC: A Fast and Efficient Content-Defined Chunking Approach for Data Deduplication* (USENIX ATC 2016).
 - *Dropbox Pocket: A Distributed Storage System for High Performance and Availability*.
 - *Google Drive Infrastructure: Large Scale File Synchronization Models*.
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Separate **Block/Chunk Storage** (content-addressed S3/GCS) from **Metadata/Sync DB** (sharded by `workspace_id`); a metadata shard lock only affects that workspace.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Active-active metadata sync via **operational transformation / vector-clock conflict detection** + global edge upload PoPs; **RPO = 0** for committed chunks, **RTO <5s**.
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Content-defined chunking (Rabin fingerprinting) + **delta-only uploads** + **long-poll / WebSocket delta notifications** eliminate redundant multi-MB transfers.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Dual-write chunk references to new metadata shards during workspace migration; verify block-hash refcounts before retiring old shards.
+
+### 5. FinOps & Cost-per-Request Governance
+- **Content-addressable deduplication** (`SHA-256` chunk hash) + Zstd compression + cold-tier lifecycle policies cut raw storage spend by **50–70%**.

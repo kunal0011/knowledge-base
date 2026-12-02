@@ -567,3 +567,24 @@ CREATE TABLE earned_autonomy_rules (
 > 3. **The Fixer is Never the Only Checker**: In security and coding workflows, never let the patch generation model verify its own code. Require independent static analyzers (Semgrep, linters) and isolated build tests to pass before opening a PR.
 > 4. **Ambient Integration Beats Standalone Dashboards**: Bring coworkers to where employees already collaborate. Deep Slack/Teams bot integration with `@mentions`, reaction acknowledgments, and interactive approval cards drives 10x higher enterprise adoption.
 > 5. **OIDC Token Delegation**: Eliminate static API keys. Use short-lived OAuth2 on-behalf-of tokens scoped strictly to the task at hand.
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Enforce **Zero-Trust RBAC/ABAC** at the retrieval and tool-execution boundary (never rely on LLM prompts for access control) + **per-enterprise data-residency cells** (EU/US isolation).
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Region-pinned tenant cells for GDPR/SOC2 compliance (**RPO = 0** via multi-AZ DB, **RTO <10s**).
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Pre-compute **user-permission-filtered vector shards** and stream **early grounded citations** while synthesis completes.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Tenant-by-tenant opt-in canarying with **audit-log parity** and automated **ACL-leakage red-team tests**.
+
+### 5. FinOps & Cost-per-Request Governance
+- Chargeback/showback **per-department token & connector quotas** + semantic caching of recurring enterprise FAQ queries.

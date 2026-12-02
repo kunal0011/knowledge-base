@@ -7,6 +7,8 @@
 [![Clean Code](https://img.shields.io/badge/Standard-SOLID%20%26%20Clean%20Architecture-brightgreen.svg)](#solid-principles-quick-reference)
 
 > A production-grade, interview-tested curriculum for **Low-Level Design (LLD)**, **Object-Oriented Design (OOD)**, and **Software Architecture Patterns**. Features all **14 Head First Design Patterns** and the **Top 50 FAANG/MAANG LLD Interview Questions**, with class diagrams, complete implementations in Python and Java, edge-case analysis, and concurrency handling.
+>
+> **Staff-Level (L6) Upgrade:** See [00-Staff-Level-LLD-Playbook.md](./00-Staff-Level-LLD-Playbook.md) (Striped Locks, Clock DI, Bounded Backpressure, Anti-Patterns) and run [staff_lld_verification_lab.py](./staff_lld_verification_lab.py).
 
 ---
 

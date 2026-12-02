@@ -223,3 +223,19 @@ By utilizing the implicit reward formulation $r(x, y) = \beta \log \frac{\pi_\th
 2. **Multi-Dimensional Scoring**: Evaluated Goal Completion Rate, Step Efficiency, and Tool Reliability.
 3. **DPO Pair Mining**: Generated paired chosen/rejected trajectories for downstream model distillation.
 4. **Few-Shot Retrieval & Canaries**: In-context exemplar retrieval and canary regression gates verified.
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: How do you prevent secrets, API keys, and PII inside agent tool outputs from leaking into your fine-tuning dataset?
+- **Staff-Level Answer:** Route all traces through an **isolated Sanitizer Cell** (regex + entropy scanner + NER PII redactor) *before* writing to the training Lakehouse, and reject traces with unredacted high-entropy tokens.
+
+### Follow-Up 2: Training on all agent trajectories reinforces bad habits from lucky guesses. How do you curate high-signal traces?
+- **Staff-Level Answer:** Filter with **Outcome + Process Verification** (unit test pass, PR merged, or PRM score $\ge 0.9$), deduplicate near-identical trajectories, and upweight **self-correction / recovery** traces.
+
+### Follow-Up 3: How do you prevent trace logging from slowing down live user-facing agent turns?
+- **Staff-Level Answer:** Emit OpenTelemetry spans into a **non-blocking lock-free ring buffer** flushed asynchronously by a sidecar collector; drop low-priority debug spans under backpressure.
+

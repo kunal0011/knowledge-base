@@ -289,3 +289,19 @@ Latency P99:               2.58 µs (0.0026 ms)
 ```
 
 Every invariant—$O(L)$ prefix lookup, real-time velocity trending, zero-downtime atomic RCU pointer swapping, and dynamic moderation filtering—is verified and production-proven.
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: How do you handle trending breaking-news queries in real time if your Trie is rebuilt offline nightly?
+- **Staff-Level Answer:** Run a **Lambda/Hybrid Trie**: merge the immutable nightly Trie snapshot with a **small real-time streaming Trie/Top-K heap** (updated every 10–30s by Flink from recent search logs) at query time.
+
+### Follow-Up 2: How do you prevent offensive/PII queries from polluting autocomplete suggestions?
+- **Staff-Level Answer:** Filter every candidate through an **async moderation/blocklist pipeline** (regex + classifier + human blocklist) *before* committing the new Trie snapshot, and support an **instant runtime kill-switch** bloom filter at the query tier.
+
+### Follow-Up 3: How do you handle typos (e.g., `amazn` -> `amazon`) without blowing up Trie latency?
+- **Staff-Level Answer:** Precompute **1-edit-distance fuzzy variants** for top-100k queries or fall back to a **BK-Tree / trigram index** only when exact Trie prefix lookup returns $<K$ results.
+

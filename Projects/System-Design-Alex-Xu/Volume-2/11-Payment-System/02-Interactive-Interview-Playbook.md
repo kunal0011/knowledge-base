@@ -268,3 +268,19 @@ When a payment posts a journal entry, financial durability requires `fsync()` to
 2. **Double-Entry Invariant**: Audited over 20,000 concurrent transactions ($699,900.00) with **zero cent drift**.
 3. **Idempotency Defense**: Replay protection and SHA-256 payload tampering detection validated.
 4. **Reconciliation**: Automated 3-way reconciliation handles UNKNOWN recovery and ghost charge prevention.
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: The client times out after calling `POST /pay`, and retries. Meanwhile, the first call actually succeeded at Stripe. How do you prevent double-charging?
+- **Staff-Level Answer:** Require a client-generated **`idempotency_key`** stored in an ACID DB with a `PENDING` lock row; the retry hits the existing key, waits or returns the cached result, and **never** calls the PSP twice.
+
+### Follow-Up 2: Your DB commits `payment=SUCCEEDED`, but the server crashes before publishing `PaymentSucceeded` to Kafka. How do you fix this dual-write bug?
+- **Staff-Level Answer:** Use the **Transactional Outbox Pattern**: write the payment row and an `outbox_events` row in the **same local ACID DB transaction**, and have **Debezium CDC** tail the WAL to publish to Kafka reliably.
+
+### Follow-Up 3: How do you detect if a bug or PSP glitch caused a $1 discrepancy?
+- **Staff-Level Answer:** Run an automated **daily 3-way reconciliation** job comparing **Internal Double-Entry Ledger** vs. **PSP Settlement Reports** vs. **Bank Statements**, alerting immediately on any non-zero delta.
+

@@ -673,3 +673,24 @@ PCI-DSS (Payment Card Industry Data Security Standard) imposes stringent securit
 ├── Regulatory Security: Zero-PAN Architecture & PCI-DSS Scope Reduction via Tokenization
 └── Operational Verification: 6 / 6 Mermaid Diagrams Validated (HTTP 200 via mermaid.ink)
 ```
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Isolate **Payment Execution** (strict ACID + PSP circuit breakers) from **Async Settlement/Reconciliation**; isolate PSPs (Stripe, Adyen) behind **per-PSP bulkheads** so one PSP outage auto-routes to backup PSP.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Active-passive or **regional-pinned ACID shards** with synchronous cross-AZ quorum (**RPO = 0**, **RTO <10s**); never run blind active-active on mutable payment balances.
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Enforce **idempotency keys** at API gateway + **Transactional Outbox + CDC** for ledger/Kafka consistency + **bounded retries with jitter** only on transient 5xx/timeouts.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Shadow-route 1% of low-risk transactions through the new PSP/ledger pipeline with automated **3-way reconciliation** (Internal Ledger vs. PSP vs. Bank Statement).
+
+### 5. FinOps & Cost-per-Request Governance
+- Smart **PSP routing** (route debit/local rails to lowest-fee acquirer) + **card-network tokenization** directly reduces interchange/processing fees by **15–30 bps**.

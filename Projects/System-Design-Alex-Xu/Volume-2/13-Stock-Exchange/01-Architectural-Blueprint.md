@@ -828,3 +828,24 @@ Software NTP clocks drift by 1–10 milliseconds, which represents thousands of 
 > 4. **Deterministic Lockstep Failover**: Primary and secondary run identical inputs in parallel; zero-downtime failover with $RTO = 0, RPO = 0$.
 > 5. **Reliable UDP Multicast (MoldUDP64)**: Level 3 ITCH market data distribution with redundant A/B channels and TCP gap replay.
 > 6. **Regulatory Pre-Trade Safeguards**: Sub-500ns FPGA risk checks enforcing SEC Rule 15c3-5 and LULD volatility bands.
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Partition **Matching Engines by `ticker_symbol`** into dedicated pinned CPU cores (one single-threaded deterministic actor per symbol group); a flash crash in `AAPL` cannot delay `NVDA`.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Primary matching datacenter with **kernel-bypass (DPDK/Solarflare)** + **Aeron/multicast** + hot standby replica fed via deterministic **sequenced WAL** (**RPO = 0**, **RTO <50ms**).
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- **Zero-allocation ring buffers (LMAX Disruptor)**, lock-free SPSC queues, disabled GC/swap, and **CPU core pinning (`isolcpus`)** deliver **$P_{99.9} < 50\ \mu	ext{s}$**.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Deterministic **replay testing**: feed 100% of production sequenced order logs into the new matching engine binary and assert **bit-for-bit identical order-book & fill outputs**.
+
+### 5. FinOps & Cost-per-Request Governance
+- Co-locate matching + risk checks in the same memory space/rack to eliminate cross-AZ/network serialization overhead and maximize orders/core.

@@ -268,3 +268,19 @@ Average Latency:           0.005 ms / op
 ```
 
 Every invariant—resumable chunked uploads with SHA-256 validation, HLS/DASH manifest generation, closed GOP segment alignment, and 30s view count deduplication—is verified and production-ready.
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: A creator uploads a 20GB 4K video and the transcoding worker crashes at 80%. How do you avoid restarting from zero?
+- **Staff-Level Answer:** Split the uploaded video at **GOP (Group of Pictures) boundaries** into independent 5–10s chunks, transcode chunks in parallel across a **DAG workflow**, and checkpoint each completed chunk to S3 so retries only re-run the failed chunk.
+
+### Follow-Up 2: How do you handle a sudden 10M-concurrent-viewer spike on a live/viral video?
+- **Staff-Level Answer:** Use **Multi-CDN steering** (Anycast DNS + client-side CDN fallback), **origin shielding** (coalescing cache misses at a mid-tier shield PoP), and **adaptive bitrate (ABR) downgrade** if edge bandwidth saturates.
+
+### Follow-Up 3: How do you optimize encoding cost across billions of long-tail videos?
+- **Staff-Level Answer:** Encode **all uploads** quickly in H.264 360p/720p first for instant playback, and trigger expensive **AV1 / 4K encodes lazily** only once a video crosses a view-velocity threshold.
+

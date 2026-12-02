@@ -474,3 +474,24 @@ CREATE TABLE user_push_devices (
 > 3. **Asynchronous Remote Permission Bridges**: When an agent needs authorization, emit an event-driven `SDKControlPermissionRequest` and suspend the container. Dispatch signed, high-priority mobile push notifications (APNs/FCM) allowing developers to approve shell commands from their phone.
 > 4. **Pre-Warm MicroVMs for Sub-Second Cold Starts**: Maintain a warm pool of hardware-isolated **Firecracker / gVisor** sandboxes. Avoid the 45-second latency of full VM boots by restoring directly from pre-initialized memory snapshots.
 > 5. **Lock Down Outbound Egress**: Intercept all container networking through a Smart Outbound Egress Proxy with domain allowlisting and real-time DLP regex scanning to prevent prompt injections from exfiltrating company secrets.
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Use **shuffle-sharded Firecracker microVM pools** + **strict network namespaces** + **per-tenant cgroup IOPS/CPU caps** so noisy or malicious builds cannot impact neighbors.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Multi-AZ warm microVM pools with **Content-Addressable Cache (CAS)** replicated regionally; **RPO = 0** for cached build artifacts, **RTO <200ms** warm-pool failover.
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- **Snapshot-based VM cloning** (restore pre-booted Linux + runtime memory in <125ms) + **CAS action caching** skips redundant compilation/tests completely.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Rolling replacement of warm VM base images with canary health checks and instant rollback via image digest pinning.
+
+### 5. FinOps & Cost-per-Request Governance
+- Bin-pack microVMs onto bare-metal/Spot hosts with **memory overcommit (KSM/ballooning)** and evict cold CAS artifacts via LRU to object storage.

@@ -518,3 +518,24 @@ CREATE TABLE cluster_worker_nodes (
 - **Prefill and Decode are Fundamentally Different Workloads**: Treating them as identical computation leads to catastrophic latency interference. Decoupling them into compute-dense prefill pools (maximizing Tensor Core GEMM efficiency) and memory-bandwidth-dense decode pools (maximizing HBM throughput) is the modern gold standard for high-volume enterprise LLM serving.
 - **Prefix Caching is the Single Highest ROI Optimization**: In agentic and RAG workflows, most tokens are redundant. Implementing a hierarchical Radix Tree that caches precomputed KV activations across GPU HBM, Host RAM, and NVMe slashes TTFT by over $90\%$ and eliminates redundant GPU compute costs.
 - **RDMA Makes Disaggregation Free**: Transferring a 4,000-token KV-cache over 400 Gbps RoCEv2 takes less than $30\text{ ms}$. This microsecond-level transfer budget makes disaggregated prefill-decode serving both physically practical and commercially indispensable.
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Shard KV-cache blocks across GPU HBM -> Host RAM -> NVMe tiers with **per-tenant eviction quotas** so one long-context user cannot evict another tenant’s hot system-prompt prefixes.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Rack/NVLink-local **PD-disaggregated (Prefill vs. Decode) cells** connected via RDMA/InfiniBand; cache miss gracefully falls back to recompute (**RPO = N/A**, **RTO = 0**).
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- **Prefix-aware consistent hashing** (route requests with shared system prompts to the same KV-cache node) + **async RDMA block transfer** cuts Time-to-First-Token (TTFT) by **5x–10x**.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Rolling drain of prefill/decode workers via `ready=false` healthcheck while existing KV blocks finish decoding.
+
+### 5. FinOps & Cost-per-Request Governance
+- **FP8/INT8 KV-cache quantization** + **offloading cold KV blocks to Host DRAM/NVMe** doubles effective batch size and cuts GPU HBM cost per token by **50%+**.

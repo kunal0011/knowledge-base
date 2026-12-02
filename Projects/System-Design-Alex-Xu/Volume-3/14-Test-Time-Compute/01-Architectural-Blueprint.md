@@ -464,3 +464,24 @@ CREATE INDEX idx_thought_parent ON thought_tree_nodes(parent_node_id);
 3. **Radix Tree KV-Cache Prefix Sharing vs. Independent Re-computation**:
    * *Trade-off*: Radix trees require sophisticated page table tracking in the GPU serving layer.
    * *Decision*: Prefix sharing slashes GPU VRAM consumption by over $75\%$ and eliminates redundant prefill compute across exploration branches.
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Enforce **adaptive compute budgets** (route easy prompts to fast System-1, hard prompts to Best-of-N / PRM / MCTS) with **per-tenant GPU-second quotas** so one hard query cannot starve the inference cluster.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Regional GPU inference cells routed by **queue-depth & KV-cache affinity** (**RTO <5s** via stateless router failover).
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Use **early-stopping consensus** (halt Best-of-N once 60% of sampled paths agree), **PRM step-level pruning** (kill low-value branches early), and **shared-prefix KV-cache branching**.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Shadow-score new PRM/verifier checkpoints on logged reasoning trees before enabling branch-pruning in production.
+
+### 5. FinOps & Cost-per-Request Governance
+- **Tree-structured shared KV-cache** (RadixAttention/PagedAttention) eliminates redundant prefix recomputation across $N$ branches, cutting GPU FLOPs by **4x–8x**.

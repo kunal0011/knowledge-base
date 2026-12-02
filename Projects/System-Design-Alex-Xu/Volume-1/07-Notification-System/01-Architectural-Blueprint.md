@@ -480,3 +480,24 @@ Hyperscale Notification Platform Blueprint:
 - [`01-Architectural-Blueprint.md`](01-Architectural-Blueprint.md)
 - [`01-Architectural-Blueprint.md`](01-Architectural-Blueprint.md)
 - [[Distributed Systems Observability & SRE]]
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Isolate **transactional/OTP** (high-priority cell) from **marketing/bulk** campaigns (low-priority cell) with separate Kafka topics and worker pools so a 10M-user promo blast never delays 2FA codes.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Active-active stateless ingestion gateways writing to regional Kafka; idempotency keys (`notif_id + channel`) prevent duplicate sends on regional failover (**RPO ~seconds**, **RTO <10s**).
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Apply **adaptive rate-limiting & circuit breakers** per downstream vendor (APNs, FCM, Twilio) + exponential backoff with jitter + DLQ for poison payloads.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Shadow-route 1% of non-critical notifications through the new provider router, comparing delivery receipts and latency before shifting transactional traffic.
+
+### 5. FinOps & Cost-per-Request Governance
+- Batch device tokens per APNs/FCM HTTP/2 multiplexed connection and coalesce/suppress redundant notifications within a 30s window to cut third-party SMS/push spend.

@@ -255,3 +255,19 @@ From running [`unique_id_service.py`](unique_id_service.py):
   - Chapter 2: Consistent Hashing (Walkthrough & Code Lab) ✅
   - Chapter 3: Unique ID Generator (Walkthrough & Production Service) ✅
 - **Up Next in Volume 1**: **Chapter 4 — Design a URL Shortener with Clickstream Analytics** (Bijective Base62 encoding, Bloom filter penetration shield, and 307 temporary redirect telemetry).
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: NTP steps the system clock backward by 50ms on a Snowflake node. How do you guarantee zero duplicate IDs?
+- **Staff-Level Answer:** Never just `sleep()` blindly for large skews. For tiny skews ($\le 5\text{ ms}$), spin-wait until `last_ts`. For larger skews ($>5\text{ ms}$), **quarantine the worker** (fail healthcheck / shed traffic to peers) OR reserve **1–2 clock-epoch/sequence-extension bits** that increment monotonically when backward drift is detected.
+
+### Follow-Up 2: What if two workers accidentally get assigned the same `worker_id` after a VM snapshot clone?
+- **Staff-Level Answer:** Lease `worker_id`s dynamically from `etcd`/ZooKeeper with **ephemeral leases + fencing tokens** (or derive `worker_id` from unique Pod IP/MAC + startup nonce), and reject any ID generation if lease renewal fails.
+
+### Follow-Up 3: Why can't we use UUIDv4 as a clustered primary key in InnoDB/PostgreSQL?
+- **Staff-Level Answer:** Random 128-bit UUIDv4 inserts at random B-tree leaf pages, causing **page splits, write amplification, and buffer-pool thrashing** once the index exceeds RAM. Time-ordered 64-bit Snowflake IDs (or UUIDv7) append sequentially to the rightmost B-tree page.
+

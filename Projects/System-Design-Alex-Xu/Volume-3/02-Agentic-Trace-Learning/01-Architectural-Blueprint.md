@@ -694,3 +694,24 @@ $$\text{CPST} = \frac{\text{Total Token \& Compute Spend}}{\text{Total Successfu
 > 4. **Tri-Hybrid Trajectory Scoring**: Never rely solely on LLM judges. Anchor scoring in deterministic verifiers (exit codes, test suites, schemas) first, reserving LLM judges for ambiguous outcomes.
 > 5. **Zero-Poisoning Architecture**: Treat all user interactions as untrusted. Filter out tainted prompt injections before traces enter exemplar memory or fine-tuning pipelines.
 > 6. **Shadow Canaries Prevent Regressions**: Never push newly compiled prompts or weights directly to production. Shadow run on 10% traffic and require statistically significant ($p < 0.01$) improvements across balanced scorecard metrics.
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Decouple **online agent inference** from **async trace ingestion & RL/SFT training** via Kafka; PII/secret scrubbing runs in an isolated sanitizer cell before traces hit the training lake.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Regional trace collectors buffering to local object storage + centralized Lakehouse (Iceberg); **RPO ~minutes**, **RTO <10s** for collector ingestion.
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Use **async non-blocking span emission** with bounded ring buffers (drop low-value debug spans under overload, never block user-facing agent turns).
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Version trace schemas with **Protobuf/Avro backward compatibility**; run shadow evaluation on newly distilled checkpoints before A/B rollout.
+
+### 5. FinOps & Cost-per-Request Governance
+- **Stratified trace sampling** (100% of failures/corrections, 5% of routine successes) + Zstd Parquet compaction cuts storage & GPU curation costs by **70%+**.

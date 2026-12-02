@@ -272,3 +272,19 @@ From running [`web_crawler_engine.py`](web_crawler_engine.py):
   - Chapter 4: URL Shortener (Walkthrough & Production Service) ✅
   - Chapter 5: Web Crawler (Walkthrough & Production Engine) ✅
 - **Up Next in Volume 1**: **Chapter 6 — Design a Distributed Key-Value Store (Dynamo / Cassandra)** (Mini-LSM Tree with WAL, MemTable, SSTables, Bloom filters, compaction stalls, and Quorum Linearizability).
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: How do you enforce per-domain politeness while crawling 10,000+ pages/sec across distributed workers?
+- **Staff-Level Answer:** Use a **Two-Stage Frontier**: **Front Queues** prioritize by PageRank/freshness, and **Back Queues** are strictly sharded by `hash(hostname)`—each Back Queue maps 1-to-1 to a single domain's `next_allowed_fetch_time` min-heap, guaranteeing only one worker touches a host at a time.
+
+### Follow-Up 2: How do you detect near-duplicate pages (e.g., ads or timestamps changed) without storing every full HTML document in RAM?
+- **Staff-Level Answer:** Compute a **64-bit SimHash** of the extracted text tokens and check if any existing fingerprint lies within **Hamming distance $\le 3$** using 4-piece 16-bit pigeonhole hash tables in RAM.
+
+### Follow-Up 3: What if a malicious site serves an infinite dynamic URL spider trap (`/cal/2099/01/02/...`)?
+- **Staff-Level Answer:** Enforce **max URL depth**, **per-domain crawl budget**, **cycle/repeating-path-segment regexes**, and **content-hash deduplication** so identical traps are aborted early.
+

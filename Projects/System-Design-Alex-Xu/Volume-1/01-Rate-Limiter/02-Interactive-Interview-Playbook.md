@@ -372,3 +372,19 @@ From executing [`rate_limiter_lab.py`](rate_limiter_lab.py):
 
 - **Completed**: Chapter 1 (Rate Limiter) Full 4-Pillar Walkthrough & Runnable Lab.
 - **Up Next in Volume 1**: **Chapter 2 — Consistent Hashing with Bounded Loads** (Maglev lookup table, Eytzinger branchless binary search, and virtual node churn lab).
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: How do you enforce a strict global rate limit across 5 globally distributed regions without adding 150ms cross-continent RTT to every request?
+- **Staff-Level Answer:** Never put synchronous cross-region consensus on the request path. Use **Two-Tier Local Token Leases**: each regional gateway batch-leases small token chunks (e.g., 5% of remaining quota) from a regional Redis cluster, while regional clusters asynchronously gossip/reconcile usage via a **CRDT G-Counter** every 200–500ms. Accept bounded global over-admission ($\le 5\%$) during a partition in exchange for $<1\text{ ms}$ $P_{99}$.
+
+### Follow-Up 2: What happens if a single enterprise tenant sends 200k QPS on one key (`tenant:acme`), hot-spotting a single Redis shard?
+- **Staff-Level Answer:** Enable **local proxy-level GCRA/token-bucket caching** for bursty hot keys (batching 100–500 decrements per Redis Lua call) and **shard-key salting** (`tenant:acme#0..K`) where each proxy hashes to one sub-shard with `limit / K`.
+
+### Follow-Up 3: Why is GCRA preferred over Sliding Window Log or Token Bucket in high-scale Redis?
+- **Staff-Level Answer:** Sliding Window Log stores $O(L)$ timestamps per key (~GBs of RAM). GCRA stores a **single 64-bit integer `TAT`** (Theoretical Arrival Time) per key (~16 MB per 1M keys), needs zero background refill timers, and computes exact `Retry-After` headers deterministically.
+

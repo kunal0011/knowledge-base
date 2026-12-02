@@ -274,3 +274,19 @@ Dead Reckoning:            Stationary suppression verified (< 10m dropped)
 ```
 
 Every invariant—RFC 6455 WebSockets, zero-disk ephemeral DRAM leases, mutual opt-in filtering, differential privacy fuzzing, and dead-reckoning suppression—is verified and production-ready.
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: How do you avoid O(N^2) distance calculations if 1M users update their location every 15 seconds?
+- **Staff-Level Answer:** Only compute distances for **active friends** (not all users) using **Redis Pub/Sub per `user_id`**. When Alice moves, she publishes `(lat, lng)` to her channel; only online friends currently viewing the map receive it and compute distance locally/at their gateway.
+
+### Follow-Up 2: What happens when a user with 5,000 friends comes online?
+- **Staff-Level Answer:** Switch high-degree users to **batched pull-every-30s** or **viewport-bounded polling** instead of subscribing to 5,000 individual Redis Pub/Sub channels.
+
+### Follow-Up 3: How do you handle a Redis Pub/Sub node crash without losing active subscriptions?
+- **Staff-Level Answer:** Shard Pub/Sub servers via **consistent hashing on `user_id`**; on node failure, the WebSocket gateway detects disconnect and immediately re-subscribes active friend IDs to the replacement Pub/Sub node.
+

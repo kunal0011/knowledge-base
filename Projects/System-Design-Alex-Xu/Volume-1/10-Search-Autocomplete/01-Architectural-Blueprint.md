@@ -814,3 +814,24 @@ Personalized suggestions must never leak across user boundaries or expose privat
 - *An Efficient Implementation of Trie Structures* (Aoe, 1989) -- Double-Array Trie foundation.
 - *Finite State Transducers in Modern Search Engines* (Apache Lucene / Elasticsearch FST).
 - *Space-Saving Algorithm for Stream Heavy Hitters* (Metwally et al., 2005).
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Serve read-only **compiled Trie snapshots** from edge/RAM cells completely decoupled from the offline MapReduce/Flink aggregation pipeline; corrupting an offline build fails validation and never overwrites live Tries.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Replicate versioned immutable Trie snapshots to all global edge PoPs; **RPO ~minutes/hours** (freshness SLA), **RTO = 0** (local RAM reads).
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Cache top-K results directly at **every prefix node** (`O(1)` lookup after prefix traversal), enforce client-side **150ms debouncing**, and use HTTP/2 multiplexing.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Blue-green atomic pointer swap of Trie snapshot versions in worker RAM; canary 1% traffic on new Trie version comparing CTR and $P_{99}$ latency.
+
+### 5. FinOps & Cost-per-Request Governance
+- Prune Trie depth to $\le 50$ chars and compress single-child chains (Radix Tree / Patricia Trie), cutting RAM footprint per server by **60%+**.

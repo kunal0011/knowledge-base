@@ -537,3 +537,24 @@ Consistent Hashing Staff-Level Blueprint:
 - [[Distributed Caching with Redis]]
 - [[CAP Theorem & Distributed Consensus]]
 - [[Amazon Dynamo Paper Deep Dive]]
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Use **bounded-load consistent hashing** (cap node load at $(1 + \epsilon)	imes	ext{avg}$) and **shuffle sharding** across virtual nodes so a single hot key or poisoned shard cannot cascade across neighboring ring arcs.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Ring-per-region topology with **rack/AZ-aware virtual node placement** (skip successor vnodes in the same AZ); **RTO < 1s** via gossip/etcd ring view convergence.
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Mitigate hot-key skew via **consistent hashing with bounded loads** or **key salting** (`key#0..k`); use jump consistent hash or Maglev tables for $O(1)$ lookup without binary search.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Dual-ring routing during ring version bumps: write to both old and new primary owners during rebalance window, verify checksum parity, then cut over.
+
+### 5. FinOps & Cost-per-Request Governance
+- Virtual-node count ($V pprox 150-256$) balances memory overhead vs. variance (<5% skew), avoiding over-provisioning cluster capacity by 30-40% just to absorb uneven ring partitions.

@@ -274,3 +274,19 @@ From running [`lsm_kv_engine.py`](lsm_kv_engine.py):
   - Chapter 5: Web Crawler (Walkthrough & Production Engine) ✅
   - Chapter 6: Key-Value Store (Walkthrough & Production LSM Engine) ✅
 - **Up Next in Volume 1**: **Chapter 7 — Design a Notification System** (Multi-channel priority queues, APNs/FCM multiplexing, Redis atomic idempotency, and Roaring Bitmap DND scheduling).
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: How do you handle write amplification and compaction stalls in an LSM-tree KV store under heavy write load?
+- **Staff-Level Answer:** Use **Leveled Compaction** (or Tiered for write-heavy) with **rate-limited background compaction I/O**, **per-SSTable Bloom filters** to skip disk seeks on reads, and separate **WAL NVMe** from SSTable disks.
+
+### Follow-Up 2: During a network partition, how do you resolve conflicting concurrent writes in an AP (Dynamo-style) store?
+- **Staff-Level Answer:** Attach **Dotted Version Vectors (DVV)** (more compact than raw Vector Clocks) to every write; causally ordered writes overwrite cleanly, while true concurrent writes return **siblings** to the client for application-level merge (or CRDT merge).
+
+### Follow-Up 3: How do you prevent a single hot key from overloading its Raft leader?
+- **Staff-Level Answer:** Enable **Leader Leases** for linearizable reads without disk round-trips, **Follower Reads** (ReadIndex) for slightly stale reads, and an **L1 read-through cache** in front of the Raft group.
+

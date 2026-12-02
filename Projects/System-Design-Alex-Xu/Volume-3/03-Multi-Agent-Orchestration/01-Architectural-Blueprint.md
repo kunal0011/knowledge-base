@@ -587,3 +587,24 @@ CREATE INDEX idx_workflow_events ON workflow_event_history (workflow_id, step_nu
 > 4. **Hard Budget & Cycle Governance**: Enforce graph cycle detection and hierarchically pass token/dollar budgets to child agents to prevent runaway financial billing.
 > 5. **Asynchronous HITL Releases Compute**: Design human approval steps as durable signal waits that free worker threads and wake up deterministically on external webhooks.
 > 6. **Air-Gapped Sandboxing for Tools**: Always execute dynamic code tools in isolated microVMs (**gVisor / Firecracker**) with disabled network interfaces to block remote code execution and SSRF attacks.
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Isolate each workflow run inside a **tenant-scoped state machine** with **hard token/step/dollar budgets** and **cycle detection** so runaway agent loops cannot exhaust shared LLM quotas.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Event-sourced workflow state persisted in multi-AZ DB/Temporal; stateless orchestrator workers recover mid-DAG on node failure (**RPO = 0**, **RTO <5s**).
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Execute independent sub-agent tool calls **in parallel (DAG fan-out)** with **per-step deadlines** and **semantic caching** for repeated sub-queries.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Version workflow definitions (`workflow_v1` vs `workflow_v2`) so in-flight long-running agent tasks finish on their starting version while new runs use `v2`.
+
+### 5. FinOps & Cost-per-Request Governance
+- **Model tiering** (route planning/verification to frontier models, extraction/summarization to small fast models) + prompt-prefix caching cuts per-task LLM cost by **60–80%**.

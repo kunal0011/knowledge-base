@@ -763,3 +763,24 @@ isolation.level=read_committed
 - [`01-Architectural-Blueprint.md`](01-Architectural-Blueprint.md) - Large-scale consumer tier handling high fan-out delivery.
 - [`01-Architectural-Blueprint.md`](01-Architectural-Blueprint.md) - Enforcing multi-tenant quota limits on message ingress and egress.
 - [`01-Architectural-Blueprint.md`](01-Architectural-Blueprint.md) - Comparing quorum linearizability with ISR consensus.
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Isolate **broker clusters by tenant/tier** (Tier-0 payments vs. Tier-2 logs) and enforce **per-topic partition quotas** so one noisy producer cannot fill broker disk or page cache.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Sync **ISR (In-Sync Replicas)** across 3 AZs for durability (**RPO = 0** on `acks=all`) + async MirrorMaker2/Cluster-Linking for DR (**RTO <30s**).
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Sequential disk append + OS **page-cache zero-copy (`sendfile`)** + producer batching (`linger.ms`) achieves sub-5ms $P_{99}$ without GC stalls.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Dual-produce or MirrorMaker2 topic replication + **consumer offset translation** before cutting over consumer groups.
+
+### 5. FinOps & Cost-per-Request Governance
+- Enable **Tiered Storage** (offload closed log segments to S3/GCS after 2h) and LZ4/Zstd end-to-end compression to slash expensive local NVMe EBS costs by **75%**.

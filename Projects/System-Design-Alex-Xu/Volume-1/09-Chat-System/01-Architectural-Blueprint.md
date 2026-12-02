@@ -487,3 +487,24 @@ Hyperscale Real-Time Chat Blueprint:
 - [`01-Architectural-Blueprint.md`](01-Architectural-Blueprint.md)
 - [`01-Architectural-Blueprint.md`](01-Architectural-Blueprint.md)
 - [[C10M Network Socket Architecture]]
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Shard WebSocket gateway cells by `user_id` and group-chat fan-out by `channel_id`; cap group sizes or switch large channels (>500 members) to pull/cursor sync to avoid fan-out storms.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Geo-pinned WebSocket edge PoPs connected over a regional message bus; **RPO = 0** via durable WAL/KV ack before `sent` tick, **RTO <3s** via client exponential-backoff reconnect.
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Decouple **online presence heartbeats** (ephemeral, lossy, debounced every 30s) from the **1:1 message delivery path**; use per-connection bounded send buffers to drop/disconnect slow clients.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Upgrade WebSocket protocol versions via connection draining (`GOAWAY` frame) + dual-publishing to legacy and new message stores during the 14-day rollout.
+
+### 5. FinOps & Cost-per-Request Governance
+- Offload historical message archives (>90d) from hot Cassandra/ScyllaDB SSDs to compressed object storage; use binary Protobuf over WebSockets to cut mobile/egress bandwidth by **40%**.

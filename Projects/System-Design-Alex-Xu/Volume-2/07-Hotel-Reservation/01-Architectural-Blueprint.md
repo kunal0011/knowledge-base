@@ -599,3 +599,24 @@ CREATE TABLE transactional_outbox (
 - [`01-Architectural-Blueprint.md`](01-Architectural-Blueprint.md) - Multi-channel booking confirmations via Kafka.
 - [`01-Architectural-Blueprint.md`](01-Architectural-Blueprint.md) - Snowflake 64-bit UUIDv7 for reservation IDs.
 - [`01-Architectural-Blueprint.md`](01-Architectural-Blueprint.md) - Partitioning hotel shards across distributed nodes.
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Shard inventory DB by `hotel_id` across cells; **search/browse** reads from cached/denormalized availability, isolated from **booking/checkout** ACID transactions.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Single-leader-per-`hotel_id` shard (or geo-pinned by hotel location) for **strictly serializable inventory** (**RPO = 0**, **RTO <10s**); global read replicas for search.
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Use **optimistic concurrency (`WHERE available >= rooms AND version = v`)** or **pessimistic row locks on `(hotel_id, room_type, date)`** with short timeouts + **idempotency keys** on booking.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Dual-write reservations via Transactional Outbox to new sharded inventory DB; run daily inventory-count parity audits before cutover.
+
+### 5. FinOps & Cost-per-Request Governance
+- Cache static hotel photos/descriptions at CDN edge and aggressively expire search availability caches on booking events via CDC.

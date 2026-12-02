@@ -577,3 +577,24 @@ URL Shortener & Analytics Staff-Level Blueprint:
 - [[Distributed Caching with Redis]]
 - [`01-Architectural-Blueprint.md`](01-Architectural-Blueprint.md)
 - [[ClickHouse & Real-Time OLAP Systems]]
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Separate **write-path** (counter/KGS service) from **read-path** (CDN + Redis + read replicas) in isolated cells; a write-DB outage never breaks `301/302` redirects for existing links.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Single-region or sharded write primary + global multi-region CDN/edge KV replicas; **RPO ~1s** for newly created links, **RTO <1s** via edge failover.
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Prevent **cache penetration** on random invalid short codes using a **Bloom Filter** in front of Redis; use `singleflight` request coalescing for viral link spikes.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Dual-write new shortcodes to legacy SQL and new sharded KV store; run async parity checker + shadow reads on 5% redirect traffic before cutover.
+
+### 5. FinOps & Cost-per-Request Governance
+- Aggressive CDN edge caching (`Cache-Control` on `301` or short TTL `302`) absorbs **99% of read QPS**, keeping origin DB & Redis costs minimal.

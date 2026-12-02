@@ -243,3 +243,19 @@ Saga Compensations:        Payment rejection & cancellation rollbacks verified
 ```
 
 Every invariant—atomic multi-date inventory ledger, deadlock-free sorted locking, ephemeral 10-minute cart holds, saga confirmation state machine, and dynamic overbooking—is verified and production-ready.
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: Two users click 'Book Last Room' at the exact same millisecond. How do you prevent double-booking?
+- **Staff-Level Answer:** Use **row-level pessimistic locking (`SELECT ... FOR UPDATE`)** or **optimistic concurrency (`UPDATE inventory SET reserved = reserved + 1, version = version + 1 WHERE ... AND total - reserved >= count AND version = v`)** inside an ACID transaction, keyed by `(hotel_id, room_type_id, date)`.
+
+### Follow-Up 2: How do you handle a user who starts checkout, locks the room, and abandons their browser?
+- **Staff-Level Answer:** Use **time-bounded soft holds** (e.g., 10-min TTL in Redis/DB reservation state `PENDING_PAYMENT`) swept by a delayed cleanup job—never hold DB row locks across HTTP requests!
+
+### Follow-Up 3: Search traffic is 100x booking traffic. How do you keep search fast without hammering the transactional DB?
+- **Staff-Level Answer:** Serve search from a **denormalized Elasticsearch/Redis availability cache** updated asynchronously via **CDC (Debezium)**, while always re-verifying exact inventory in the ACID DB at checkout.
+

@@ -274,3 +274,19 @@ Boundary Crossing:         100% verified across geohash borders
 ```
 
 Every invariant—Geohash bit-interleaving, 8-neighbor expansion, boundary edge-crossing discovery, Haversine spherical math, and multi-factor ranking—is verified and production-ready.
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: Why choose Geohash / H3 over a dynamic QuadTree in production?
+- **Staff-Level Answer:** Geohash/H3 maps 2D coordinates to **flat 1D integer/string prefixes** that shard natively across Redis/SQL/CDN without maintaining a stateful, lock-contended in-memory QuadTree across servers.
+
+### Follow-Up 2: How do you handle dense cities (Manhattan) vs. sparse deserts without returning 10,000 results or 0 results?
+- **Staff-Level Answer:** Use **adaptive precision**: start at Geohash precision 6 (~1.2km) + its **8 neighbors**; if results $<K$, expand outward to precision 5 (~5km) or **H3 k-ring** traversal.
+
+### Follow-Up 3: What about edge-boundary distortion where two points are 10m apart across a geohash grid line?
+- **Staff-Level Answer:** Always query **center cell + 8 surrounding neighbor cells** (`9` cells total) and filter by exact Haversine distance.
+

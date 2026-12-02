@@ -736,3 +736,24 @@ CREATE INDEX idx_memory_vector_hnsw ON memory_entries USING hnsw (embedding vect
 3. **In-Place Checklist Updates vs. Token Streaming**:
    * *Trade-off*: Token streaming offers instant character-level feedback, but generates massive notification noise and hits Slack rate limits.
    * *Decision*: Debounced in-place Block Kit checklist updates maintain team focus while delivering clear, observable task progress.
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Shard **CRDT / Yjs document rooms** across stateful room-actor cells (`doc_id % C`); a runaway AI edit in one document cannot lock or corrupt other rooms.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Geo-routed WebSocket room actors with **CRDT state convergence** on reconnect (**RPO = 0** once acked, **RTO <2s**).
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Apply **optimistic local CRDT merges** + **debounced AI suggestion streaming** + **floor-control locks** so human keystrokes always stay $<16	ext{ ms}$.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Dual-persist CRDT snapshots in legacy and new room storage during rolling actor upgrades with graceful room handoff.
+
+### 5. FinOps & Cost-per-Request Governance
+- Compact CRDT operation logs into binary snapshots every 500 ops and hibernate idle rooms to object storage after 5 minutes.

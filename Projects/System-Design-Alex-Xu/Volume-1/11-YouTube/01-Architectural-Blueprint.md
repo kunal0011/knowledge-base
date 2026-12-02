@@ -665,3 +665,24 @@ func (g *UploadGateway) HandleChunkUpload(w http.ResponseWriter, r *http.Request
 - *CMAF – Common Media Application Format for Segmented Media* (ISO/IEC 23000-19).
 - *Toward a Practical Per-Title and Per-Chunk Video Encoding* (Netflix Technology Blog).
 - *YouTube Argos: A Video Processing Unit for Planet-Scale Video* (ASPLOS 2021).
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Decouple **Control Plane** (metadata, auth, upload DAG) from **Data Plane** (chunked CDN edge delivery); isolate transcoding workers by resolution/priority so 4K batch jobs don’t starve live/short-form uploads.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Multi-CDN Anycast edge caching for video segments (HLS/DASH) + multi-region metadata replicas; **RPO = 0** for uploaded raw chunks (erasure-coded object store), **RTO <2s** via CDN mid-stream failover.
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Adaptive Bitrate (ABR) streaming + **pre-fetching next 2 segments** + DAG-parallel GOP transcoding cuts startup latency ($P_{99} < 500	ext{ ms}$) and rebuffering.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Dual-manifest publishing (H.264 legacy + AV1/VP9) with client capability negotiation; gradual traffic shift per ISP/ASN.
+
+### 5. FinOps & Cost-per-Request Governance
+- CDN egress & transcoding dominate cost: encode **hot videos** in AV1 (30–40% bitrate savings) while keeping **long-tail videos** in fast H.264, and tier cold raw masters to Glacier.

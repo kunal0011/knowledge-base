@@ -622,3 +622,24 @@ graph TD
 - *Google S2 Geometry Library Documentation & Hilbert Curve Foundations* (s2geometry.io).
 - *Equirectangular Approximation for Fast Geographic Distance Calculations* (FCC Math Specs).
 - *Geospatial Indexing at Uber: H3 vs S2 Architecture Analysis*.
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Separate **read-only Geohash/QuadTree index** from **business-metadata write DB**; deploy read cells per metro region so a spike in NYC never degrades Tokyo.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Async cross-region replication of business updates (nightly/minute-level freshness acceptable); **RPO ~seconds–minutes**, **RTO <1s** via GeoDNS.
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Precompute **9 neighbor geohash cells** in Redis/RAM (`P99 < 10 ms`) and bound search radius expansion (`500m -> 2km -> 5km`) with early termination.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Shadow-query new Geohash/H3 spatial index alongside legacy QuadTree, comparing recall@20 overlap before flipping read traffic.
+
+### 5. FinOps & Cost-per-Request Governance
+- Store compact `(business_id, lat, lng)` in RAM and hydrate names/photos from CDN/KV cache only for the final top-20 page.

@@ -248,3 +248,19 @@ flowchart TD
   2. Security audit alarm dispatched to cloud security monitoring.
   3. MicroVM sandbox isolated and tagged for administrative review.
   4. Zero cloud credentials leaked.
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: Cold-booting a Linux container/VM takes 2–5 seconds. How do you launch 1,000+ isolated sandboxes per second in <150ms?
+- **Staff-Level Answer:** Use **Firecracker memory-snapshot cloning**: pre-boot VMs with the runtime already initialized, snapshot their memory + CPU state, and `mmap` copy-on-write clones in **<125ms**.
+
+### Follow-Up 2: How do you prevent a fork-bomb or crypto-miner inside a sandbox from impacting other tenants on the same host?
+- **Staff-Level Answer:** Enforce strict **Linux cgroups v2** (`pids.max`, CPU quota, memory hard limit, IOPS throttling), **seccomp-bpf syscall allowlists**, and **shuffle-sharded host placement**.
+
+### Follow-Up 3: How do you share dependencies (`node_modules`, PyPI wheels) across 10,000 sandboxes without duplicating TBs of disk?
+- **Staff-Level Answer:** Mount a **read-only Content-Addressable Store (CAS)** via `overlayfs` / FUSE with local NVMe caching, giving instant zero-copy dependency availability.
+

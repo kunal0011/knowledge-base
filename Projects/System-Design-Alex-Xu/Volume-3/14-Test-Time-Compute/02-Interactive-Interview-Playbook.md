@@ -270,3 +270,19 @@ Serving a 70B generator alongside a PRM introduces a latency dilemma.
      - PRM score $\ge 0.95$.
      - Independent execution in a formal deterministic sandbox (Python REPL / Z3 SMT solver) verifying syntax and numeric claims.
   2. If the deterministic verifier fails, the early-exit is rejected, and search resumes.
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: Running 64 MCTS rollouts multiplies KV-cache memory by 64x. How do you fit it on GPU HBM?
+- **Staff-Level Answer:** Use **RadixAttention / PagedAttention Tree KV-Caching**: share immutable physical 16-token KV blocks for common prefixes across all branches, allocating new blocks only for divergent suffix tokens (**>90% VRAM savings**).
+
+### Follow-Up 2: How do you avoid wasting 24k thinking tokens on an easy query like 'What is 2+2?'?
+- **Staff-Level Answer:** Use a **Difficulty Router + Entropy Early-Exit**: classify prompt complexity upfront and halt search early once **consensus agreement $\ge 60\%$** or consecutive PRM scores exceed $0.95$.
+
+### Follow-Up 3: What if your Process Reward Model (PRM) gets reward-hacked by verbose 'Wait, let me double check' filler?
+- **Staff-Level Answer:** Combine **PRM scores with deterministic verifiers** (Python REPL, unit tests, Z3/Lean4) for math/code, and add a **taboo hash set** to prune oscillating reasoning loops.
+

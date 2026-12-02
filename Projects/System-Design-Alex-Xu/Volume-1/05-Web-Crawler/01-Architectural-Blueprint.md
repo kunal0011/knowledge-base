@@ -440,3 +440,24 @@ Hyperscale Web Crawler Blueprint:
 - [`01-Architectural-Blueprint.md`](01-Architectural-Blueprint.md)
 - [`01-Architectural-Blueprint.md`](01-Architectural-Blueprint.md)
 - [[Distributed Caching with Redis]]
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Partition frontier queues by **hostname/domain hash** into isolated crawler cells; a single slow/tarpit domain only stalls its own politeness queue, never starving the global frontier.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Geo-distributed regional fetchers pinned to local DNS resolvers and egress IPs; **RPO ~minutes** (checkpointed frontier), **RTO <30s** via stateless worker replacement.
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Enforce **per-host adaptive concurrency limits**, strict connect/read timeouts, and **SimHash / Bloom Filter** URL/content deduplication before disk/network I/O.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Canary new parser/extractor pipelines on a 1% shadow stream of fetched HTML, comparing extracted link/text parity before replacing legacy workers.
+
+### 5. FinOps & Cost-per-Request Governance
+- Deduplicate URLs and robots.txt in memory/RocksDB and compress crawled WARC payloads with Zstd; **DNS caching** eliminates 30%+ wasted external UDP round-trips.

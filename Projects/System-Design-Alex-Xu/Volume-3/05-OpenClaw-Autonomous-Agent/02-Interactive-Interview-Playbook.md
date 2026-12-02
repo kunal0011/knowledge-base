@@ -258,3 +258,19 @@ flowchart TD
   2. Messages 2 through 8 are buffered into `collected_buffer`.
   3. The active turn completes its immediate step.
   4. The buffered messages are synthesized into a single cohesive follow-up turn prompt, preventing 8 fragmented, conflicting LLM invocations.
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: An untrusted webpage contains a hidden prompt injection telling the agent to `curl ~/.ssh/id_rsa`. How do you make that impossible?
+- **Staff-Level Answer:** Enforce **Defense-in-Depth**: (1) **Zero-privilege microVM** (no SSH keys or host secrets mounted), (2) **Network egress proxy** (allowlist only, no arbitrary `curl`), and (3) **Capability-scoped OAuth tokens** held outside the VM in the host gateway.
+
+### Follow-Up 2: How do you prevent an autonomous agent from burning $500 in API calls overnight?
+- **Staff-Level Answer:** Enforce **hierarchical hard spend & action circuit breakers** (per-step, per-hour, per-session) evaluated deterministically in the host orchestrator.
+
+### Follow-Up 3: How do you resume a long-running autonomous task if the underlying spot VM is preempted?
+- **Staff-Level Answer:** Periodically checkpoint **VM filesystem delta + agent memory state** to object storage and restore onto a warm standby microVM in $<3\text{ s}$.
+

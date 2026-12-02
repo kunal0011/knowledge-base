@@ -761,3 +761,24 @@ In competitive skill ratings (like Elo or MMR), inactive players should not domi
 ├── Broadcast Defense: Tiered Push Notifications (Top 100 Debounced, Push Suppressed > 10k)
 └── Operational Verification: 6 / 6 Mermaid Diagrams Validated (HTTP 200 via mermaid.ink)
 ```
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Shard leaderboards by `game_id + season_id` across Redis cells; for global mega-games (>10M DAU), use **sharded score buckets / SkipList + approximate rank** to prevent single-ZSET CPU saturation.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Regional leaderboard shards with periodic cross-region top-100 merge; **RPO ~seconds** (reconstructible from durable score events in Kafka), **RTO <5s**.
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Keep Top-1000 cached in app/edge RAM (`1s` TTL) so 99% of leaderboard views never hit Redis `ZREVRANGE`; updates run in $O(\log N)$ in Redis.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Replay score-event Kafka topic into new Redis shard layout, verify Top-1000 parity, and flip read pointer.
+
+### 5. FinOps & Cost-per-Request Governance
+- Expire ended-season leaderboards from Redis RAM to compressed S3 snapshots after 7 days, freeing **80%+** memory.

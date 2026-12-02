@@ -293,3 +293,19 @@ Verification criteria:
 1. Verify `/healthz` reports accurate edge count.
 2. Query `/v1/memory/recall` for `user_jordan` and verify that only the latest location is active.
 3. Verify Prometheus counter `memory_contradictions_superseded_total` incremented by exactly 100.
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: A user asks about a broad entity like 'Google' (connected to 500k nodes), causing a 3-hop traversal to OOM. How do you prevent hub explosion?
+- **Staff-Level Answer:** Cap **per-hop fan-out** (`top-K` edges ranked by edge weight/recency), bound traversal depth ($k \le 2$), and use **Personalized PageRank (PPR)** with early degree pruning.
+
+### Follow-Up 2: How do you resolve 'Dr. Smith', 'John Smith', and 'J. Smith' into a single canonical graph node?
+- **Staff-Level Answer:** Run a **two-stage Entity Resolution pipeline**: fast **blocking** (phonetic/embedding similarity) followed by an **SLM/cross-encoder merge decision** with immutable alias links.
+
+### Follow-Up 3: How do you handle conflicting facts over time (e.g., 'Alice works at Acme' in 2023 vs 'Beta' in 2026)?
+- **Staff-Level Answer:** Model edges as **bi-temporal facts** `(valid_from, valid_to, recorded_at)` so queries default to current truth while preserving historical auditability.
+

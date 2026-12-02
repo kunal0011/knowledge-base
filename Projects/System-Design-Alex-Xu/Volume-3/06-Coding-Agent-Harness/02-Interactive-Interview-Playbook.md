@@ -232,3 +232,19 @@ flowchart TD
   2. Diagnostic feedback loop triggers reflection retry (attempt 1).
   3. If attempt 2 still fails or times out, the harness invokes `rollback(snapshot_id)`.
   4. Both `auth.py` and `db.py` are restored to their exact pre-edit state, leaving zero residual corrupted code in the working tree.
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: Why do naive string-replace edits fail frequently on large files, and how do you make edits reliable?
+- **Staff-Level Answer:** Use **AST-aware / line-anchored diffing** with **LSP/compiler diagnostics** immediately after every edit, plus **fuzzy anchor fallback** and automatic rollback if syntax trees break.
+
+### Follow-Up 2: Running `pytest` or `cargo test` from scratch after every edit takes 45 seconds. How do you get sub-2s feedback?
+- **Staff-Level Answer:** Keep **persistent warm LSP + test-runner daemons** inside the CoW container, run **dependency-graph affected tests first** (fail-fast), and run the full suite only before final submission.
+
+### Follow-Up 3: How do you keep input token costs down across a 30-turn coding session?
+- **Staff-Level Answer:** Freeze the **system prompt + repo map + tool definitions** at the top of the prompt to hit **90%+ KV-cache prefix caching**, and prune stale old file reads.
+

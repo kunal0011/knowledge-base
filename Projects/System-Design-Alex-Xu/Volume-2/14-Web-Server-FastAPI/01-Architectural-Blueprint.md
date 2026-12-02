@@ -533,3 +533,24 @@ python3 Projects/System-Design-Alex-Xu/Volume-2/Walkthroughs/14-Web-Server-FastA
 # 3. Launch live non-blocking HTTP server on port 8500
 python3 Projects/System-Design-Alex-Xu/Volume-2/Walkthroughs/14-Web-Server-FastAPI/web_server_framework_engine.py --server --port 8500
 ```
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Isolate **async event-loop workers** (`uvicorn`/Starlette) from **CPU-bound/blocking tasks** (offloaded to bounded thread/process pools) and enforce **per-route concurrency limits + request timeouts**.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Stateless worker pods behind L7 Envoy/ALB across multi-AZ; graceful `SIGTERM` draining finishes in-flight requests (**RTO <5s**).
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Eliminate event-loop stalls (`uvloop`, `orjson` C-serialization, `asyncpg` connection pooling, `keepalive` reuse) + **adaptive concurrency load shedding** (Little’s Law) to keep $P_{99}$ flat under overload.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Canary new ASGI worker image on 5% pod weight comparing $P_{99}$ latency, RSS memory, and 5xx rate before rolling out.
+
+### 5. FinOps & Cost-per-Request Governance
+- Right-size `workers = CPU_cores` with async I/O multiplexing (handling 10k+ concurrent connections per pod vs. 200 threads in sync WSGI), cutting compute cost by **5x–10x**.

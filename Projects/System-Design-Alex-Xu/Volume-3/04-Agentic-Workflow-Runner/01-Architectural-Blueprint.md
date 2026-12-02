@@ -673,3 +673,24 @@ Fields:
 > 4. **Isolate Agent Nodes as Sub-Loops**: Treat Autonomous Agent nodes as controlled ReAct mini-engines with hard step limits (e.g., 5 steps), token budget caps, and real-time SSE telemetry streaming.
 > 5. **Zero-Compute Long Waits**: Suspend waiting workflows to a database with unique cryptographic resume tokens; free worker memory instantly and resume deterministically on incoming webhook signals.
 > 6. **Centralize Outbound Rate Limits**: Route external API traffic through an Outbound Egress Proxy with a distributed Redis sliding-window token bucket to prevent 429 bans from third-party APIs.
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Use **deterministic replay + idempotency keys** per tool invocation (`run_id + step_id`) and **bulkhead worker pools** separating fast API tools from slow browser/code tools.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Multi-AZ durable execution log (Temporal/Postgres-backed) + regional worker pools; **RPO = 0** per completed step, **RTO <5s**.
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Checkpoint state **after every external side effect**, stream step progress via **SSE/WebSockets**, and enforce **adaptive circuit breakers** on flaky external APIs.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Replay-safe workflow versioning (`patched()` branches) allows deploying new runner code while 24-hour workflows are mid-flight.
+
+### 5. FinOps & Cost-per-Request Governance
+- Suspend idle waiting workflows (human-in-the-loop approvals) to zero-compute DB state instead of holding container/VM memory.

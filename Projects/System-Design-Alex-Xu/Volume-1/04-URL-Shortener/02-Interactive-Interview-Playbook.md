@@ -265,3 +265,19 @@ From running [`url_shortener_service.py`](url_shortener_service.py):
   - Chapter 3: Unique ID Generator (Walkthrough & Production Service) ✅
   - Chapter 4: URL Shortener (Walkthrough & Production Service) ✅
 - **Up Next in Volume 1**: **Chapter 5 — Design a Hyperscale Web Crawler** (Mercator Dual-Queue Frontier, SimHash 64-bit near-deduplication, `robots.txt` politeness caching, and async socket scaling).
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: An attacker floods `/xyz123` with random non-existent short codes to bypass Redis and hammer your database (Cache Penetration). How do you stop it?
+- **Staff-Level Answer:** Place an in-memory **Bloom Filter** (or Cuckoo Filter) in front of Redis at the redirect tier—99.9% of non-existent codes are rejected in $<100\text{ ns}$ without touching Redis or DB—plus cache negative `404` results with a short 60s TTL.
+
+### Follow-Up 2: Should you return HTTP `301 Moved Permanently` or `302 Found`?
+- **Staff-Level Answer:** Use **`301`** when minimizing server load is paramount (browsers/CDNs cache it permanently, slashing origin QPS by >90%). Use **`302`** when you need **real-time click analytics**, A/B routing, or the ability to revoke/edit a destination URL.
+
+### Follow-Up 3: How do you handle a viral link getting 500k clicks/sec without melting one Redis shard?
+- **Staff-Level Answer:** Use **L1 in-process LRU caching** (1–5s TTL) on the stateless redirect servers + **`singleflight` request coalescing** on cache miss + read-replica Redis shards.
+

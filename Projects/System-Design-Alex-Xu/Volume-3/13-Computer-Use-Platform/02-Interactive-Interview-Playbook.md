@@ -225,3 +225,19 @@ Instead of firing synthetic X11 client events (which bypass lower-level kernel h
 - **Automated Mitigation**:
   1. The Synthetic HID Controller's **Safety Guardrail Interceptor** catches any attempt to type terminal exfiltration commands or open sensitive system files.
   2. Triggers an immediate Tier 2 escalation, locking the desktop and alerting the security operations center.
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: Screenshot -> VLM -> Click takes 2.5 seconds per action. How do you speed up GUI automation?
+- **Staff-Level Answer:** Use **Hybrid Grounding** (prefer fast DOM/Accessibility-Tree element IDs when available, fall back to VLM vision only for canvas/OS dialogs), **Set-of-Mark (SoM) overlays**, and **action batching** (e.g., `click + type + enter` in one turn).
+
+### Follow-Up 2: How do you prevent an agent from clicking 'Delete Production Database' or 'Confirm Wire Transfer'?
+- **Staff-Level Answer:** Intercept high-risk UI actions at the **host action-executor proxy** via **policy classifiers + mandatory human-in-the-loop (HITL) confirmation modals**.
+
+### Follow-Up 3: How do you know if a click actually worked without burning an extra VLM call on an unchanged screen?
+- **Staff-Level Answer:** Compute a fast **pixel-hash / perceptual diff** before and after the action; if the screen hasn't settled, wait/poll briefly before invoking the VLM.
+

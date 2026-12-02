@@ -287,3 +287,19 @@ for s in sockets:
 print(f"Pruning verification: {len(sockets) - active} sockets were pruned by server keep-alive timeout!")
 '
 ```
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: A developer calls synchronous `requests.get()` or `time.sleep()` inside an `async def` FastAPI route. What happens and how do you catch it?
+- **Staff-Level Answer:** It **blocks the entire single-threaded `asyncio`/`uvloop` event loop**, stalling thousands of concurrent requests and spiking $P_{99}$ to seconds. Catch it via **event-loop lag metrics** (scheduling a 10ms timer and measuring drift) + Python `PYTHONASYNCIODEBUG=1` in CI.
+
+### Follow-Up 2: How do you protect FastAPI pods from cascading collapse when downstream DB latency spikes?
+- **Staff-Level Answer:** Implement **Little's Law Adaptive Concurrency Limits** (reject excess requests with `503 Retry-After` once in-flight queue depth exceeds threshold) + strict **per-dependency timeouts**.
+
+### Follow-Up 3: How do you achieve zero-downtime deployments when a pod holds thousands of keep-alive connections?
+- **Staff-Level Answer:** Handle `SIGTERM` by failing `/health/ready` first (stop new ALB traffic), waiting `preStop` drain period, and finishing active in-flight requests before closing the event loop.
+

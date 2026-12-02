@@ -264,3 +264,19 @@ Sparse Index Search:       O(log N) binary search verified
 ```
 
 Every invariant—binary append-only commit logs, CRC32 bit-rot protection, sparse index binary search, ISR High Watermark isolation, and consumer group rebalancing—is verified and production-ready.
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: How do you achieve >1M msgs/sec on a single broker without JVM/Python GC pauses destroying P99?
+- **Staff-Level Answer:** Write sequentially to **OS Page Cache** (zero user-space buffering), use **`sendfile()` zero-copy** directly from page cache to NIC socket, and **batch messages** on both producer and disk flush.
+
+### Follow-Up 2: How do you prevent slow consumers from forcing brokers to evict unconsumed data or thrash disk?
+- **Staff-Level Answer:** Use **Tiered Storage** (offload closed log segments to S3/GCS so slow consumers read from object storage without polluting broker page cache) and **consumer-group lag quotas**.
+
+### Follow-Up 3: What happens during a ZooKeeper/KRaft split-brain when an old partition leader still thinks it is leader?
+- **Staff-Level Answer:** Every broker write includes a **leader epoch / fencing token** (`ISR` + `min.insync.replicas`); followers and clients reject stale epochs immediately.
+

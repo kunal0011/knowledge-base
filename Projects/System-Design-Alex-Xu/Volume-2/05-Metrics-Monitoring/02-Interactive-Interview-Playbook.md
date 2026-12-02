@@ -268,3 +268,19 @@ Alert State Transitions:   OK -> PENDING -> FIRING verified
 ```
 
 Every invariant—Facebook Gorilla float64 XOR packing, delta-of-delta timestamps, inverted tag index intersection, disk WAL persistence, PromQL range aggregation, and multi-state alerting—is verified and production-ready.
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: A developer accidentally puts `user_id` as a Prometheus metric label, creating 50M unique time series. How do you stop the TSDB from OOMing?
+- **Staff-Level Answer:** Enforce **per-tenant active-series quotas** and **label-cardinality drop/relabel rules** at the ingestion collector, rejecting or dropping excess series with a `429` + cardinality alert.
+
+### Follow-Up 2: How do you store 100B+ data points/day cheaply while keeping 1-year dashboard queries fast?
+- **Staff-Level Answer:** Use **Gorilla XOR + Delta-of-Delta** compression (~1.37 bytes/sample) for hot RAM/SSD, plus **automated downsampling pipelines** (10s raw -> 1m avg/p99 -> 1h rollups) tiered to Parquet on S3.
+
+### Follow-Up 3: How do you ensure alerting still fires if the primary TSDB region goes down?
+- **Staff-Level Answer:** Run **dual-write ingestion** to two independent regional TSDBs with **deduplicated Alertmanager** (gossip-based alert silencing).
+

@@ -665,3 +665,24 @@ Conversation threading (grouping related emails into a single chronological view
 ├── Outbound MTA Subsystem: Tiered IP Pools, Reputation Warmup, Jittered Exponential Backoff
 └── Operational Verification: 6 / 6 Mermaid Diagrams Validated (HTTP 200 via mermaid.ink)
 ```
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Isolate **inbound SMTP/spam-filtering** (untrusted external traffic) from **mailbox storage & IMAP/API sync** cells; quarantine spam spikes before they touch user storage.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Replicate user mailbox metadata across 3 AZs + async cross-region DR (**RPO ~seconds**, **RTO <15s**); SMTP MX records naturally retry across backup regional MX endpoints.
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Store large attachments once in **content-addressed object storage** (deduplicated by `SHA-256`) and keep only lightweight metadata/headers in hot SSDs for fast inbox listing.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Per-user IMAP/metadata sync backfill + dual-delivery routing flag on `user_id` for zero-downtime mailbox migration.
+
+### 5. FinOps & Cost-per-Request Governance
+- Attachment deduplication + Zstd body compression + cold-tier archival for mail >1 year old cuts storage cost per mailbox by **60%+**.

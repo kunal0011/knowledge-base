@@ -241,3 +241,19 @@ flowchart TD
      - Events $1 \dots K$ are replayed into memory.
      - Actor local scratchpads and blackboard version states are restored to the exact millisecond before the crash.
   4. Workflow resumes from step $K+1$ without re-executing completed side-effects.
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: Two sub-agents enter an infinite delegation loop (`Planner -> Coder -> Reviewer -> Planner`). How do you break it?
+- **Staff-Level Answer:** Enforce **hard DAG hop limits (`max_turns`, `max_token_budget`)**, **state-hash cycle detection**, and escalate to a human-in-the-loop or fallback synthesizer when budget reaches 90%.
+
+### Follow-Up 2: A multi-agent run fails at step 7 after spending $2.00 on LLM calls. How do you avoid re-running steps 1–6?
+- **Staff-Level Answer:** Use **durable event-sourced execution** (Temporal-style replay): persist every LLM response and tool output by `(run_id, step_id)` so retries resume deterministically from step 7.
+
+### Follow-Up 3: How do you reduce end-to-end latency when an orchestrator needs 5 independent sub-tasks?
+- **Staff-Level Answer:** Compile sub-tasks into a **DAG** and execute independent nodes **in parallel**, streaming partial sub-agent results as soon as each completes.
+

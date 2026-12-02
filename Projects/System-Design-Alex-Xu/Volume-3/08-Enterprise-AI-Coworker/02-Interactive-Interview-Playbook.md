@@ -242,3 +242,19 @@ flowchart TD
   1. HMAC signature mismatch detected.
   2. Security Incident Response Team (SIRT) alerted via high-priority PagerDuty.
   3. Tampered record flagged and isolated for forensic analysis.
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: An employee leaves the company at 10:00 AM. How do you ensure the AI Coworker cannot surface their private docs at 10:01 AM?
+- **Staff-Level Answer:** Verify **live OAuth/SCIM session tokens + real-time ACL check** at query time against the identity provider/source system—never rely solely on stale nightly-synced ACLs.
+
+### Follow-Up 2: How do you guarantee EU customer data never crosses into US GPU inference clusters?
+- **Staff-Level Answer:** Deploy **region-pinned tenant cells** (EU-only KMS keys, EU vector/SQL shards, EU-hosted LLM endpoints) enforced by **edge Geo-routing + tenant metadata assertions**.
+
+### Follow-Up 3: How do you prevent hallucinations on high-stakes HR/Legal queries?
+- **Staff-Level Answer:** Require **grounded inline citations** (`doc_id + chunk_offset`), run a lightweight **NLI faithfulness check**, and abstain (`'I could not find verified policy...'`) below threshold.
+

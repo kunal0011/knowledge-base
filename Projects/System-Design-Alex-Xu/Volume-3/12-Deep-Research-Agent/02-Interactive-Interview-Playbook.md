@@ -227,3 +227,19 @@ The working dossier stores extracted entities and claims with vector embeddings:
   1. Temporal detects worker heartbeat loss after 15 seconds.
   2. The workflow is reassigned to an available healthy worker pod.
   3. The new worker replays the event history, skipping completed search waves, and resumes exactly at the uncompleted synthesis step.
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: How do you stop a research agent from citing circular SEO blogs or hallucinated URLs?
+- **Staff-Level Answer:** Score sources by **domain authority + primary-source preference**, verify every URL was actually fetched in the session's **provenance store**, and run **claim-level NLI verification** against fetched snippets.
+
+### Follow-Up 2: A deep research query spawns 40 sub-queries and takes 3 minutes. How do you make UX feel responsive?
+- **Staff-Level Answer:** Stream **live research milestones** (queries issued, sources read, outline drafted, sections synthesized) via SSE and render verified citations progressively.
+
+### Follow-Up 3: How do you avoid paying to crawl and parse the same Wikipedia/arXiv page 10,000 times a day?
+- **Staff-Level Answer:** Maintain a **shared content-addressed URL & PDF-Markdown cache** (with SimHash dedup and domain-appropriate TTLs) across all research jobs.
+

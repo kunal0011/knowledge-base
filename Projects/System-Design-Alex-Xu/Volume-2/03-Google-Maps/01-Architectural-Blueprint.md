@@ -654,3 +654,24 @@ graph TD
 - *Hidden Markov Map Matching Through Noise and Sparseness* (Newson & Krumm, ACM SIGSPATIAL).
 - *DeepETA: How Uber Predicts Arrival Times Using Deep Learning* (Uber Engineering Blog).
 - *Mapbox Vector Tile Specification (github.com/mapbox/vector-tile-spec)*.
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Isolate **Static Road Graph & CCH/CH Contraction Hierarchies** (immutable versioned tiles) from **Live Traffic Speed Overlay**; if live traffic ingestion fails, routing degrades gracefully to historical speed profiles.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Regional routing engines serving local continental road tiles with **RTO <1s**; **RPO ~10–30s** for live traffic segment updates.
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Precomputed **Customizable Contraction Hierarchies (CCH)** + **S2/H3 tile caching** reduce cross-country shortest-path queries from seconds to **<15 ms at $P_{99}$**.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Atomic blue-green swap of versioned road-graph + CCH index tiles per region with automated regression routes (sanity-checking 10k golden O-D pairs).
+
+### 5. FinOps & Cost-per-Request Governance
+- Batch-aggregate GPS probes at the edge before updating traffic tiles and compress vector map tiles with Protobuf/Brotli to cut mobile egress.

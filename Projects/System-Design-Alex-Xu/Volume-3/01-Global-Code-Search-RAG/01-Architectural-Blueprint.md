@@ -740,3 +740,24 @@ RETURN caller.name, callee.name, callee.line_start;
 > 5. **Bottom-Up Map-Reduce Docs**: Generate living documentation incrementally from leaf function contracts up to system Mermaid diagrams.
 > 6. **MCP Standardizes Agent Tooling**: Implement Model Context Protocol tools with strict JSON-RPC schemas, cursor streaming, and capability negotiation.
 > 7. **Zero-Trust Security**: Treat all open-source code as untrusted input. Isolate context with XML boundaries, redact outbound secrets, and sandbox tool runs in gVisor microVMs.
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Shard **trigram + vector indices** by `repo_id` / `org_id` across isolated tenant cells; enforce **ACLs (permission bitmasks) at index query time** so unauthorized repos are never even scored.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Incremental **Git-commit CDC indexing** replicated to regional read replicas; **RPO ~seconds** (index lag), **RTO <5s**.
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Run **hybrid retrieval (BM25/Trigram + Dense HNSW)** in parallel with a strict **100ms retrieval budget** + **cross-encoder reranker** on top-50 candidates only.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Shadow-index new embedding model into a parallel HNSW collection, run offline **NDCG@10 / Recall@20** evals on golden queries before atomic alias swap.
+
+### 5. FinOps & Cost-per-Request Governance
+- Use **Scalar/Binary Quantization (int8/1-bit)** on code embeddings (4x–32x RAM reduction) and deduplicate identical vendored/forked files by blob SHA.

@@ -560,3 +560,24 @@ CREATE TABLE research_citations (
 3. **Headless Browser Mesh vs. Simple HTTP Scrapers**:
    * *Trade-off*: Headless Chromium consumes substantial RAM ($\sim 500\text{MB}$ per browser slot) and CPU.
    * *Decision*: Over 40% of high-value enterprise content requires dynamic DOM execution; an intelligent tiered scraper (HTTP GET first, headless browser fallback) optimizes cost and coverage.
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Bound search fan-out (`max_depth`, `max_sources`, `max_cost`) per research job and isolate **headless browser scrapers** in disposable containers.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Durable checkpointed research DAGs in multi-AZ storage (**RPO = 0** per milestone, **RTO <10s**); resume from last verified evidence graph.
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Parallelize **query decomposition + multi-source fetching + snippet extraction**, deduplicate URLs via **SimHash**, and stream partial findings progressively.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Compare new search/rerank pipelines on **citation-precision & faithfulness** benchmarks before shifting production traffic.
+
+### 5. FinOps & Cost-per-Request Governance
+- Cache crawled/parsed web pages in a shared **cross-user URL content cache** (24h TTL) and use small models for per-page relevance filtering before frontier synthesis.

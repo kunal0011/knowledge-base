@@ -276,3 +276,19 @@ for seq in [1, 2]:
             print(f"Barge-in successfully intercepted at {res['barge_in_details']['cutoff_timestamp_ms']}ms!")
 '
 ```
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: How do you keep mouth-to-ear latency under 300ms when ASR + LLM + TTS each take 100–300ms?
+- **Staff-Level Answer:** Pipeline **everything in streaming chunks**: (1) streaming ASR emits partial transcripts, (2) **speculative end-of-turn VAD** starts LLM prefill early, (3) LLM streams tokens directly into **sentence-chunked streaming TTS**, and (4) WebRTC Opus frames stream immediately.
+
+### Follow-Up 2: How do you handle barge-in (the user interrupts the AI mid-sentence) cleanly?
+- **Staff-Level Answer:** Run **echo-canceled client/SFU VAD** continuously during AI playback; on speech onset, send an immediate **out-of-band `CANCEL` frame** that flushes the TTS audio buffer and truncates the LLM's spoken-context cursor to the exact word heard.
+
+### Follow-Up 3: How do you prevent background TV/cafe noise from triggering false barge-ins?
+- **Staff-Level Answer:** Use a **two-stage acoustic gate** (RNNoise/Krisp denoising + **semantic turn-completion classifier** distinguishing backchannels like *'uh-huh'* from true interruptions).
+

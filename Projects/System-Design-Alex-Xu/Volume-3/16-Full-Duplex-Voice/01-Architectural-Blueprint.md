@@ -587,3 +587,24 @@ CREATE TABLE voice_call_metrics (
 - **Conversational Latency is a Hard Neurological Deadline**: An agent operating at $600\text{ ms}$ latency is perceived as an automated phone tree. Achieving sub-$300\text{ ms}$ glass-to-glass latency requires aggressive parallel pipelining: streaming STT tokens, speculative syntactic clause dispatch to TTS, and edge WebRTC media routing.
 - **Full-Duplex Requires Acoustic Discipline**: Real-time voice cannot work without seamless Barge-In. High-performance Acoustic Echo Cancellation (AEC) and sub-$35\text{ ms}$ Voice Activity Detection (VAD) are mandatory to prevent the agent from cutting itself off with its own loudspeaker echo.
 - **Turn-Taking is Multi-Modal**: True conversational turn-taking cannot be solved by silence detection alone. Combining linguistic syntactic completeness classifiers with acoustic pitch contour analysis prevents the agent from rudely interrupting users when they simply pause to think.
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Pin each call’s **WebRTC SFU + VAD/ASR/LLM/TTS pipeline** to a regional edge media cell; isolate **barge-in / cancellation signals** on a high-priority control channel.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Anycast edge TURN/SFU PoPs forwarding over private backbone to nearest GPU inference cell (**RTO <1s** via mid-call ICE restart).
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- **Streaming sentence-chunked TTS**, **speculative end-of-turn VAD**, and **zero-copy Opus audio frames** keep end-to-end voice-to-voice latency **$<300	ext{ ms}$ at $P_{99}$**.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- A/B test new VAD/turn-taking models on 5% of calls measuring **false-interruption rate** and **$P_{99}$ mouth-to-ear latency**.
+
+### 5. FinOps & Cost-per-Request Governance
+- Cache common filler/acknowledgment audio clips at the edge and use **streaming quantized TTS** + **VAD silence gating** (don’t run ASR/LLM on silence) to cut GPU cost by **50%**.

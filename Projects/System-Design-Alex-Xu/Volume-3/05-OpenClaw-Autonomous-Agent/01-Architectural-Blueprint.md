@@ -604,3 +604,24 @@ s3://openclaw-workspaces/{user_id}/
 > 4. **Dreaming Must Enforce Provenance Taint Tracking**: Move memory curation off the interactive chat path into a 3-Phase background Dreaming pipeline (Light $\rightarrow$ REM $\rightarrow$ Deep). Use strict provenance classification (`owner`, `agent`, `untrusted`, `system`) to completely eradicate memory poisoning from external web content.
 > 5. **Companion Nodes Require WebRTC with Push Fallback**: Connect desktop/mobile nodes over WebRTC DataChannels for sub-50ms screen/camera relaying; use silent APNs/FCM push notifications to wake sleeping devices on demand.
 > 6. **Delegates Must Enforce Policy-as-Code**: Isolate organizational delegates into capability tiers (Tier 1 Read, Tier 2 Send on Behalf, Tier 3 Proactive) backed by external IdP OAuth delegation and non-bypassable policy guardrails.
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Run every autonomous agent inside an **ephemeral microVM (Firecracker/gVisor)** with **zero host network access**, capability-scoped credentials, and a **hard action/spend kill-switch**.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Stateless agent control plane + **checkpointed workspace snapshots** in object storage; **RPO ~1 step**, **RTO <3s** to resume on a healthy host.
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Pre-warm **microVM snapshot pools** (<150ms boot) and run **speculative tool-schema validation** before executing actions.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Canary new agent system prompts/policies on 5% of sandboxed runs with automated **safety & task-completion evals** gating rollout.
+
+### 5. FinOps & Cost-per-Request Governance
+- Auto-hibernate idle sandboxes after 60s of inactivity (memory-to-disk snapshot) and route routine sub-tasks to quantized small models.

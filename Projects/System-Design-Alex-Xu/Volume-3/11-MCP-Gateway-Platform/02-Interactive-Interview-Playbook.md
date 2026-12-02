@@ -245,3 +245,19 @@ The audit log records 50,000,000 tool events per day.
   1. Tool schemas are immutable once registered per session.
   2. Dynamic updates require publishing a `notifications/tools/list_changed` broadcast over SSE/WebSocket.
   3. Active agent turns continue executing against cached schema snapshots until the next conversational turn.
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: A workspace connects 80 MCP servers totaling 600 tools. Stuffing all 600 JSON schemas into every prompt wastes 40k tokens—how do you fix it?
+- **Staff-Level Answer:** Implement **Dynamic Tool Discovery (Two-Stage Meta-Tooling)**: expose only a compact `search_tools(query)` meta-tool (or top-K semantic tool retrieval) and **lazy-load full JSON schemas** only for selected tools.
+
+### Follow-Up 2: How do you securely store and inject OAuth tokens for 50 SaaS connectors without exposing them to the LLM?
+- **Staff-Level Answer:** Use a **Split-Trust Token Vault** inside the MCP Gateway: the LLM only sees an opaque `connection_id`, while the gateway injects decrypted OAuth tokens at the outbound HTTP proxy layer.
+
+### Follow-Up 3: One third-party MCP server hangs for 30s. How do you stop it from tying up all gateway workers?
+- **Staff-Level Answer:** Enforce **per-connector bulkheads, strict timeouts, and circuit breakers**, isolating slow/untrusted stdio/SSE servers in separate worker pools.
+

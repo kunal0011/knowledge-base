@@ -504,3 +504,24 @@ graph LR
 > 4. **Use Git Worktrees for Subagent Parallelism**: Avoid file write conflicts and lock contention by spawning subagents in dedicated, lightweight Git worktrees.
 > 5. **Close the Diagnostic Loop**: Intercept compiler errors, linter output, and test stack traces, feeding them directly back to the model before presenting code to the user.
 > 6. **Sandbox Shell Operations**: Isolate test execution and dependency installation inside unprivileged containers (gVisor / microVMs) with disabled network access to prevent supply-chain attacks.
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Isolate each repo/session in a **copy-on-write container/sandbox** with **read-only mounted toolchains**, CPU/RAM cgroups, and **egress allowlists**.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Regional sandbox fleets pinned near source-code mirrors; **RPO = git diff checkpoint**, **RTO <2s** via warm container pool.
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Maintain **persistent LSP / AST index daemons** and **incremental test runners** inside the warm workspace so edit-verify loops complete in $<2	ext{ s}$ instead of cold-booting builds.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Shadow-evaluate new harness toolsets (e.g., AST-edit vs. line-diff) on SWE-bench-style internal golden repos before rollout.
+
+### 5. FinOps & Cost-per-Request Governance
+- Deduplicate base container images + `node_modules`/cargo caches via **overlayfs/ZFS** and **prompt-prefix cache** static repo context across turns (saving **75%+** input token cost).

@@ -528,3 +528,24 @@ CREATE INDEX idx_desktop_session_step ON desktop_action_traces(session_id, step_
    * *Decision*: Fusing vision with accessibility trees provides $96\%+$ grounding precision and instant fallback on legacy custom GUIs.
 3. **Differential Visual Cropping vs. Full Screenshot Ingestion**:
    * *Trade-off*: Differential cropping requires frame differencing logic, but cuts token costs by $65\%$ and reduces TTFT by over $1\text{ second}$ per turn.
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Each GUI session runs in an **isolated VM/Xvfb sandbox** with **human-in-the-loop confirmation gates** for destructive/financial actions and **hard click/step limits**.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Edge WebRTC/VNC relays close to users + regional VM pools (**RPO = session state**, **RTO <5s**).
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Use **action-batching**, **region-of-interest (ROI) screenshot cropping**, and **accessibility-tree hybrid grounding** to cut vision-token latency by $3	imes$.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Canary new VLM grounding models on recorded GUI trajectories (`offline action-accuracy`) before live session rollout.
+
+### 5. FinOps & Cost-per-Request Governance
+- Downscale idle screenshots, skip VLM calls when **pixel-diff == 0**, and use **set-of-mark (SoM) overlays** to shrink image resolution & token cost.

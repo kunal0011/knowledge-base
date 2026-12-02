@@ -672,3 +672,24 @@ sequenceDiagram
    - Progressive disclosure treats context as a dynamic tree, yielding sub-second responsiveness and 90%+ cache hit rates.
 3. **Prose Wireframes vs. Code/HTML Artifacts**:
    - Natural language is lossy; code is unambiguous. Utilizing HTML, CSS, and TypeScript as reference specifications grounds the model in deterministic engineering reality.
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Treat context assembly as a **deterministic, budget-capped pipeline** (System -> Memory -> RAG -> Tools -> History) with **per-section token ceilings** so huge tool outputs never truncate system instructions.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Stateless context-compiler microservices reading from multi-AZ memory/vector stores (**RTO <1s**).
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Run **async background memory summarization** off the critical path and **keep static prefixes byte-identical** at the top of the prompt to maximize **KV-cache prefix hit rates**.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- A/B test context-packing policies (e.g., recency vs. salience compression) using offline **needle-in-haystack** and online task-success metrics.
+
+### 5. FinOps & Cost-per-Request Governance
+- **Prefix-cache-friendly ordering** (static system/tools first, dynamic turns last) + **extractive pruning** cuts input token spend by **50–80%**.

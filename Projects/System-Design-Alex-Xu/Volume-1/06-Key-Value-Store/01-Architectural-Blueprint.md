@@ -567,3 +567,24 @@ Core 3: [Event Loop + Memory Arena 3 + Own NVMe Queue (io_uring)] -> Zero Locks!
 3. **Tombstones Must Be Garbage Collected with Discipline**: Compaction cannot purge tombstones immediately. Enforcing `gc_grace_seconds` and fencing nodes that exceed this offline threshold is mandatory to prevent deleted keys from resurrecting.
 4. **LSM-Trees Require Strict Compaction Rate Limiting**: An LSM engine is only as good as its compaction scheduler. Without rate-limiting, background compaction steals NVMe bandwidth from client reads or causes catastrophic write stalls.
 5. **Modern Engines Are Thread-Per-Core**: Replacing global locks, epoll, and JVM GC with ScyllaDB's Seastar shared-nothing C++ model and Linux `io_uring` direct I/O unlocks millions of IOPS on modern hardware.
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Shard partitions into **independent Raft/quorum groups** (e.g., 64MB–1GB ranges); a slow disk or compaction storm on one range only affects keys in that range.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Multi-region quorum ($W + R > N$) with **sloppy quorum + hinted handoff** for AP mode or **partitioned Raft** for CP mode; **RPO = 0 (CP) / ~seconds (AP)**, **RTO <5s** via leader lease transfer.
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Use **LSM-tree Bloom filters**, rate-limited background compaction (avoiding write stalls), and **hedged reads** across replicas to bound $P_{99}$ read latency.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Online range splitting + live snapshot streaming (`RocksDB` SST ingestion) to rebalance shards without blocking concurrent reads/writes.
+
+### 5. FinOps & Cost-per-Request Governance
+- Leveled compaction + Zstd block compression cuts SSD footprint by **3x–4x**; tier cold SSTables to S3/object storage while keeping hot MemTables/L0–L1 on NVMe.

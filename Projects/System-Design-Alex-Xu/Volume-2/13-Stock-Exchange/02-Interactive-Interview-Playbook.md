@@ -252,3 +252,19 @@ To guarantee zero latency jitter:
 2. **Order Types**: Verified Limit, Market, IOC (Immediate-or-Cancel), FOK (Fill-or-Kill), and $O(1)$ cancellation.
 3. **Regulatory Safeguards**: Pre-Trade Risk collars (SEC Rule 15c3-5) and Self-Trade Prevention (STP) validated.
 4. **Market Data Feeds**: Level 1 (BBO), Level 2 (Depth), and Level 3 (Trades & Deterministic Event Replay) operational.
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: How do you achieve <50 microsecond matching latency without lock contention or GC pauses?
+- **Staff-Level Answer:** Use **one single-threaded deterministic matching engine per ticker symbol** pinned to an isolated CPU core (`isolcpus`), communicating via **lock-free SPSC ring buffers (LMAX Disruptor)** with **kernel-bypass networking (DPDK/Solarflare)** and zero heap allocations on the hot path.
+
+### Follow-Up 2: How do you replicate the matching engine state for failover without slowing down matching?
+- **Staff-Level Answer:** Send all incoming orders through a **Sequencer** that writes to a deterministic **replicated WAL (Aeron/Raft)**; the backup matching engine replays the exact same sequenced stream in parallel (hot-hot deterministic state machine).
+
+### Follow-Up 3: How do you prevent a buggy algo-trader from crashing the exchange with 1M invalid orders/sec?
+- **Staff-Level Answer:** Enforce **pre-trade risk checks & hardware/gateway rate limits** (max order rate, price-collar fat-finger check, margin check) *before* orders ever enter the matching ring buffer.
+

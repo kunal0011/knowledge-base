@@ -259,3 +259,19 @@ From running [`news_feed_engine.py`](news_feed_engine.py):
   - Chapter 7: Notification System (Walkthrough & Production Service) ✅
   - Chapter 8: News Feed System (Walkthrough & Production Hybrid Engine) ✅
 - **Up Next in Volume 1**: **Chapter 9 — Design a Distributed Chat System (WhatsApp / Slack)** (C10M WebSocket gateways, monotonic channel sequence IDs, presence leases, and delta sync).
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: A celebrity with 50M followers posts an update. Fan-out-on-write would trigger 50M Redis writes—how do you handle it?
+- **Staff-Level Answer:** Use **Hybrid Fan-Out**: push-on-write to Redis ZSETs for normal users (<100k followers), and **pull-on-read** for celebrities, merging their recent posts at read time from a small per-celebrity post cache.
+
+### Follow-Up 2: How do you prevent inactive users (who haven't opened the app in 6 months) from wasting TBs of Redis RAM?
+- **Staff-Level Answer:** Set a **7–14 day TTL** on user feed ZSETs, evict cold feeds via LRU, and **reconstruct** the feed lazily from the post-DB/celebrity-cache on their next login.
+
+### Follow-Up 3: What if the ML Ranking service slows down from 20ms to 500ms?
+- **Staff-Level Answer:** Enforce a **strict 60ms deadline** on the ranker; on timeout, degrade gracefully to **chronological + lightweight heuristic scoring** so the home feed still renders under $150\text{ ms}$ $P_{99}$.
+

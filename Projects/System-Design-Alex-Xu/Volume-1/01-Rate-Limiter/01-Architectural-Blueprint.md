@@ -745,3 +745,24 @@ Hyperscale Rate Limiter Blueprint:
 - [`01-Architectural-Blueprint.md`](01-Architectural-Blueprint.md)
 - [[Distributed Caching with Redis]]
 - [[CAP Theorem & Distributed Consensus]]
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Shard rate-limit state across independent Redis cells by `hash(tenant_id) % C`; use **local Envoy token leases** (batch-fetching 100 tokens) so a Redis cell brownout falls back to local in-memory token buckets without cross-tenant cascading failure.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Local-region enforcement with async quota sync (CRDT G-Counter) for global soft caps; **RPO ~1-2s** for global burst, **RTO <50ms** via fail-open on public APIs and fail-closed on `/auth` & `/payments`.
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Eliminate Redis round-trip from the critical path using **Two-Tier Local Batching** + Lua atomic `GCRA` (`P99 < 0.3 ms`); apply **load shedding** at the edge via eBPF/XDP before L7 proxies saturate.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Shadow-mode rule evaluation (`rate-limit-dry-run` header) comparing legacy fixed-window vs. GCRA decisions for 7 days, then canary 1% -> 10% -> 100% per route.
+
+### 5. FinOps & Cost-per-Request Governance
+- Batching 50-100 token leases in proxy RAM cuts Redis IOPS and cross-AZ network egress by **95%+**, reducing cluster footprint from 100+ Redis nodes to <10.

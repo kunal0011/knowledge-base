@@ -252,3 +252,19 @@ Strong Read-After-Write:   100% verified across prefix scans
 ```
 
 Every invariant—Bitcask single-seek sequential storage, pure Galois Field $GF(2^8)$ Reed-Solomon $RS(4, 2)$ dual-failure tolerance, multipart upload lifecycle, and strong consistency—is verified and production-ready.
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: Why does S3 use Erasure Coding (`8+4`) instead of 3x replication for large objects?
+- **Staff-Level Answer:** 3x replication costs **200% storage overhead** ($3\times$ disk). Reed-Solomon `8+4` erasure coding tolerates **4 simultaneous disk/rack failures** (better durability than 3x replication!) at only **50% overhead** ($1.5\times$ disk).
+
+### Follow-Up 2: How do you support strong read-after-write consistency on `PUT` and `DELETE`?
+- **Staff-Level Answer:** Route all metadata mutations (`key -> chunk_list, version`) through a **sharded Raft/Paxos metadata cluster** (strict linearizability) and write data chunks immutably (never overwrite chunks in-place).
+
+### Follow-Up 3: How do you avoid hot-key bottlenecks when 100k Spark workers read from the same bucket prefix?
+- **Staff-Level Answer:** Use **automated range-splitting** in the metadata layer (split hot lexicographical prefixes across multiple Raft groups) and encourage clients to use **multipart byte-range GETs**.
+

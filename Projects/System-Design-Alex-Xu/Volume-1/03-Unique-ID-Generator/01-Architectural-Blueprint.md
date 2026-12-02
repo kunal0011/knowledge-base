@@ -456,3 +456,24 @@ Distributed Unique ID Generator Blueprint:
 - [`01-Architectural-Blueprint.md`](01-Architectural-Blueprint.md)
 - [[CAP Theorem & Distributed Consensus]]
 - [[Clock Synchronization & TrueTime]]
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Isolate Snowflake worker IDs per cell/datacenter (`dc_id` + `worker_id` leased via etcd with **fencing tokens**); if clock skew >5ms occurs, shed/quarantine the affected worker instead of emitting duplicate IDs.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Active-active multi-region with disjoint `dc_id` bits (zero cross-region coordination); **RPO = 0**, **RTO = 0** (stateless local generation).
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Lock-free CAS loop or thread-local sequence counters eliminate mutex contention; pre-allocate ID batches in memory for $P_{99} < 50\ \mu	ext{s}$.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Dual-ID support (`legacy_uuid` -> `snowflake_i64`) via expand-contract schema; backfill monotonic mapping table for foreign-key joins.
+
+### 5. FinOps & Cost-per-Request Governance
+- 64-bit integer IDs cut B-tree index size and storage IOPS by **50%+** compared to 128-bit random UUIDv4 (which also causes random page-splits in InnoDB/Postgres).

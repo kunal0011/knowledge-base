@@ -249,3 +249,19 @@ From running [`notification_service.py`](notification_service.py):
   - Chapter 6: Key-Value Store (Walkthrough & Production LSM Engine) ✅
   - Chapter 7: Notification System (Walkthrough & Production Service) ✅
 - **Up Next in Volume 1**: **Chapter 8 — Design a News Feed System (Twitter / Facebook)** (Hybrid Push/Pull Fan-out, Read-Your-Writes timeline injection, 3-stage ML ranking funnel, and Meta TAO graph caching).
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: A 20M-user marketing campaign is queued, and suddenly 2FA/OTP logins start timing out. How do you prevent this?
+- **Staff-Level Answer:** Use **strict priority-lane isolation**: separate Kafka topics (`notif.otp`, `notif.transactional`, `notif.marketing`), dedicated consumer groups, and separate vendor connection pools so bulk traffic can never starve OTPs.
+
+### Follow-Up 2: How do you guarantee a user never receives duplicate push/SMS notifications when workers crash mid-flight?
+- **Staff-Level Answer:** Generate a deterministic **`idempotency_key` (`event_id + user_id + channel`)**, store it in a fast deduplication cache/DB (`SETNX` with 24h TTL) before calling the vendor, and log final delivery receipts via Transactional Outbox.
+
+### Follow-Up 3: Twilio/APNs starts returning 429/503. How do you avoid a retry storm?
+- **Staff-Level Answer:** Trip a **per-vendor Circuit Breaker**, route to a **secondary fallback vendor** (e.g., Twilio -> Vonage) for critical OTPs, and park non-urgent retries in **exponential-backoff delay topics** with jitter.
+

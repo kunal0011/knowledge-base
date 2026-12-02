@@ -273,3 +273,19 @@ for atk in attacks:
         print(f"Attack [{atk[\"name\"]}]: Intercepted -> Status: {res[\"status\"]}, Reason: {res.get(\"reason\")}")
 '
 ```
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: An attacker hides a prompt injection inside a PDF or webpage that the agent summarizes (Indirect Prompt Injection). How do you stop it?
+- **Staff-Level Answer:** Enforce **Data vs. Instruction Separation** (structured spot-lighting/delimiters), run **L1/L2 taint classifiers** on all untrusted tool outputs, and apply **Privilege Separation** (a quarantined reader LLM summarizes untrusted data without *any* write/tool-call capabilities).
+
+### Follow-Up 2: Running an LLM-as-a-Judge guardrail on every turn adds 300ms latency and doubles token cost. How do you make it fast?
+- **Staff-Level Answer:** Use a **cascaded guardrail funnel**: <2ms deterministic regex/policy rules -> <15ms lightweight **DeBERTa/small-encoder classifier** (handles 95% of traffic) -> async/high-risk-only frontier LLM judge, executed **in parallel** with speculative generation.
+
+### Follow-Up 3: How do you prevent an attacker from probing your guardrail to bypass it?
+- **Staff-Level Answer:** Return **opaque generic refusal codes** (never leak classifier confidence or matched rules), apply **progressive rate-limiting/tarpitting** on flagged sessions, and continuously feed red-team mutations into automated **adversarial CI evals**.
+

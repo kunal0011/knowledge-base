@@ -272,3 +272,19 @@ Cutting prompt size from 45,000 tokens to 4,500 tokens increases generation deco
   ```
 - **Verification**:
   - The Context Doctor flags `LintSeverity.CRITICAL` and blocks deployment of the `AGENT.md` PR in CI/CD before it can pollute production agent sessions.
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: A tool returns a 200KB JSON log that threatens to blow past the context window and push out system instructions. How do you handle it?
+- **Staff-Level Answer:** Use a **hierarchical token-budget allocator**: reserve fixed budgets for `System + Tools + User Query`, and pass oversized tool outputs through **extractive pruning / head-tail truncation + artifact pointer** (`full log saved to /tmp/log_42`).
+
+### Follow-Up 2: Why does reordering JSON keys or timestamps at the top of a prompt destroy inference cost & TTFT?
+- **Staff-Level Answer:** Prefix KV-caching requires **exact byte-for-byte prefix match**; placing dynamic timestamps or session IDs at line 1 invalidates the entire 30k-token cache on every turn! Always place **dynamic fields at the end**.
+
+### Follow-Up 3: How do you prevent 'Lost in the Middle' attention degradation on long contexts?
+- **Staff-Level Answer:** Place **highest-salience instructions and retrieved evidence** at the **very beginning and very end** of the context window, and summarize older turns.
+

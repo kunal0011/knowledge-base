@@ -260,3 +260,19 @@ Finalized OLAP Rollups:    500 campaign summaries generated
 ```
 
 Every invariant—tumbling event-time windows, watermark tracking, late-event side outputs, in-stream fraud filtering, key salting, and idempotent 2PC commits—is verified and production-ready.
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: How do you guarantee exactly-once billing when ad clicks arrive out-of-order or get retried by mobile clients?
+- **Staff-Level Answer:** Combine **event-time watermarks** (allowing 5–15 min late arrivals via side outputs), **idempotent deduplication** on `click_id` (RocksDB/Bloom filter), and **hourly batch reconciliation** (Kappa/Lambda) against immutable raw click logs.
+
+### Follow-Up 2: One Super Bowl ad gets 100x more clicks than any other, stalling a single Flink partition (`keyBy(ad_id)`). How do you fix it?
+- **Staff-Level Answer:** Use **Two-Phase Salted Aggregation**: append a random salt `ad_id#0..15` for local 10s window pre-aggregation, then strip the salt in a lightweight second-stage sum.
+
+### Follow-Up 3: How do you prevent fraudulent click-bot farms from draining advertiser budgets?
+- **Staff-Level Answer:** Pass raw clicks through an **inline Flink fraud-scoring filter** (IP velocity, headless UA, click-to-impression timing) before crediting billing counters.
+

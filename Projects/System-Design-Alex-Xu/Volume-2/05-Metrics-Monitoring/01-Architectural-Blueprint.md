@@ -698,3 +698,24 @@ net.core.netdev_max_backlog = 250000
 - [`01-Architectural-Blueprint.md`](01-Architectural-Blueprint.md) - Edge ingress shielding and cardinality quota enforcement.
 - [`01-Architectural-Blueprint.md`](01-Architectural-Blueprint.md) - Sharding time-series streams evenly across TSDB nodes.
 - [`01-Architectural-Blueprint.md`](01-Architectural-Blueprint.md) - Metadata indexing and schema storage architectures.
+
+---
+
+## Staff / Principal (L6/L7) Production Deep-Dive
+
+> Cross-reference: [Staff & Principal Engineering Rubric](../../00-Staff-Principal-Engineering-Rubric.md)
+
+### 1. Blast-Radius Isolation & Cell Architecture
+- Enforce **per-tenant cardinality limits** (max unique label combinations) at the ingestion gateway to prevent **cardinality bombs** from OOM-killing TSDB ingesters.
+
+### 2. Multi-Region Consistency, RPO/RTO & Failover
+- Dual-write metrics to 2 regional TSDB clusters (active-active ingestion) with **PromQL/federated query** fallback; **RPO ~seconds**, **RTO <5s**.
+
+### 3. Tail-Latency ($P_{99}$) & Hot-Key / Saturation Mitigation
+- Use **Gorilla XOR/Delta-of-Delta compression** in RAM + **downsampling/rollup tiers** (10s -> 1m -> 1h) so 30-day dashboard queries return in $<200	ext{ ms}$ at $P_{99}$.
+
+### 4. Zero-Downtime Migration & Evolution Playbook
+- Use `remote_write` teeing to send live metric streams to both legacy and new TSDB clusters; diff alert-rule evaluations for 7 days.
+
+### 5. FinOps & Cost-per-Request Governance
+- Drop unused high-cardinality labels at the collector and downsample metrics >7 days old, cutting TSDB RAM & disk spend by **80%**.

@@ -246,3 +246,19 @@ flowchart TD
   2. Messages are serialized and tagged with `@username`.
   3. Instructions are concatenated into the `injected_steer_context` list.
   4. The agent updates its checklist to reflect the combined requirements, asking for clarification only if explicit contradictions are detected.
+
+---
+
+## Staff / Principal (L6/L7) Follow-Up Questions & Deep-Dive Drills
+
+> These are the exact curveball follow-ups interviewers ask in the final 10–15 minutes to distinguish **L6/L7 Staff/Principal** candidates from L5.
+
+### Follow-Up 1: A human and an AI teammate edit the exact same paragraph simultaneously. How do you avoid cursor jumps and garbled text?
+- **Staff-Level Answer:** Represent the document as a **Yjs/Automerge CRDT** where the AI teammate is treated as a standard peer participant emitting atomic CRDT operations anchored to **stable character IDs** (not raw integer offsets).
+
+### Follow-Up 2: How do you prevent the AI from interrupting a user mid-sentence?
+- **Staff-Level Answer:** Use **cursor-proximity floor-control + typing-debounce** (wait 500–800ms after last human keystroke in that block) and render AI edits as **non-destructive inline ghost suggestions** until accepted.
+
+### Follow-Up 3: How do you scale 100k concurrent collaborative rooms?
+- **Staff-Level Answer:** Use **stateful room-actor routing** (consistent hashing by `doc_id`) with **snapshot compaction** every 500 CRDT ops and automatic hibernation to object storage.
+

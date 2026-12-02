@@ -2,7 +2,7 @@
 date: "2026-09-14"
 type: "system-design-master-index"
 status: "Active & Production-Grade"
-total_systems: 45
+total_systems: 46
 volumes: 3
 tags:
   - system-design
@@ -16,6 +16,8 @@ tags:
 # System Design Interview - Alex Xu (Complete 3-Volume Master Guide)
 
 > [!important] The Premier Staff/Principal System Design Curriculum
+> - **Hub & L6/L7 Rubric:** [`README.md`](README.md) · [`00-Staff-Principal-Engineering-Rubric.md`](00-Staff-Principal-Engineering-Rubric.md) (L5 vs L6/L7 calibration, $P_{99}$ math, cell architecture, multi-region, FinOps & migrations)
+>
 > This repository contains the complete, battle-tested 45-system curriculum across Volumes 1, 2, and 3. Every topic is packaged as an independent, modular **Chapter Hub** equipped with:
 > 1. 📐 **Architectural Blueprint RFC** (Hyperscale sizing, data models, sequence diagrams, failure recovery).
 > 2. 🎙️ **Interactive Interview Playbook** (45-minute live interview roleplay, sparring transcripts, trap cards, and L4/L5/L6 leveling).
@@ -89,7 +91,7 @@ flowchart LR
 
 ---
 
-## 📖 Volume 3: Frontier AI Platforms & Autonomous Agent Architectures (18 Systems)
+## 📖 Volume 3: Frontier AI Platforms & Autonomous Agent Architectures (19 Systems)
 
 > 🔗 **Volume 3 Dashboard**: [`Volume-3/README.md`](Volume-3/README.md)
 
@@ -113,6 +115,7 @@ flowchart LR
 | 16 | Low-Latency Full-Duplex Voice | Very Hard | [`16-Full-Duplex-Voice/`](Volume-3/16-Full-Duplex-Voice/README.md) | [`Blueprint`](Volume-3/16-Full-Duplex-Voice/01-Architectural-Blueprint.md) | [`Playbook`](Volume-3/16-Full-Duplex-Voice/02-Interactive-Interview-Playbook.md) | [`Explainability`](Volume-3/16-Full-Duplex-Voice/03-Deep-Explainability-Guide.md) | [`voice_agent_engine.py`](Volume-3/16-Full-Duplex-Voice/voice_agent_engine.py) |
 | 17 | LLM Gateway & Distributed KV-Cache | Very Hard | [`17-Distributed-KV-Cache/`](Volume-3/17-Distributed-KV-Cache/README.md) | [`Blueprint`](Volume-3/17-Distributed-KV-Cache/01-Architectural-Blueprint.md) | [`Playbook`](Volume-3/17-Distributed-KV-Cache/02-Interactive-Interview-Playbook.md) | [`Explainability`](Volume-3/17-Distributed-KV-Cache/03-Deep-Explainability-Guide.md) | [`kv_cache_gateway_engine.py`](Volume-3/17-Distributed-KV-Cache/kv_cache_gateway_engine.py) |
 | 18 | AI Agent Defense Mesh | Very Hard | [`18-Agent-Defense-Mesh/`](Volume-3/18-Agent-Defense-Mesh/README.md) | [`Blueprint`](Volume-3/18-Agent-Defense-Mesh/01-Architectural-Blueprint.md) | [`Playbook`](Volume-3/18-Agent-Defense-Mesh/02-Interactive-Interview-Playbook.md) | [`Explainability`](Volume-3/18-Agent-Defense-Mesh/03-Deep-Explainability-Guide.md) | [`agent_defense_mesh_engine.py`](Volume-3/18-Agent-Defense-Mesh/agent_defense_mesh_engine.py) |
+| 19 | Enterprise AI Marketplace | Very Hard | [`19-Enterprise-AI-Marketplace/`](Volume-3/19-Enterprise-AI-Marketplace/README.md) | [`Blueprint`](Volume-3/19-Enterprise-AI-Marketplace/01-Architectural-Blueprint.md) | [`Playbook`](Volume-3/19-Enterprise-AI-Marketplace/02-Interactive-Interview-Playbook.md) | [`Explainability`](Volume-3/19-Enterprise-AI-Marketplace/03-Deep-Explainability-Guide.md) | [`ai_marketplace_engine.py`](Volume-3/19-Enterprise-AI-Marketplace/ai_marketplace_engine.py) |
 
 ---
 

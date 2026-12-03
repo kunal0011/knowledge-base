@@ -16,6 +16,8 @@
 | **06** | [Data Pipelines, Mixed Precision & Checkpointing](06-Data-MixedPrecision-and-Checkpointing/01-Notes.md) | `DataLoader`/WebDataset vs Grain, `bf16`/`fp8`, Activation Checkpointing (`remat`) | [lab06_mixed_precision_checkpoint.py](06-Data-MixedPrecision-and-Checkpointing/lab06_mixed_precision_checkpoint.py) |
 | **07** | [Distributed Training (DDP, FSDP, TP, GSPMD)](07-Distributed-Training-FSDP-and-Sharding/01-Notes.md) | Collectives, ZeRO/FSDP, 3D Parallelism vs `jax.sharding.Mesh` & GSPMD | [lab07_distributed_sharding_math.py](07-Distributed-Training-FSDP-and-Sharding/lab07_distributed_sharding_math.py) |
 | **08** | [Production Serving, Quantization & Profiling](08-Production-Serving-Quantization-and-Ops/01-Notes.md) | INT8/INT4 Quantization, KV Cache, PagedAttention, `torch.export`, Orbax, Profiling | [lab08_production_quant_kv.py](08-Production-Serving-Quantization-and-Ops/lab08_production_quant_kv.py) |
+| **09** | [Official Docs Deep Dive: FlexAttention, `custom_op`, `associative_scan`, `shard_map`](09-Official-Docs-Advanced-APIs/01-Notes.md) | PyTorch 2.5+ `FlexAttention`, `torch.library.custom_op`, `nested`, `expandable_segments`, JAX `lax` & `shard_map` | [lab09_flex_scan_custom_op.py](09-Official-Docs-Advanced-APIs/lab09_flex_scan_custom_op.py) |
+| **10** | [Frontier Scaling Playbook & Canonical Systems Books](10-Frontier-Scaling-Playbook-and-Books/01-Notes.md) | *How to Scale Your Model* ($T_{\text{math}}$ vs $T_{\text{comms}}$), MFU, Ring Attention, MoE `AllToAll`, Book Guide | [lab10_scaling_comms_math.py](10-Frontier-Scaling-Playbook-and-Books/lab10_scaling_comms_math.py) |
 
 ---
 

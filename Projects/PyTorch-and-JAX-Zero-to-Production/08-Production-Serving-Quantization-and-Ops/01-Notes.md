@@ -66,7 +66,11 @@ flowchart LR
 ### Numerical 1: Concurrent Users Supported by Paged KV Cache
 An 80 GB H100 holds a 70B INT4 model ($\approx 38\text{ GB}$ weights), leaving **$40\text{ GB}$** for KV Cache.
 Suppose GQA ($n_{\text{kv}} = 8, d_{\text{head}} = 128, L = 80$, `bf16` = 2 bytes) uses:
-$$\text{KV per token} = 2 \times 80 \times 8 \times 128 \times 2 = 327{,}680\text{ bytes} = 320\text{ KiB/token}$$
+
+$$
+\text{KV per token} = 2 \times 80 \times 8 \times 128 \times 2 = 327{,}680\text{ bytes} = 320\text{ KiB/token}
+$$
+
 At average sequence length $T = 2048$ tokens: $\text{KV per request} = 2048 \times 320\text{ KiB} = 640\text{ MiB}$.
 Total concurrent requests $= \frac{40 \times 1024\text{ MiB}}{640\text{ MiB}} = \mathbf{64\text{ concurrent sequences}}$!
 

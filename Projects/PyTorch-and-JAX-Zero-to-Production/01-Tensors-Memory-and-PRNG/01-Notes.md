@@ -43,7 +43,11 @@ flowchart LR
 
 ### 2.2 Exact Stride Addressing Formula
 Given `storage_offset` $o$ and `stride` $(s_0, s_1, \dots, s_{k-1})$, element $A[i_0, \dots, i_{k-1}]$ lives at 1D index:
-$$\text{idx}(i_0, \dots, i_{k-1}) = o + \sum_{d=0}^{k-1} i_d \cdot s_d$$
+
+$$
+\text{idx}(i_0, \dots, i_{k-1}) = o + \sum_{d=0}^{k-1} i_d \cdot s_d
+$$
+
 - **C-Contiguous (Row-Major):** Last dimension moves by $1$ ($s_{k-1} = 1$), and $s_d = \prod_{m=d+1}^{k-1} D_m$.
 - **Channels-Last (`NHWC`) in Vision CNNs:** Tensor shape logically stays `(N, C, H, W)` in PyTorch APIs, *but* strides are reordered to `(H*W*C, 1, W*C, C)` (`x.to(memory_format=torch.channels_last)`), allowing cuDNN Tensor Cores to read all $C$ channels of a pixel contiguously!
 

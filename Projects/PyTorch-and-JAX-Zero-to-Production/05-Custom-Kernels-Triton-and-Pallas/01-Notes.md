@@ -30,7 +30,11 @@ flowchart TB
 
 ### 2.1 The Roofline Equation
 Attainable performance $\text{Perf}$ (FLOP/s) is capped by the minimum of compute ceiling and bandwidth ceiling:
-$$\text{Perf} = \min\Big(\text{Peak Compute},\;\; \text{Arithmetic Intensity} \times \text{Peak Bandwidth}\Big)$$
+
+$$
+\text{Perf} = \min\Big(\text{Peak Compute},\;\; \text{Arithmetic Intensity} \times \text{Peak Bandwidth}\Big)
+$$
+
 where $\text{Arithmetic Intensity (AI)} = \frac{\text{Total FLOPs}}{\text{Total HBM Bytes Transferred}}$.
 - **H100 SXM Ridge Point:** $\frac{989 \text{ TFLOP/s}}{3.35 \text{ TB/s}} \approx \mathbf{295\text{ FLOPs/byte}}$.
 - **Memory-Bound ($\text{AI} < 295$):** Vector add ($\text{AI} = 0.17$), RMSNorm ($\text{AI} \approx 1$), Softmax ($\text{AI} \approx 1.5$), LLM Decode GEMV ($B=1$, $\text{AI} \approx 1$). Speedup comes **only** from reducing HBM bytes (fusion, quantization, FlashAttention).
@@ -73,8 +77,15 @@ def rmsnorm_pallas_kernel(x_ref, w_ref, y_ref, eps=1e-6):
 
 ### 3.3 Online Softmax & FlashAttention Tiling
 Instead of writing the $T \times T$ score matrix $S = QK^T/\sqrt{d}$ to HBM, FlashAttention tiles $Q$ in outer/inner loops against blocks $(K_j, V_j)$ in SRAM, updating running max $m$, normalizer $d$, and output accumulator $O$:
-$$m_{\text{new}} = \max(m, \max(S_{ij})), \qquad \alpha = e^{m - m_{\text{new}}}, \qquad P_{ij} = e^{S_{ij} - m_{\text{new}}}$$
-$$d_{\text{new}} = \alpha d + \text{rowsum}(P_{ij}), \qquad O_{\text{new}} = \alpha O + P_{ij} V_j$$
+
+$$
+m_{\text{new}} = \max(m, \max(S_{ij})), \qquad \alpha = e^{m - m_{\text{new}}}, \qquad P_{ij} = e^{S_{ij} - m_{\text{new}}}
+$$
+
+$$
+d_{\text{new}} = \alpha d + \text{rowsum}(P_{ij}), \qquad O_{\text{new}} = \alpha O + P_{ij} V_j
+$$
+
 At the end of the $K, V$ loop, divide $O$ by $d_{\text{new}}$ once! Result: **$O(T)$ HBM memory** instead of $O(T^2)$, and $2\text{--}4\times$ faster wall-clock!
 
 ---

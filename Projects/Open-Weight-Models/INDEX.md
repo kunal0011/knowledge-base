@@ -11,20 +11,24 @@ Each domain is explored with dedicated architectural breakdowns, parameter varia
 ```
 Projects/Open-Weight-Models/
 ├── INDEX.md                 # Master Architecture, Sizing & Universal Execution Guide
+├── datasets/                # LLM Training Datasets (Pretraining, Mid-Training, SFT, DPO, Verifiable RL)
 ├── embedding.md             # Dense, Sparse & Multimodal Embeddings (Gemma, BGE, Nomic, GTE, Jina)
-├── text-to-text.md          # Generative LLMs & Reasoning Models (DeepSeek-R1, Llama 3.3, Qwen 2.5, Gemma 2, Mistral)
+├── text-to-text.md          # Generative LLMs & Reasoning Models (Qwen 3, Llama 4, DeepSeek-R1/V3, Gemma 3)
 ├── ocr.md                   # Vision-Language & Document OCR (olmOCR, MinerU, GOT-OCR 2.0, Surya, Qwen2.5-VL)
-├── agentic.md               # Function Calling, Tool Use & ReAct Agents (Qwen-Coder, Llama 3.3, Functionary, Command R)
-└── decision-api.md          # Non-Autoregressive Decision Models & Fast Routers (Laya, ModernBERT, RouteLLM)
+├── agentic.md               # Function Calling, MCP, Constrained Decoding & ReAct Agents
+├── decision-api.md          # Non-Autoregressive Decision Models & Fast Routers (Laya, ModernBERT, RouteLLM)
+└── local-tools-quickstart.md # Apple Silicon Local Tooling & Server Recipes
 ```
 
-| Module | Core Focus | Top Open Models | Primary Target |
+| Module | Core Focus | Top Open Models / Artifacts | Primary Target |
 | :--- | :--- | :--- | :--- |
-| [**`embedding.md`**](file:///Users/kunalkumar/Desktop/Knowledge-base/Projects/Open-Weight-Models/embedding.md) | Dense Vector Search, MRL, Multimodal Vector Spaces | `embeddinggemma-2`, `bge-m3`, `nomic-embed-v1.5`, `gte-Qwen2-7B` | Semantic Search, Vector DBs, Hybrid RAG |
-| [**`text-to-text.md`**](file:///Users/kunalkumar/Desktop/Knowledge-base/Projects/Open-Weight-Models/text-to-text.md) | Autoregressive LLMs & Test-Time Reasoning Chains | `DeepSeek-R1` (671B & Distills), `Llama-3.3-70B`, `Qwen-2.5-72B`, `Gemma-2` | Deep Reasoning, Chat, Analysis, Drafting |
-| [**`ocr.md`**](file:///Users/kunalkumar/Desktop/Knowledge-base/Projects/Open-Weight-Models/ocr.md) | Document Understanding, LaTeX Math & Table Extraction | `olmOCR 2`, `MinerU`, `GOT-OCR 2.0`, `Surya/Marker`, `Qwen2.5-VL` | PDF to Clean Markdown, Invoices, Paper Parsing |
-| [**`agentic.md`**](file:///Users/kunalkumar/Desktop/Knowledge-base/Projects/Open-Weight-Models/agentic.md) | Function Calling, Structured Output & ReAct Loops | `Qwen2.5-Coder-32B`, `Llama-3.3-70B`, `Functionary-v3.1`, `Command-R+` | Autonomous Coding Agents, Workflow Runners |
-| [**`decision-api.md`**](file:///Users/kunalkumar/Desktop/Knowledge-base/Projects/Open-Weight-Models/decision-api.md) | Non-Autoregressive "System 1" Fast Decision APIs | `convaiinnovations/laya`, `ModernBERT-large`, `RouteLLM`, `Prompt-Guard` | Sub-30ms Routing, Moderation, Zero-Hallucination Triage |
+| [**`datasets/`**](datasets/README.md) | Pretraining, SFT, DPO & Verifiable RL Corpora | `FineWeb-Edu`, `DCLM`, `Tulu-3`, `SmolTalk`, `OpenR1-Math`, `SWE-smith` | End-to-End LLM Training & Alignment |
+| [**`embedding.md`**](embedding.md) | Dense Vector Search, MRL, Multimodal Vector Spaces | `embeddinggemma-2`, `bge-m3`, `nomic-embed-v1.5`, `gte-Qwen2-7B` | Semantic Search, Vector DBs, Hybrid RAG |
+| [**`text-to-text.md`**](text-to-text.md) | Autoregressive LLMs, MoE & Test-Time Reasoning | `Qwen3-235B/32B`, `Llama-4-Scout/Maverick`, `DeepSeek-R1/V3`, `Gemma-3` | Deep Reasoning, Chat, Analysis, Drafting |
+| [**`ocr.md`**](ocr.md) | Document Understanding, LaTeX Math & Table Extraction | `olmOCR 2`, `MinerU`, `GOT-OCR 2.0`, `Surya/Marker`, `Qwen2.5-VL` | PDF to Clean Markdown, Invoices, Paper Parsing |
+| [**`agentic.md`**](agentic.md) | Function Calling, MCP, Structured Output & ReAct | `Qwen2.5-Coder-32B`, `Qwen3-32B`, `Llama-3.3-70B`, `Functionary-v3.1` | Autonomous Coding Agents, Workflow Runners |
+| [**`decision-api.md`**](decision-api.md) | Non-Autoregressive "System 1" Fast Decision APIs | `convaiinnovations/laya`, `ModernBERT-large`, `RouteLLM`, `Prompt-Guard` | Sub-30ms Routing, Moderation, Zero-Hallucination Triage |
+| [**`local-tools-quickstart.md`**](local-tools-quickstart.md) | Apple Silicon Local Engines & Tooling | `llama.cpp`, `MLX`, `Ollama`, `vLLM` | Zero-Cloud Local Inference & Prototyping |
 
 ---
 
@@ -32,17 +36,25 @@ Projects/Open-Weight-Models/
 
 Before launching any model, calculate exact RAM / VRAM requirements to prevent Out-Of-Memory (OOM) crashes:
 
-$$\text{Total Memory} = \text{Model Weights} + \text{KV Cache} + \text{Activation Overhead}$$
+$$
+\text{Total Memory} = \text{Model Weights (Total Params)} + \text{KV Cache} + \text{Activation Overhead}
+$$
+
+> **MoE Sizing Rule:** For Mixture-of-Experts models (e.g., `DeepSeek-V3`, `Qwen3-235B-A22B`, `Llama-4-Scout`), **VRAM capacity** scales with **Total Params** (every expert must sit in memory), while **compute/latency** scales with **Active Params**!
 
 ### 1. Model Weights by Precision
 * **16-bit (FP16 / BF16):** $\text{Params} \times 2.0\text{ bytes}$ (e.g., $7\text{B} \approx 14\text{ GB}$)
 * **8-bit (Q8_0 / FP8):** $\text{Params} \times 1.0\text{ bytes}$ (e.g., $70\text{B} \approx 70\text{ GB}$)
 * **4-bit (Q4_K_M / AWQ):** $\text{Params} \times 0.55\text{ to } 0.60\text{ bytes}$ (e.g., $70\text{B} \approx 42\text{ GB}$)
 
-### 2. KV Cache Memory (Crucial for Long Contexts)
+### 2. KV Cache Memory (GQA vs. DeepSeek MLA)
 For standard Grouped-Query Attention (GQA):
 
-$$\text{KV Cache (Bytes)} = 2 \times \text{Layers} \times \text{KV\_Heads} \times \text{Head\_Dim} \times \text{Context\_Tokens} \times \text{BytesPerPrecision} \times \text{Batch\_Size}$$
+$$
+\text{KV Cache (Bytes)} = 2 \times \text{Layers} \times \text{KV\_Heads} \times \text{Head\_Dim} \times \text{Context\_Tokens} \times \text{BytesPerPrecision} \times \text{Batch\_Size}
+$$
+
+For **Multi-Head Latent Attention (MLA)** (`DeepSeek-V3` / `R1`), the factor $2 \times \text{KV\_Heads} \times \text{Head\_Dim}$ shrinks to a single compressed latent vector $d_c + d_{\text{rope}} = 512 + 64 = 576$ scalars per layer (cutting KV RAM by **>93%**!).
 
 * *Example:* Llama 3.1 8B at 128k context consumes **~6.5 GB** just for the KV cache in FP16! Use **`Q8_0` KV cache quantization** (`-ctk q8_0 -ctv q8_0` in `llama.cpp`) to cut this in half.
 

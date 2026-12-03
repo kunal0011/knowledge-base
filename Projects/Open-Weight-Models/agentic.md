@@ -59,6 +59,11 @@ Autonomous AI agents require models that do more than generate coherent prose; t
 * **Grounded RAG with Citations:** When an agent queries external documents, Command R automatically correlates output assertions with specific citation spans in the retrieved chunks (`[1]`, `[2]`), making agent reasoning auditable and verifiable.
 * **Multi-Step Tool Chaining:** Designed specifically for iterative loops: Step 1 Call Tool $\to$ Step 2 Analyze Result $\to$ Step 3 Call Dependent Tool $\to$ Step 4 Synthesize Final Answer.
 
+### 5. Production Agent Guardrails: Constrained Decoding, MCP & Sandboxing
+1. **Constrained / Grammar-Guided Decoding (`XGrammar` / `Outlines` / `GBNF`):** Even the best 70B models occasionally emit trailing commas or invalid JSON keys. In `vLLM` / `SGLang` / `llama-server`, pass `response_format={"type": "json_schema", "json_schema": ...}` to mask invalid vocabulary logits at every decode step—guaranteeing **100% schema-valid JSON** with $< 1\text{ ms}$ overhead!
+2. **Model Context Protocol (MCP):** Standardizes how open-weight agents discover and invoke external tools, databases, and repositories over JSON-RPC (`stdio` / `SSE`), decoupling tool registries from model-specific prompt templates.
+3. **Sandboxed Code Execution:** Never `exec()` model-generated Python or Bash on the host! Route tool execution into ephemeral **Docker / gVisor / Firecracker (E2B)** containers with `--network=none`, read-only rootfs, and strict memory/CPU timeouts.
+
 ---
 
 ## 3. How to Run Open-Weight Agentic Models

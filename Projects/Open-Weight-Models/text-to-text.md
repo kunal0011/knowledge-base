@@ -8,8 +8,14 @@ Open-weight Large Language Models (LLMs) now rival proprietary frontier models a
 
 | Model Identifier | Developer | Architecture | Total Params | Active Params | Raw BF16 Size | GGUF Q4_K_M | Context Window | Key Strengths |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`DeepSeek-R1`** | DeepSeek | MoE (MLA + DeepSeekMoE) | 671B | 37B | ~670 GB (FP8) | ~390 GB | 128k | Frontier-level chain-of-thought reasoning, math & code |
-| **`DeepSeek-V3`** | DeepSeek | MoE (MLA + DeepSeekMoE) | 671B | 37B | ~670 GB (FP8) | ~390 GB | 128k | General reasoning, world knowledge, speed-to-compute ratio |
+| **`DeepSeek-R1` / `R1-0528`** | DeepSeek | MoE (MLA + DeepSeekMoE) | 671B | 37B | ~670 GB (FP8) | ~390 GB | 128k | Frontier-level chain-of-thought reasoning, math & code |
+| **`DeepSeek-V3` / `V3.1`** | DeepSeek | MoE (MLA + DeepSeekMoE) | 671B | 37B | ~670 GB (FP8) | ~390 GB | 128k | General reasoning, world knowledge, speed-to-compute ratio |
+| **`Qwen3-235B-A22B`** | Alibaba Cloud | MoE (Hybrid Thinking) | 235B | 22B | ~470 GB | ~135 GB | 128k | Hybrid `/think` & `/no_think` toggle; SOTA open-weight MoE |
+| **`Qwen3-32B` / `QwQ-32B`** | Alibaba Cloud | Dense Transformer (GQA) | 32.8B | 32.8B | ~65 GB | **~20.0 GB** | 128k | Flagship 32B reasoning & agentic tool-use model |
+| **`Llama-4-Maverick`** | Meta AI | MoE (128 Experts, Multimodal) | 400B | 17B | ~800 GB | ~230 GB | 1M | Native vision-text MoE; beats GPT-4o at 17B active cost |
+| **`Llama-4-Scout`** | Meta AI | MoE (16 Experts, iRoPE) | 109B | 17B | ~218 GB | ~64 GB | **10M** | Interleaved RoPE + NoPE for extreme 10M-token context |
+| **`Gemma-3-27B-it`** | Google DeepMind | Dense (5:1 Local:Global + Vision) | 27.4B | 27.4B | ~55 GB | **~16.8 GB** | 128k | Native multimodal, 128K context; fits 24GB–32GB GPUs/Macs |
+| **`Gemma-3-12B-it` / `4B-it`** | Google DeepMind | Dense (5:1 Local:Global + Vision) | 12B / 4B | 12B / 4B | ~24 / 8 GB | **~7.5 / 2.6 GB** | 128k | Compact multimodal 128K models for laptops & edge |
 | **`DeepSeek-R1-Distill-Qwen-32B`** | DeepSeek / Qwen | Dense Transformer | 32.5B | 32.5B | ~65 GB | **~19.8 GB** | 128k | Fits in 24GB-32GB Macs; crushes AIME & MATH benchmarks |
 | **`DeepSeek-R1-Distill-Qwen-14B`** | DeepSeek / Qwen | Dense Transformer | 14.7B | 14.7B | ~29.5 GB | **~9.1 GB** | 128k | High-density reasoning on single consumer GPU / Mac |
 | **`DeepSeek-R1-Distill-Qwen-7B`** | DeepSeek / Qwen | Dense Transformer | 7.6B | 7.6B | ~15.2 GB | **~4.7 GB** | 128k | Ultra-fast local reasoning engine (<5 GB RAM) |
@@ -143,3 +149,12 @@ vllm serve Qwen/Qwen2.5-72B-Instruct \
   --gpu-memory-utilization 0.92 \
   --enable-chunked-prefill
 ```
+
+### Method D: Quantization & Inference Acceleration Playbook
+| Format / Engine | Best Use Case | Trade-Offs |
+| :--- | :--- | :--- |
+| **`GGUF` (`Q4_K_M`, `Q5_K_M`, `IQ4_XS`)** | Apple Silicon Metal / CPU+GPU hybrid (`llama.cpp`, `Ollama`) | `Q4_K_M` keeps critical attention/output layers at 6-bit; near-lossless |
+| **`AWQ` / `GPTQ` (4-bit)** | High-throughput NVIDIA GPU serving (`vLLM`, `SGLang`) | Marlin kernel gives $3\times$ decode speedup over FP16 |
+| **`FP8` (E4M3)** | NVIDIA H100 / B200 Hopper/Blackwell Tensor Cores | $2\times$ throughput with virtually zero perplexity degradation |
+| **`SGLang` RadixAttention** | Multi-turn agents & shared system prompts | Reuses KV cache prefix trees automatically across requests |
+| **Speculative Decoding (`EAGLE-2/3`)** | Low-batch interactive latency | Draft head predicts 3–5 tokens verified in 1 parallel forward pass ($2\text{--}3\times$ speedup) |

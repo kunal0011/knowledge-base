@@ -172,21 +172,21 @@ class Solution {
 private:
     std::vector<std::string> result;
     std::string numStr;
-    long targetVal;
+    long long targetVal;
 
-    void backtrack(int idx, long prev, long currVal, std::string path) {
-        if (idx == numStr.size()) {
+    void backtrack(int idx, long long prev, long long currVal, const std::string& path) {
+        if (idx == static_cast<int>(numStr.size())) {
             if (currVal == targetVal) {
                 result.push_back(path);
             }
             return;
         }
 
-        for (int len = 1; idx + len <= numStr.size(); ++len) {
+        for (int len = 1; idx + len <= static_cast<int>(numStr.size()); ++len) {
             std::string part = numStr.substr(idx, len);
             if (part.size() > 1 && part[0] == '0') break;
 
-            long val = std::stol(part);
+            long long val = std::stoll(part);
 
             if (idx == 0) {
                 backtrack(idx + len, val, val, part);
@@ -200,7 +200,7 @@ private:
 
 public:
     std::vector<std::string> addOperators(std::string num, int target) {
-        numStr = num;
+        numStr = std::move(num);
         targetVal = target;
         backtrack(0, 0, 0, "");
         return result;

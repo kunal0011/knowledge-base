@@ -169,8 +169,9 @@ import java.util.Deque;
 
 class Solution {
     public int calculate(String s) {
-        int res = 0, num = 0, sign = 1;
-        Deque<Integer> stack = new ArrayDeque<>();
+        long res = 0, num = 0;
+        int sign = 1;
+        Deque<Long> stack = new ArrayDeque<>();
 
         for (int i = 0; i < s.length(); i++) {
             char ch = s.charAt(i);
@@ -182,7 +183,7 @@ class Solution {
                 sign = (ch == '+') ? 1 : -1;
             } else if (ch == '(') {
                 stack.push(res);
-                stack.push(sign);
+                stack.push((long) sign);
                 res = 0;
                 sign = 1;
             } else if (ch == ')') {
@@ -192,7 +193,7 @@ class Solution {
                 res += stack.pop();
             }
         }
-        return res + sign * num;
+        return (int) (res + sign * num);
     }
 }
 ```

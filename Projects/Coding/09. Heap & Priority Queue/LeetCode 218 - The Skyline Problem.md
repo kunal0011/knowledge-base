@@ -190,7 +190,7 @@ class Solution:
 
 ```cpp
 #include <vector>
-#include <queue>
+#include <set>
 #include <algorithm>
 
 class Solution {
@@ -198,6 +198,7 @@ public:
     std::vector<std::vector<int>> getSkyline(const std::vector<std::vector<int>>& buildings) {
         // Event format: (x, -height) for start, (x, height) for end
         std::vector<std::pair<int, int>> events;
+        events.reserve(buildings.size() * 2);
         for (const auto& b : buildings) {
             events.emplace_back(b[0], -b[2]); // Start
             events.emplace_back(b[1], b[2]);  // End
@@ -210,24 +211,9 @@ public:
         // 4. Same x, one start one end -> start first (-h < +h)
         std::sort(events.begin(), events.end());
 
-        // Max-heap storing (height, right_boundary)
-        std::priority_queue<std::pair<int, int>> max_heap;
-        std::vector<std::vector<int>> result;
-        int prev_max = 0;
-
-        for (const auto& [x, h] : events) {
-            if (h < 0) {
-                max_heap.emplace(-h, x); // Start event
-            }
-
-            // In C++, we can also use multiset or store (height, right_x) with lazy eviction
-            // Alternatively, multiset<int> heights:
-        }
-
-        // Standard Multiset implementation for O(N log N) without lazy deletion:
         std::vector<std::vector<int>> ans;
         std::multiset<int> live_heights = {0};
-        prev_max = 0;
+        int prev_max = 0;
 
         for (const auto& [x, h] : events) {
             if (h < 0) {

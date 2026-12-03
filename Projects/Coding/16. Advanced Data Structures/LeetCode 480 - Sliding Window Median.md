@@ -128,8 +128,43 @@ public:
 };
 ```
 
+#### Java (Two `TreeSet<Integer>` on Indices — $O(N \log k)$)
+```java
+class Solution {
+    public double[] medianSlidingWindow(int[] nums, int k) {
+        Comparator<Integer> cmp = (a, b) ->
+            nums[a] != nums[b] ? Integer.compare(nums[a], nums[b]) : Integer.compare(a, b);
+        TreeSet<Integer> left = new TreeSet<>(cmp.reversed()); // max-ordered lower half
+        TreeSet<Integer> right = new TreeSet<>(cmp);           // min-ordered upper half
+
+        Runnable rebalance = () -> {
+            while (left.size() > right.size() + 1) right.add(left.pollFirst());
+            while (left.size() < right.size()) left.add(right.pollFirst());
+        };
+
+        int n = nums.length;
+        double[] res = new double[n - k + 1];
+        for (int i = 0; i < n; i++) {
+            if (left.isEmpty() || nums[i] <= nums[left.first()]) left.add(i);
+            else right.add(i);
+            rebalance.run();
+
+            if (i >= k - 1) {
+                res[i - k + 1] = (k % 2 == 1)
+                    ? (double) nums[left.first()]
+                    : ((double) nums[left.first()] + nums[right.first()]) / 2.0;
+                int out = i - k + 1;
+                if (!left.remove(out)) right.remove(out);
+                rebalance.run();
+            }
+        }
+        return res;
+    }
+}
+```
+
 ---
 
 ### Complexity
-- **Time:** $O(N \log N)$ (Two Heaps) / $O(N \log k)$ (`std::multiset`).
+- **Time:** $O(N \log N)$ (Two Heaps) / $O(N \log k)$ (`std::multiset` / Java `TreeSet`).
 - **Space:** $O(N)$ / $O(k)$.

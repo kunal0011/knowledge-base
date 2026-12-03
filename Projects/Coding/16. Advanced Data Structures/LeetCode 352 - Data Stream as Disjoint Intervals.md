@@ -31,7 +31,7 @@ Given a data stream input of non-negative integers `a_1, a_2, ..., a_n`, summari
 
 ### Key Idea & Intuition
 
-When a new `val` arrives, there are 4 cases relative to its **immediate predecessor** (`floor` interval `[l1, r1]` with `l1 <= val`) and **immediate successor** (`ceiling` interval `[l2, r2]` with `l2 > val`):
+When a new `val` arrives, there are 5 cases relative to its **immediate predecessor** (`floor` interval `[l1, r1]` with `l1 <= val`) and **immediate successor** (`ceiling` interval `[l2, r2]` with `l2 > val`):
 1. Already inside `[l1, r1]` (`val <= r1`) → do nothing.
 2. Bridges both (`r1 + 1 == val` and `val + 1 == l2`) → merge into `[l1, r2]` and delete `l2`.
 3. Extends left (`r1 + 1 == val`) → update `r1 = val`.
@@ -95,8 +95,10 @@ class SummaryRanges:
 
     def addNum(self, val: int) -> None:
         i = bisect.bisect_left(self.intervals, [val, val])
+        if i < len(self.intervals) and self.intervals[i][0] == val:
+            return  # Already the exact start of intervals[i]
         if i > 0 and self.intervals[i - 1][1] >= val:
-            return
+            return  # Already covered by intervals[i - 1]
         merge_left = i > 0 and self.intervals[i - 1][1] + 1 == val
         merge_right = i < len(self.intervals) and val + 1 == self.intervals[i][0]
 
@@ -112,6 +114,44 @@ class SummaryRanges:
 
     def getIntervals(self) -> list[list[int]]:
         return self.intervals
+```
+
+#### C++ (`std::map` — Red-Black Tree)
+```cpp
+class SummaryRanges {
+    map<int, int> intervals; // start -> end
+public:
+    void addNum(int value) {
+        auto it = intervals.upper_bound(value);
+        if (it != intervals.begin()) {
+            auto prevIt = prev(it);
+            if (prevIt->second >= value) return; // Already covered
+            if (prevIt->second + 1 == value) {
+                if (it != intervals.end() && value + 1 == it->first) {
+                    prevIt->second = it->second;
+                    intervals.erase(it);
+                } else {
+                    prevIt->second = value;
+                }
+                return;
+            }
+        }
+        if (it != intervals.end() && value + 1 == it->first) {
+            int end = it->second;
+            intervals.erase(it);
+            intervals[value] = end;
+        } else {
+            intervals[value] = value;
+        }
+    }
+
+    vector<vector<int>> getIntervals() {
+        vector<vector<int>> res;
+        res.reserve(intervals.size());
+        for (const auto& [l, r] : intervals) res.push_back({l, r});
+        return res;
+    }
+};
 ```
 
 ---

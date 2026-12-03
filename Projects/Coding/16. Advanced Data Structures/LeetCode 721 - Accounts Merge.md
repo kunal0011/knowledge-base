@@ -81,6 +81,116 @@ class Solution:
         return [[accounts[root][0]] + sorted(emails) for root, emails in groups.items()]
 ```
 
+#### C++
+```cpp
+class Solution {
+    vector<int> parent, rnk;
+
+    int find(int x) {
+        while (parent[x] != x) {
+            parent[x] = parent[parent[x]];
+            x = parent[x];
+        }
+        return x;
+    }
+
+    void unite(int a, int b) {
+        int ra = find(a), rb = find(b);
+        if (ra == rb) return;
+        if (rnk[ra] < rnk[rb]) swap(ra, rb);
+        parent[rb] = ra;
+        if (rnk[ra] == rnk[rb]) rnk[ra]++;
+    }
+
+public:
+    vector<vector<string>> accountsMerge(vector<vector<string>>& accounts) {
+        int n = accounts.size();
+        parent.resize(n);
+        rnk.assign(n, 0);
+        iota(parent.begin(), parent.end(), 0);
+
+        unordered_map<string, int> emailToAcc;
+        for (int i = 0; i < n; ++i) {
+            for (int j = 1; j < (int)accounts[i].size(); ++j) {
+                auto [it, inserted] = emailToAcc.emplace(accounts[i][j], i);
+                if (!inserted) unite(i, it->second);
+            }
+        }
+
+        unordered_map<int, vector<string>> groups;
+        for (const auto& [email, id] : emailToAcc) {
+            groups[find(id)].push_back(email);
+        }
+
+        vector<vector<string>> res;
+        for (auto& [root, emails] : groups) {
+            sort(emails.begin(), emails.end());
+            vector<string> merged = {accounts[root][0]};
+            merged.insert(merged.end(), emails.begin(), emails.end());
+            res.push_back(move(merged));
+        }
+        return res;
+    }
+};
+```
+
+#### Java
+```java
+class Solution {
+    private int[] parent, rank;
+
+    private int find(int x) {
+        while (parent[x] != x) {
+            parent[x] = parent[parent[x]];
+            x = parent[x];
+        }
+        return x;
+    }
+
+    private void union(int a, int b) {
+        int ra = find(a), rb = find(b);
+        if (ra == rb) return;
+        if (rank[ra] < rank[rb]) { int t = ra; ra = rb; rb = t; }
+        parent[rb] = ra;
+        if (rank[ra] == rank[rb]) rank[ra]++;
+    }
+
+    public List<List<String>> accountsMerge(List<List<String>> accounts) {
+        int n = accounts.size();
+        parent = new int[n];
+        rank = new int[n];
+        for (int i = 0; i < n; i++) parent[i] = i;
+
+        Map<String, Integer> emailToAcc = new HashMap<>();
+        for (int i = 0; i < n; i++) {
+            List<String> acc = accounts.get(i);
+            for (int j = 1; j < acc.size(); j++) {
+                String email = acc.get(j);
+                Integer prev = emailToAcc.putIfAbsent(email, i);
+                if (prev != null) union(i, prev);
+            }
+        }
+
+        Map<Integer, List<String>> groups = new HashMap<>();
+        for (var entry : emailToAcc.entrySet()) {
+            groups.computeIfAbsent(find(entry.getValue()), k -> new ArrayList<>())
+                  .add(entry.getKey());
+        }
+
+        List<List<String>> res = new ArrayList<>();
+        for (var entry : groups.entrySet()) {
+            List<String> emails = entry.getValue();
+            Collections.sort(emails);
+            List<String> merged = new ArrayList<>();
+            merged.add(accounts.get(entry.getKey()).get(0));
+            merged.addAll(emails);
+            res.add(merged);
+        }
+        return res;
+    }
+}
+```
+
 ---
 
 ### Complexity

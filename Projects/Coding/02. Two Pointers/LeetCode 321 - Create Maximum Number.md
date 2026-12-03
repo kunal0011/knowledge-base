@@ -118,10 +118,12 @@ Final best array formed: [9, 8, 6, 5, 3]
 
 #### Example 1: Standard Cross-Array Merge
 - **Input:** `nums1 = [3, 4, 6, 5]`, `nums2 = [9, 1, 2, 5, 8, 3]`, `k = 5`
-- **Candidate Splits:**
-  - $i = 0$: $[] + [9, 5, 8, 3] \to$ invalid length 4
-  - $i = 1$: $[6] + [9, 2, 5, 8] \to [9, 6, 2, 5, 8]$
-  - $i = 2$: $[6, 5] + [9, 8, 3] \to [9, 8, 6, 5, 3]$ (Best)
+- **Candidate Splits ($i$ from `nums1`, $5 - i$ from `nums2`):**
+  - $i = 0$: `[]` + `[9, 2, 5, 8, 3]` $\to$ `[9, 2, 5, 8, 3]`
+  - $i = 1$: `[6]` + `[9, 5, 8, 3]` $\to$ `[9, 6, 5, 8, 3]`
+  - $i = 2$: `[6, 5]` + `[9, 8, 3]` $\to$ `[9, 8, 6, 5, 3]` *(Best)*
+  - $i = 3$: `[4, 6, 5]` + `[9, 8]` $\to$ `[9, 8, 4, 6, 5]`
+  - $i = 4$: `[3, 4, 6, 5]` + `[9]` $\to$ `[9, 3, 4, 6, 5]`
 - **Output:** `[9, 8, 6, 5, 3]`
 
 #### Example 2: Duplicate Lookahead Collision
@@ -208,7 +210,7 @@ public:
 private:
     std::vector<int> maxSubsequence(const std::vector<int>& nums, int count) {
         if (count == 0) return {};
-        int drop = nums.size() - count;
+        int drop = static_cast<int>(nums.size()) - count;
         std::vector<int> stack;
         for (int num : nums) {
             while (drop > 0 && !stack.empty() && stack.back() < num) {

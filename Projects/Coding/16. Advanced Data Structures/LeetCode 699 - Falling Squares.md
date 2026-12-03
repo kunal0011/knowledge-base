@@ -95,6 +95,131 @@ class Solution:
         return ans
 ```
 
+#### C++ (Coordinate Compression + Lazy Segment Tree)
+```cpp
+class Solution {
+    vector<int> tree, lazy;
+
+    void push(int node) {
+        if (lazy[node]) {
+            tree[2 * node] = lazy[2 * node] = lazy[node];
+            tree[2 * node + 1] = lazy[2 * node + 1] = lazy[node];
+            lazy[node] = 0;
+        }
+    }
+
+    int query(int node, int l, int r, int ql, int qr) {
+        if (ql <= l && r <= qr) return tree[node];
+        push(node);
+        int mid = l + (r - l) / 2, res = 0;
+        if (ql <= mid) res = max(res, query(2 * node, l, mid, ql, qr));
+        if (qr > mid) res = max(res, query(2 * node + 1, mid + 1, r, ql, qr));
+        return res;
+    }
+
+    void update(int node, int l, int r, int ql, int qr, int val) {
+        if (ql <= l && r <= qr) {
+            tree[node] = lazy[node] = val;
+            return;
+        }
+        push(node);
+        int mid = l + (r - l) / 2;
+        if (ql <= mid) update(2 * node, l, mid, ql, qr, val);
+        if (qr > mid) update(2 * node + 1, mid + 1, r, ql, qr, val);
+        tree[node] = max(tree[2 * node], tree[2 * node + 1]);
+    }
+
+public:
+    vector<int> fallingSquares(vector<vector<int>>& positions) {
+        vector<int> coords;
+        for (const auto& p : positions) {
+            coords.push_back(p[0]);
+            coords.push_back(p[0] + p[1]);
+        }
+        sort(coords.begin(), coords.end());
+        coords.erase(unique(coords.begin(), coords.end()), coords.end());
+
+        int n = (int)coords.size() - 1;
+        tree.assign(4 * n, 0);
+        lazy.assign(4 * n, 0);
+
+        vector<int> ans;
+        int globalMax = 0;
+        for (const auto& p : positions) {
+            int ql = (int)(lower_bound(coords.begin(), coords.end(), p[0]) - coords.begin());
+            int qr = (int)(lower_bound(coords.begin(), coords.end(), p[0] + p[1]) - coords.begin()) - 1;
+            int newH = query(1, 0, n - 1, ql, qr) + p[1];
+            update(1, 0, n - 1, ql, qr, newH);
+            globalMax = max(globalMax, newH);
+            ans.push_back(globalMax);
+        }
+        return ans;
+    }
+};
+```
+
+#### Java (Coordinate Compression + Lazy Segment Tree)
+```java
+class Solution {
+    private int[] tree, lazy;
+
+    private void push(int node) {
+        if (lazy[node] != 0) {
+            tree[2 * node] = lazy[2 * node] = lazy[node];
+            tree[2 * node + 1] = lazy[2 * node + 1] = lazy[node];
+            lazy[node] = 0;
+        }
+    }
+
+    private int query(int node, int l, int r, int ql, int qr) {
+        if (ql <= l && r <= qr) return tree[node];
+        push(node);
+        int mid = l + (r - l) / 2, res = 0;
+        if (ql <= mid) res = Math.max(res, query(2 * node, l, mid, ql, qr));
+        if (qr > mid) res = Math.max(res, query(2 * node + 1, mid + 1, r, ql, qr));
+        return res;
+    }
+
+    private void update(int node, int l, int r, int ql, int qr, int val) {
+        if (ql <= l && r <= qr) {
+            tree[node] = lazy[node] = val;
+            return;
+        }
+        push(node);
+        int mid = l + (r - l) / 2;
+        if (ql <= mid) update(2 * node, l, mid, ql, qr, val);
+        if (qr > mid) update(2 * node + 1, mid + 1, r, ql, qr, val);
+        tree[node] = Math.max(tree[2 * node], tree[2 * node + 1]);
+    }
+
+    public List<Integer> fallingSquares(int[][] positions) {
+        TreeSet<Integer> set = new TreeSet<>();
+        for (int[] p : positions) {
+            set.add(p[0]);
+            set.add(p[0] + p[1]);
+        }
+        Map<Integer, Integer> idx = new HashMap<>();
+        int m = 0;
+        for (int c : set) idx.put(c, m++);
+
+        int n = m - 1;
+        tree = new int[4 * n];
+        lazy = new int[4 * n];
+
+        List<Integer> ans = new ArrayList<>();
+        int globalMax = 0;
+        for (int[] p : positions) {
+            int ql = idx.get(p[0]), qr = idx.get(p[0] + p[1]) - 1;
+            int newH = query(1, 0, n - 1, ql, qr) + p[1];
+            update(1, 0, n - 1, ql, qr, newH);
+            globalMax = Math.max(globalMax, newH);
+            ans.add(globalMax);
+        }
+        return ans;
+    }
+}
+```
+
 ---
 
 ### Complexity & Traps

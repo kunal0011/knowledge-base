@@ -106,6 +106,137 @@ class RangeModule:
         self._update(self.root, 1, self.MAX_R, left, right - 1, False)
 ```
 
+#### C++ (Dynamic Lazy Segment Tree)
+```cpp
+class RangeModule {
+    struct Node {
+        Node *left = nullptr, *right = nullptr;
+        bool covered = false;
+        int lazy = -1; // -1: none, 0: false, 1: true
+        Node(bool c = false) : covered(c) {}
+    };
+
+    Node* root = new Node(false);
+    static constexpr int MAX_R = 1'000'000'000;
+
+    void push(Node* node) {
+        if (!node->left) node->left = new Node(node->covered);
+        if (!node->right) node->right = new Node(node->covered);
+        if (node->lazy != -1) {
+            bool val = (node->lazy == 1);
+            node->left->covered = val;
+            node->left->lazy = node->lazy;
+            node->right->covered = val;
+            node->right->lazy = node->lazy;
+            node->lazy = -1;
+        }
+    }
+
+    void update(Node* node, int l, int r, int ql, int qr, bool val) {
+        if (ql <= l && r <= qr) {
+            node->covered = val;
+            node->lazy = val ? 1 : 0;
+            return;
+        }
+        push(node);
+        int mid = l + (r - l) / 2;
+        if (ql <= mid) update(node->left, l, mid, ql, qr, val);
+        if (qr > mid) update(node->right, mid + 1, r, ql, qr, val);
+        node->covered = node->left->covered && node->right->covered;
+    }
+
+    bool query(Node* node, int l, int r, int ql, int qr) {
+        if (ql <= l && r <= qr) return node->covered;
+        if (node->lazy != -1) return node->lazy == 1;
+        if (!node->left && !node->right) return node->covered;
+        push(node);
+        int mid = l + (r - l) / 2;
+        bool res = true;
+        if (ql <= mid) res = res && query(node->left, l, mid, ql, qr);
+        if (qr > mid && res) res = res && query(node->right, mid + 1, r, ql, qr);
+        return res;
+    }
+
+public:
+    void addRange(int left, int right) {
+        update(root, 1, MAX_R, left, right - 1, true);
+    }
+
+    bool queryRange(int left, int right) {
+        return query(root, 1, MAX_R, left, right - 1);
+    }
+
+    void removeRange(int left, int right) {
+        update(root, 1, MAX_R, left, right - 1, false);
+    }
+};
+```
+
+#### Java (Dynamic Lazy Segment Tree)
+```java
+class RangeModule {
+    private static class Node {
+        Node left, right;
+        boolean covered;
+        int lazy = -1; // -1: none, 0: false, 1: true
+        Node(boolean covered) { this.covered = covered; }
+    }
+
+    private final Node root = new Node(false);
+    private static final int MAX_R = 1_000_000_000;
+
+    private void push(Node node) {
+        if (node.left == null) node.left = new Node(node.covered);
+        if (node.right == null) node.right = new Node(node.covered);
+        if (node.lazy != -1) {
+            boolean val = (node.lazy == 1);
+            node.left.covered = val;
+            node.left.lazy = node.lazy;
+            node.right.covered = val;
+            node.right.lazy = node.lazy;
+            node.lazy = -1;
+        }
+    }
+
+    private void update(Node node, int l, int r, int ql, int qr, boolean val) {
+        if (ql <= l && r <= qr) {
+            node.covered = val;
+            node.lazy = val ? 1 : 0;
+            return;
+        }
+        push(node);
+        int mid = l + (r - l) / 2;
+        if (ql <= mid) update(node.left, l, mid, ql, qr, val);
+        if (qr > mid) update(node.right, mid + 1, r, ql, qr, val);
+        node.covered = node.left.covered && node.right.covered;
+    }
+
+    private boolean query(Node node, int l, int r, int ql, int qr) {
+        if (ql <= l && r <= qr) return node.covered;
+        if (node.lazy != -1) return node.lazy == 1;
+        if (node.left == null && node.right == null) return node.covered;
+        push(node);
+        int mid = l + (r - l) / 2;
+        boolean res = true;
+        if (ql <= mid) res = res && query(node.left, l, mid, ql, qr);
+        if (qr > mid && res) res = res && query(node.right, mid + 1, r, ql, qr);
+        return res;
+    }
+
+    public void addRange(int left, int right) {
+        update(root, 1, MAX_R, left, right - 1, true);
+    }
+
+    public boolean queryRange(int left, int right) {
+        return query(root, 1, MAX_R, left, right - 1);
+    }
+
+    public void removeRange(int left, int right) {
+        update(root, 1, MAX_R, left, right - 1, false);
+    }
+}
+```
+
 ---
 
 ### Complexity

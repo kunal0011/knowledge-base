@@ -1,5 +1,5 @@
 ---
-date: "2026-11-27"
+date: "2026-12-03"
 type: master-index
 category: coding
 tags:
@@ -12,7 +12,7 @@ tags:
 
 # Master Index: LeetCode Patterns & Coding Solutions
 
-> Master catalog of all **391 LeetCode problem solutions** across **14 algorithmic patterns** with multi-language implementations in Python 3, C++, and Java.
+> Master catalog of all **399 LeetCode problem solutions** (**352 unique problems** — **51 Easy · 262 Medium · 86 Hard**) across **15 algorithmic chapters**, plus **45 language guides** and **5 advanced data structure deep-dives**, with multi-language implementations in Python 3, C++, and Java.
 
 ## Table of Contents
 
@@ -31,13 +31,14 @@ tags:
 - [13. Greedy (48 problems)](#13-greedy)
 - [14. Bit Manipulation (16 problems)](#14-bit-manipulation)
 - [15. Languages (45 technical guides)](#15-languages)
-- [16. Advanced Data Structures (5 guides + pattern guide)](16.%20Advanced%20Data%20Structures/pattern.md)
+- [16. Advanced Data Structures (5 guides + 8 problems)](#16-advanced-data-structures)
 
 ---
 
 ## 01. Arrays & Hashing (19 Problems) {#01-arrays-hashing}
 
-> Hash maps, frequency counters, prefix sums, matrix manipulation, and sorting tricks.
+> Hash maps, frequency counters, prefix sums, matrix manipulation, and sorting tricks.  
+> 👉 [**Read Pattern Guide**](01.%20Arrays%20%26%20Hashing/pattern.md)
 
 | LeetCode # | Problem Title | Difficulty | Target Companies | Solution Note |
 |:---:|:---|:---:|:---|:---|
@@ -65,7 +66,8 @@ tags:
 
 ## 02. Two Pointers (18 Problems) {#02-two-pointers}
 
-> Inward-converging pointers, fast/slow runners, sorted array transformations, and partition strategies.
+> Inward-converging pointers, fast/slow runners, sorted array transformations, and partition strategies.  
+> 👉 [**Read Pattern Guide**](02.%20Two%20Pointers/pattern.md)
 
 | LeetCode # | Problem Title | Difficulty | Target Companies | Solution Note |
 |:---:|:---|:---:|:---|:---|
@@ -92,7 +94,8 @@ tags:
 
 ## 03. Sliding Window (39 Problems) {#03-sliding-window}
 
-> Fixed and dynamic size windows, monotonic deques, substring frequencies, and constraint optimization.
+> Fixed and dynamic size windows, monotonic deques, substring frequencies, and constraint optimization.  
+> 👉 [**Read Pattern Guide**](03.%20Sliding%20Window/pattern.md)
 
 | LeetCode # | Problem Title | Difficulty | Target Companies | Solution Note |
 |:---:|:---|:---:|:---|:---|
@@ -140,7 +143,8 @@ tags:
 
 ## 04. Stack (24 Problems) {#04-stack}
 
-> Monotonic stacks, expression evaluators, parenthesis matching, and next greater element patterns.
+> Monotonic stacks, expression evaluators, parenthesis matching, and next greater element patterns.  
+> 👉 [**Read Pattern Guide**](04.%20Stack/pattern.md)
 
 | LeetCode # | Problem Title | Difficulty | Target Companies | Solution Note |
 |:---:|:---|:---:|:---|:---|
@@ -173,7 +177,8 @@ tags:
 
 ## 05. Queue (13 Problems) {#05-queue}
 
-> FIFO scheduling, circular queues, rate limiting hit counters, and shortest subarray monotonic queues.
+> FIFO scheduling, circular queues, rate limiting hit counters, and shortest subarray monotonic queues.  
+> 👉 [**Read Pattern Guide**](05.%20Queue/pattern.md)
 
 | LeetCode # | Problem Title | Difficulty | Target Companies | Solution Note |
 |:---:|:---|:---:|:---|:---|
@@ -195,7 +200,8 @@ tags:
 
 ## 06. Binary Search (17 Problems) {#06-binary-search}
 
-> Search space reduction, monotonic predicate functions, rotated arrays, and boundary detection.
+> Search space reduction, monotonic predicate functions, rotated arrays, and boundary detection.  
+> 👉 [**Read Pattern Guide**](06.%20Binary%20Search/pattern.md)
 
 | LeetCode # | Problem Title | Difficulty | Target Companies | Solution Note |
 |:---:|:---|:---:|:---|:---|
@@ -221,7 +227,8 @@ tags:
 
 ## 07. Linked List (15 Problems) {#07-linked-list}
 
-> In-place reversal, Floyd cycle detection, fast & slow pointers, dummy heads, and merge/cache techniques.
+> In-place reversal, Floyd cycle detection, fast & slow pointers, dummy heads, and merge/cache techniques.  
+> 👉 [**Read Pattern Guide**](07.%20Linked%20List/pattern.md)
 
 | LeetCode # | Problem Title | Difficulty | Target Companies | Solution Note |
 |:---:|:---|:---:|:---|:---|
@@ -245,7 +252,8 @@ tags:
 
 ## 08. Trees (26 Problems) {#08-trees}
 
-> DFS/BFS traversals, lowest common ancestor, path sum validation, tree transformations, and BST/Trie properties.
+> DFS/BFS traversals, lowest common ancestor, path sum validation, tree transformations, and BST/Trie properties.  
+> 👉 [**Read Pattern Guide**](08.%20Trees/pattern.md)
 
 | LeetCode # | Problem Title | Difficulty | Target Companies | Solution Note |
 |:---:|:---|:---:|:---|:---|
@@ -280,7 +288,8 @@ tags:
 
 ## 09. Heap & Priority Queue (22 Problems) {#09-heap-priority-queue}
 
-> Top-K elements, streaming medians, interval scheduling, and greedy priority queues.
+> Top-K elements, streaming medians, interval scheduling, and greedy priority queues.  
+> 👉 [**Read Pattern Guide**](09.%20Heap%20%26%20Priority%20Queue/pattern.md)
 
 | LeetCode # | Problem Title | Difficulty | Target Companies | Solution Note |
 |:---:|:---|:---:|:---|:---|
@@ -311,7 +320,8 @@ tags:
 
 ## 10. Backtracking (37 Problems) {#10-backtracking}
 
-> State space tree search, permutations, combinations, subset generation, pruning, and constraint satisfaction.
+> State space tree search, permutations, combinations, subset generation, pruning, and constraint satisfaction.  
+> 👉 [**Read Pattern Guide**](10.%20Backtracking/pattern.md)
 
 | LeetCode # | Problem Title | Difficulty | Target Companies | Solution Note |
 |:---:|:---|:---:|:---|:---|
@@ -357,7 +367,8 @@ tags:
 
 ## 11. Graphs (25 Problems) {#11-graphs}
 
-> BFS shortest paths, DFS connectivity, topological sort, Dijkstra, union-find, and bipartite graphs.
+> BFS shortest paths, DFS connectivity, topological sort, Dijkstra, union-find, and bipartite graphs.  
+> 👉 [**Read Pattern Guide**](11.%20Graphs/pattern.md)
 
 | LeetCode # | Problem Title | Difficulty | Target Companies | Solution Note |
 |:---:|:---|:---:|:---|:---|
@@ -391,7 +402,8 @@ tags:
 
 ## 12. Dynamic Programming (72 Problems) {#12-dynamic-programming}
 
-> 1D/2D memoization, knapsack variants, longest common subsequences, interval DP, and state compression.
+> 1D/2D memoization, knapsack variants, longest common subsequences, interval DP, and state compression.  
+> 👉 [**Read Pattern Guide**](12.%20Dynamic%20Programming/pattern.md)
 
 | LeetCode # | Problem Title | Difficulty | Target Companies | Solution Note |
 |:---:|:---|:---:|:---|:---|
@@ -472,7 +484,8 @@ tags:
 
 ## 13. Greedy (48 Problems) {#13-greedy}
 
-> Locally optimal choice paradigms, interval scheduling, jump games, and exchange arguments.
+> Locally optimal choice paradigms, interval scheduling, jump games, and exchange arguments.  
+> 👉 [**Read Pattern Guide**](13.%20Greedy/pattern.md)
 
 | LeetCode # | Problem Title | Difficulty | Target Companies | Solution Note |
 |:---:|:---|:---:|:---|:---|
@@ -529,7 +542,8 @@ tags:
 
 ## 14. Bit Manipulation (16 Problems) {#14-bit-manipulation}
 
-> Bitwise XOR/AND/OR tricks, bitmasks, 2's complement properties, and subset bitmasking.
+> Bitwise XOR/AND/OR tricks, bitmasks, 2's complement properties, and subset bitmasking.  
+> 👉 [**Read Pattern Guide**](14.%20Bit%20Manipulation/pattern.md)
 
 | LeetCode # | Problem Title | Difficulty | Target Companies | Solution Note |
 |:---:|:---|:---:|:---|:---|
@@ -552,7 +566,7 @@ tags:
 
 ---
 
-## 15. Languages (45 Technical Guides: 30 Canonical Concepts + 15 Interview Cheatsheets)
+## 15. Languages (45 Technical Guides: 30 Canonical Concepts + 15 Interview Cheatsheets) {#15-languages}
 
 > Comprehensive, textbook-grade technical reference guides for Python, Java, and C++ based on canonical literature (*Fluent Python*, *Learning Python*, *Effective Java*, *OCP Java SE*, *Bjarne Stroustrup*, and *Effective Modern C++*).  
 > 👉 [**Read Master Overview & Comparative Reference**](15.%20Languages/README.md)
@@ -610,6 +624,36 @@ tags:
 | **Python** | [Read](15.%20Languages/Python/01.%20Runtime%20Internals%20&%20Memory%20Model.md) | [Read](15.%20Languages/Python/02.%20Built-in%20Data%20Structures%20&%20Collections.md) | [Read](15.%20Languages/Python/03.%20Interview%20Gotchas%20&%20Common%20Pitfalls.md) | [Read](15.%20Languages/Python/04.%20High-Performance%20Tricks%20&%20Idioms.md) | [Read](15.%20Languages/Python/05.%20LeetCode%20Coding%20Cheatsheet%20&%20Templates.md) |
 | **Java** | [Read](15.%20Languages/Java/01.%20JVM%20Architecture%20&%20Memory%20Management.md) | [Read](15.%20Languages/Java/02.%20Java%20Collections%20Framework%20Deep-Dive.md) | [Read](15.%20Languages/Java/03.%20Interview%20Gotchas%20&%20Common%20Pitfalls.md) | [Read](15.%20Languages/Java/04.%20High-Performance%20Tricks%20&%20Idioms.md) | [Read](15.%20Languages/Java/05.%20LeetCode%20Coding%20Cheatsheet%20&%20Templates.md) |
 | **C++** | [Read](15.%20Languages/C++/01.%20Memory%20Layout,%20RAII%20&%20Modern%20Semantics.md) | [Read](15.%20Languages/C++/02.%20STL%20Containers%20&%20Under-the-Hood.md) | [Read](15.%20Languages/C++/03.%20Interview%20Gotchas%20&%20Common%20Pitfalls.md) | [Read](15.%20Languages/C++/04.%20High-Performance%20Tricks%20&%20STL%20Idioms.md) | [Read](15.%20Languages/C++/05.%20LeetCode%20Coding%20Cheatsheet%20&%20Templates.md) |
+
+---
+
+## 16. Advanced Data Structures (5 Guides + 8 Problems) {#16-advanced-data-structures}
+
+> Dynamic range queries, lazy propagation, self-balancing BSTs, suffix arrays & Kasai's LCP, static $O(1)$ RMQ, and advanced Disjoint Set Union.  
+> 👉 [**Read Chapter 16 Pattern Guide**](16.%20Advanced%20Data%20Structures/pattern.md)
+
+### 📘 Concept Deep-Dive Guides (5 Guides)
+
+| # | Data Structure Guide | Core Capabilities & Complexity | Link |
+|:---:|:---|:---|:---:|
+| **01** | Fenwick Tree (Binary Indexed Tree) | $O(\log N)$ point update & prefix sums, coordinate compression, inversion counting. | [Read Guide](16.%20Advanced%20Data%20Structures/01.%20Fenwick%20Tree%20%28Binary%20Indexed%20Tree%29.md) |
+| **02** | Segment Tree & Lazy Propagation | $O(\log N)$ range updates (`add`/`assign`) & arbitrary monoid queries; iterative & dynamic trees. | [Read Guide](16.%20Advanced%20Data%20Structures/02.%20Segment%20Tree%20%26%20Lazy%20Propagation.md) |
+| **03** | Self-Balancing BSTs (Red-Black Tree & AVL) | Rotations, invariants, `floor`/`ceiling`, `TreeMap`, `std::set`, order-statistic queries. | [Read Guide](16.%20Advanced%20Data%20Structures/03.%20Self-Balancing%20BSTs%20%28Red-Black%20Tree%20%26%20AVL%29.md) |
+| **04** | Suffix Array, LCP & Suffix Tree | Prefix doubling, Kasai's $O(N)$ LCP, distinct substrings, Ukkonen's Suffix Tree concepts. | [Read Guide](16.%20Advanced%20Data%20Structures/04.%20Suffix%20Array%2C%20LCP%20%26%20Suffix%20Tree.md) |
+| **05** | Sparse Table & Advanced Union-Find (DSU) | $O(1)$ static RMQ, weighted/potential DSU, and rollback DSU for offline connectivity. | [Read Guide](16.%20Advanced%20Data%20Structures/05.%20Sparse%20Table%20%26%20Advanced%20Union-Find%20%28DSU%29.md) |
+
+### 🧩 Solved Problems (8 Problems)
+
+| LeetCode # | Problem Title | Difficulty | Target Companies | Solution Note |
+|:---:|:---|:---:|:---|:---|
+| **LC 307** | Range Sum Query - Mutable | `Medium` | `Google, Amazon, Meta, Bloomberg` | [LeetCode 307 - Range Sum Query - Mutable](16.%20Advanced%20Data%20Structures/LeetCode%20307%20-%20Range%20Sum%20Query%20-%20Mutable.md) |
+| **LC 315** | Count of Smaller Numbers After Self | `Hard` | `Google, Amazon, Meta, Bloomberg` | [LeetCode 315 - Count of Smaller Numbers After Self](16.%20Advanced%20Data%20Structures/LeetCode%20315%20-%20Count%20of%20Smaller%20Numbers%20After%20Self.md) |
+| **LC 352** | Data Stream as Disjoint Intervals | `Hard` | `Google, Meta, Amazon, LinkedIn` | [LeetCode 352 - Data Stream as Disjoint Intervals](16.%20Advanced%20Data%20Structures/LeetCode%20352%20-%20Data%20Stream%20as%20Disjoint%20Intervals.md) |
+| **LC 480** | Sliding Window Median | `Hard` | `Google, Meta, Amazon, Bloomberg` | [LeetCode 480 - Sliding Window Median](16.%20Advanced%20Data%20Structures/LeetCode%20480%20-%20Sliding%20Window%20Median.md) |
+| **LC 699** | Falling Squares | `Hard` | `Google, Uber, Square` | [LeetCode 699 - Falling Squares](16.%20Advanced%20Data%20Structures/LeetCode%20699%20-%20Falling%20Squares.md) |
+| **LC 715** | Range Module | `Hard` | `Google, Meta, Bloomberg` | [LeetCode 715 - Range Module](16.%20Advanced%20Data%20Structures/LeetCode%20715%20-%20Range%20Module.md) |
+| **LC 721** | Accounts Merge | `Medium` | `Meta, Google, Amazon, Microsoft` | [LeetCode 721 - Accounts Merge](16.%20Advanced%20Data%20Structures/LeetCode%20721%20-%20Accounts%20Merge.md) |
+| **LC 1044** | Longest Duplicate Substring | `Hard` | `Amazon, Google, Meta` | [LeetCode 1044 - Longest Duplicate Substring](16.%20Advanced%20Data%20Structures/LeetCode%201044%20-%20Longest%20Duplicate%20Substring.md) |
 
 ---
 

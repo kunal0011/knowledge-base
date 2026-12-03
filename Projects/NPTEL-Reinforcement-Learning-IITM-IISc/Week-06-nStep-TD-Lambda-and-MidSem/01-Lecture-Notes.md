@@ -31,9 +31,17 @@ TD(0) [1-step] ◄──── n-Step TD (n = 2, 4, 8...) ────► Monte 
 
 ### 3.1 The Forward View ($\lambda$-Return)
 For $\lambda \in [0, 1)$, define the $\lambda$-return $G_t^\lambda$:
-$$G_t^\lambda \triangleq (1 - \lambda) \sum_{n=1}^{\infty} \lambda^{n-1} G_{t:t+n}$$
+
+$$
+G_t^\lambda \triangleq (1 - \lambda) \sum_{n=1}^{\infty} \lambda^{n-1} G_{t:t+n}
+$$
+
 For an episodic task terminating at step $T$, all $n \ge T - t$ equal the full MC return $G_t$, so the geometric tail sums to $\lambda^{T - t - 1}$:
-$$G_t^\lambda = (1 - \lambda) \sum_{n=1}^{T-t-1} \lambda^{n-1} G_{t:t+n} + \lambda^{T-t-1} G_t$$
+
+$$
+G_t^\lambda = (1 - \lambda) \sum_{n=1}^{T-t-1} \lambda^{n-1} G_{t:t+n} + \lambda^{T-t-1} G_t
+$$
+
 - $\lambda = 0 \implies G_t^0 = G_{t:t+1}$ (**TD(0)**).
 - $\lambda = 1 \implies G_t^1 = G_t$ (**Monte Carlo**).
 
@@ -44,7 +52,10 @@ The forward view is **acausal** (it looks into the future $t+1, t+2, \dots, T$).
 - **Dutch Trace (True Online $TD(\lambda)$, van Seijen & Sutton 2014):** Achieves exact equivalence to the truncated $\lambda$-return *at every single online step*!
 
 At every step $t$, broadcast the 1-step TD error $\delta_t = R_{t+1} + \gamma V(S_{t+1}) - V(S_t)$ to **all** states:
-$$V(s) \leftarrow V(s) + \alpha \, \delta_t \, E_t(s) \qquad \forall s \in \mathcal{S}$$
+
+$$
+V(s) \leftarrow V(s) + \alpha \, \delta_t \, E_t(s) \qquad \forall s \in \mathcal{S}
+$$
 
 ---
 
@@ -60,6 +71,16 @@ Episode of length $T = 2$: $s_0 \xrightarrow{r_1 = 2} s_1 \xrightarrow{r_2 = 6} 
 State $s_0$ is visited at $t = 0, s_1$ at $t = 1, s_0$ at $t = 2$, with $\gamma = 0.8, \lambda = 0.5$ ($\gamma\lambda = 0.4$):
 - **Accumulating:** $E_0(s_0) = 1.0 \to E_1(s_0) = 0.4 \to E_2(s_0) = 0.4(0.4) + 1 = \mathbf{1.16}$.
 - **Replacing:** $E_0(s_0) = 1.0 \to E_1(s_0) = 0.4 \to E_2(s_0) = \mathbf{1.00}$.
+
+---
+
+### Numerical 3: 2-Step TD Target ($n=2$)
+
+Along trajectory $S_0 \xrightarrow{r_1=2} S_1 \xrightarrow{r_2=4} S_2$, we have $\gamma = 0.5$, $V(S_0) = 1.0, V(S_1) = 3.0, V(S_2) = 8.0$, and $\alpha = 0.5$. Compute the 2-step return $G_{0:2}$ and updated $V(S_0)$.
+
+**Solution:**
+1. $G_{0:2} = r_1 + \gamma r_2 + \gamma^2 V(S_2) = 2 + 0.5(4) + (0.5)^2(8.0) = 2 + 2 + 2 = \mathbf{6.0}$.
+2. Update: $V(S_0) \leftarrow 1.0 + 0.5(6.0 - 1.0) = 1.0 + 2.5 = \mathbf{3.5}$.
 
 ---
 

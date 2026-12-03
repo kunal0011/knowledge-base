@@ -40,6 +40,8 @@ If the best linear approximation error is $\min_{\mathbf{w}} \sqrt{\overline{\te
 <details>
 <summary>Reveal Detailed Solution</summary>
 
-$$\sqrt{1 - 0.6^2} = \sqrt{0.64} = 0.8 \implies \frac{2.0}{0.8} = \mathbf{2.5}$$
+$$
+\sqrt{1 - 0.6^2} = \sqrt{0.64} = 0.8 \implies \frac{2.0}{0.8} = \mathbf{2.5}
+$$
 
 </details>

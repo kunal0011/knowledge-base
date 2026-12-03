@@ -36,26 +36,49 @@ A norm $\|\cdot\| : V \to \mathbb{R}_{\ge 0}$ measures "length" (satisfying non-
 ### 3.1 Derivation of Ordinary Least Squares (OLS) via Both Calculus & Geometry
 **Goal:** Minimize $J(\mathbf{x}) = \frac{1}{2}\|A\mathbf{x} - \mathbf{b}\|_2^2$.
 Expand the quadratic:
-$$J(\mathbf{x}) = \frac{1}{2}(A\mathbf{x} - \mathbf{b})^T(A\mathbf{x} - \mathbf{b}) = \frac{1}{2}\mathbf{x}^T A^T A \mathbf{x} - \mathbf{b}^T A \mathbf{x} + \frac{1}{2}\mathbf{b}^T \mathbf{b}$$
+
+$$
+J(\mathbf{x}) = \frac{1}{2}(A\mathbf{x} - \mathbf{b})^T(A\mathbf{x} - \mathbf{b}) = \frac{1}{2}\mathbf{x}^T A^T A \mathbf{x} - \mathbf{b}^T A \mathbf{x} + \frac{1}{2}\mathbf{b}^T \mathbf{b}
+$$
+
 Take the gradient with respect to $\mathbf{x}$ (using $\nabla_{\mathbf{x}}(\mathbf{x}^T S \mathbf{x}) = 2 S \mathbf{x}$ for symmetric $S = A^T A$, and $\nabla_{\mathbf{x}}(\mathbf{c}^T \mathbf{x}) = \mathbf{c}$):
-$$\nabla_{\mathbf{x}} J(\mathbf{x}) = A^T A \mathbf{x} - A^T \mathbf{b} = \mathbf{0} \implies A^T A \hat{\mathbf{x}} = A^T \mathbf{b}$$
+
+$$
+\nabla_{\mathbf{x}} J(\mathbf{x}) = A^T A \mathbf{x} - A^T \mathbf{b} = \mathbf{0} \implies A^T A \hat{\mathbf{x}} = A^T \mathbf{b}
+$$
+
 **When is $A^T A$ invertible?**
 Let's prove: **$A^T A$ is invertible $\iff A$ has full column rank ($\mathcal{N}(A) = \{\mathbf{0}\}$).**
 - ($\Rightarrow$) Suppose $A\mathbf{x} = \mathbf{0}$. Then $A^T A \mathbf{x} = \mathbf{0}$. If $A^T A$ is invertible, $\mathbf{x} = \mathbf{0}$.
 - ($\Leftarrow$) Suppose $A^T A \mathbf{x} = \mathbf{0}$. Multiply on the left by $\mathbf{x}^T$:
-  $$\mathbf{x}^T A^T A \mathbf{x} = \|A\mathbf{x}\|_2^2 = 0 \implies A\mathbf{x} = \mathbf{0}$$
+
+$$
+\mathbf{x}^T A^T A \mathbf{x} = \|A\mathbf{x}\|_2^2 = 0 \implies A\mathbf{x} = \mathbf{0}
+$$
+
   Since $\mathcal{N}(A) = \{\mathbf{0}\}$, we must have $\mathbf{x} = \mathbf{0}$, so $\mathcal{N}(A^T A) = \{\mathbf{0}\}$ and $A^T A \in \mathbb{R}^{n \times n}$ is invertible!
 Thus, when $A$ has full column rank:
-$$\hat{\mathbf{x}} = (A^T A)^{-1} A^T \mathbf{b}, \qquad \hat{\mathbf{b}} = A\hat{\mathbf{x}} = \underbrace{A(A^T A)^{-1} A^T}_{P} \mathbf{b}$$
+
+$$
+\hat{\mathbf{x}} = (A^T A)^{-1} A^T \mathbf{b}, \qquad \hat{\mathbf{b}} = A\hat{\mathbf{x}} = \underbrace{A(A^T A)^{-1} A^T}_{P} \mathbf{b}
+$$
 
 ### 3.2 Ridge Regression ($L_2$-Regularized OLS)
 When $A$ is rank-deficient or ill-conditioned, $(A^T A)^{-1}$ does not exist or blows up noise. Adding $\frac{\lambda}{2}\|\mathbf{x}\|_2^2$ ($\lambda > 0$):
-$$\nabla_{\mathbf{x}}\left(\frac{1}{2}\|A\mathbf{x} - \mathbf{b}\|_2^2 + \frac{\lambda}{2}\|\mathbf{x}\|_2^2\right) = (A^T A + \lambda I)\mathbf{x} - A^T \mathbf{b} = \mathbf{0} \implies \hat{\mathbf{x}}_{\text{ridge}} = (A^T A + \lambda I)^{-1} A^T \mathbf{b}$$
+
+$$
+\nabla_{\mathbf{x}}\left(\frac{1}{2}\|A\mathbf{x} - \mathbf{b}\|_2^2 + \frac{\lambda}{2}\|\mathbf{x}\|_2^2\right) = (A^T A + \lambda I)\mathbf{x} - A^T \mathbf{b} = \mathbf{0} \implies \hat{\mathbf{x}}_{\text{ridge}} = (A^T A + \lambda I)^{-1} A^T \mathbf{b}
+$$
+
 Since $A^T A \succeq 0$ and $\lambda I \succ 0$, $(A^T A + \lambda I)$ has eigenvalues $\ge \lambda > 0$ and is **always** strictly positive definite and invertible!
 
 ### 3.3 Gram-Schmidt Orthonormalization & QR Factorization
 Given linearly independent columns $\mathbf{a}_1, \dots, \mathbf{a}_n$, **Gram-Schmidt** constructs orthonormal vectors $\mathbf{q}_1, \dots, \mathbf{q}_n$ by iteratively subtracting projections onto previous $\mathbf{q}_j$:
-$$\mathbf{u}_k = \mathbf{a}_k - \sum_{j=1}^{k-1} (\mathbf{q}_j^T \mathbf{a}_k)\mathbf{q}_j, \qquad \mathbf{q}_k = \frac{\mathbf{u}_k}{\|\mathbf{u}_k\|_2}$$
+
+$$
+\mathbf{u}_k = \mathbf{a}_k - \sum_{j=1}^{k-1} (\mathbf{q}_j^T \mathbf{a}_k)\mathbf{q}_j, \qquad \mathbf{q}_k = \frac{\mathbf{u}_k}{\|\mathbf{u}_k\|_2}
+$$
+
 In matrix form, $A = Q R$ where $Q^T Q = I$ and $R$ is upper triangular ($R_{jk} = \mathbf{q}_j^T \mathbf{a}_k$). Plugging $A = QR$ into the Normal Equations gives $R^T Q^T Q R \hat{\mathbf{x}} = R^T Q^T \mathbf{b} \implies R\hat{\mathbf{x}} = Q^T \mathbf{b}$, avoiding squaring the condition number $\kappa(A^T A) = \kappa(A)^2$!
 
 ---
@@ -84,10 +107,41 @@ Project $\mathbf{b} = [1, 2, 3]^T$ onto the line spanned by $\mathbf{a} = [1, 1,
 Fit $y = c + m t$ to $(t, y) \in \{(0, 1), (1, 2), (2, 2)\}$.
 
 **Solution:**
-$$A = \begin{bmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{bmatrix}, \quad \mathbf{b} = \begin{bmatrix} 1 \\ 2 \\ 2 \end{bmatrix} \implies A^T A = \begin{bmatrix} 3 & 3 \\ 3 & 5 \end{bmatrix}, \quad A^T \mathbf{b} = \begin{bmatrix} 5 \\ 6 \end{bmatrix}$$
+
+$$
+A = \begin{bmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{bmatrix}, \quad \mathbf{b} = \begin{bmatrix} 1 \\ 2 \\ 2 \end{bmatrix} \implies A^T A = \begin{bmatrix} 3 & 3 \\ 3 & 5 \end{bmatrix}, \quad A^T \mathbf{b} = \begin{bmatrix} 5 \\ 6 \end{bmatrix}
+$$
+
 Invert $A^T A$ ($\det = 15 - 9 = 6$):
-$$\hat{\mathbf{x}} = \frac{1}{6}\begin{bmatrix} 5 & -3 \\ -3 & 3 \end{bmatrix}\begin{bmatrix} 5 \\ 6 \end{bmatrix} = \frac{1}{6}\begin{bmatrix} 25 - 18 \\ -15 + 18 \end{bmatrix} = \begin{bmatrix} 7/6 \\ 1/2 \end{bmatrix}$$
+
+$$
+\hat{\mathbf{x}} = \frac{1}{6}\begin{bmatrix} 5 & -3 \\ -3 & 3 \end{bmatrix}\begin{bmatrix} 5 \\ 6 \end{bmatrix} = \frac{1}{6}\begin{bmatrix} 25 - 18 \\ -15 + 18 \end{bmatrix} = \begin{bmatrix} 7/6 \\ 1/2 \end{bmatrix}
+$$
+
 Best-fit line: $y = \frac{7}{6} + \frac{1}{2}t$.
+
+---
+
+### Numerical 3: Gram-Schmidt Orthonormalization of Two Vectors
+
+Apply Gram-Schmidt to $\mathbf{a}_1 = [3, 4]^T$ and $\mathbf{a}_2 = [5, 0]^T$ to find orthonormal basis $\{\mathbf{q}_1, \mathbf{q}_2\}$ and $R$.
+
+**Solution:**
+1. $\|\mathbf{a}_1\|_2 = 5 \implies \mathbf{q}_1 = [0.6, 0.8]^T$, $R_{11} = 5$.
+2. $R_{12} = \mathbf{q}_1^T \mathbf{a}_2 = 0.6(5) + 0.8(0) = 3$.
+3. $\mathbf{u}_2 = \mathbf{a}_2 - 3\mathbf{q}_1 = [5, 0]^T - [1.8, 2.4]^T = [3.2, -2.4]^T$.
+4. $\|\mathbf{u}_2\|_2 = \sqrt{3.2^2 + (-2.4)^2} = \sqrt{10.24 + 5.76} = 4 \implies \mathbf{q}_2 = [0.8, -0.6]^T$, $R_{22} = 4$.
+
+### Numerical 4: Ridge Regression Solution on Collinear Columns
+
+Let $A = \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$ (rank 1, singular $A^T A$!), $\mathbf{b} = [2, 2]^T$, and Ridge penalty $\lambda = 2$. Compute $\hat{\mathbf{x}}_{\text{ridge}} = (A^T A + \lambda I)^{-1} A^T \mathbf{b}$.
+
+**Solution:**
+$A^T A + 2I = \begin{bmatrix} 2 & 2 \\ 2 & 2 \end{bmatrix} + \begin{bmatrix} 2 & 0 \\ 0 & 2 \end{bmatrix} = \begin{bmatrix} 4 & 2 \\ 2 & 4 \end{bmatrix}$, $\det = 12$, $A^T \mathbf{b} = \begin{bmatrix} 4 \\ 4 \end{bmatrix}$.
+
+$$
+\hat{\mathbf{x}}_{\text{ridge}} = \frac{1}{12}\begin{bmatrix} 4 & -2 \\ -2 & 4 \end{bmatrix}\begin{bmatrix} 4 \\ 4 \end{bmatrix} = \frac{1}{12}\begin{bmatrix} 8 \\ 8 \end{bmatrix} = \begin{bmatrix} 2/3 \\ 2/3 \end{bmatrix}
+$$
 
 ---
 

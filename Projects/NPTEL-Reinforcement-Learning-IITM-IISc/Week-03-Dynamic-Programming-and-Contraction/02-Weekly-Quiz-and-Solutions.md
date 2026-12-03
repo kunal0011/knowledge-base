@@ -11,9 +11,16 @@ If $\gamma = 0.9$ and $\|V_1 - V_0\|_\infty = 10.0$, what is the guaranteed uppe
 <summary>Reveal Detailed Solution</summary>
 
 By repeated application of the $\gamma$-contraction property:
-$$\|V_3 - V_2\|_\infty = \|\mathcal{T}^* V_2 - \mathcal{T}^* V_1\|_\infty \le \gamma \|V_2 - V_1\|_\infty \le \gamma^2 \|V_1 - V_0\|_\infty$$
+
+$$
+\|V_3 - V_2\|_\infty = \|\mathcal{T}^* V_2 - \mathcal{T}^* V_1\|_\infty \le \gamma \|V_2 - V_1\|_\infty \le \gamma^2 \|V_1 - V_0\|_\infty
+$$
+
 Substituting $\gamma = 0.9$ and $\|V_1 - V_0\|_\infty = 10.0$:
-$$0.9^2 \times 10.0 = 0.81 \times 10.0 = \mathbf{8.1}$$
+
+$$
+0.9^2 \times 10.0 = 0.81 \times 10.0 = \mathbf{8.1}
+$$
 
 </details>
 
@@ -26,9 +33,16 @@ Given $V_2 = [4.5, 2.0]$ from the Lecture Numerical ($\gamma = 0.5$), compute $V
 <summary>Reveal Detailed Solution</summary>
 
 1. For $s_1$:
-   $$V_3(s_1) = \max\big(2 + 0.5(4.5),\ 4 + 0.5(2.0)\big) = \max(4.25,\ 5.0) = \mathbf{5.0}$$
+
+$$
+V_3(s_1) = \max\big(2 + 0.5(4.5),\ 4 + 0.5(2.0)\big) = \max(4.25,\ 5.0) = \mathbf{5.0}
+$$
+
 2. For $s_2$:
-   $$V_3(s_2) = \max\big(1 + 0.5(2.0),\ 0 + 0.5(4.5)\big) = \max(2.0,\ 2.25) = \mathbf{2.25}$$
+
+$$
+V_3(s_2) = \max\big(1 + 0.5(2.0),\ 0 + 0.5(4.5)\big) = \max(2.0,\ 2.25) = \mathbf{2.25}
+$$
 
 </details>
 

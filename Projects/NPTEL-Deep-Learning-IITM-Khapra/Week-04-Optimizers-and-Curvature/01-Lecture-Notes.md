@@ -39,35 +39,67 @@ In $d = 10^7$ dimensions, for a critical point ($\nabla \mathcal{L} = \mathbf{0}
 
 ### 3.1 Momentum & NAG Equations
 **Classical (Polyak) Momentum:**
-$$\mathbf{v}_t = \beta \mathbf{v}_{t-1} + \nabla_\theta \mathcal{L}(\theta_t), \qquad \theta_{t+1} = \theta_t - \eta \mathbf{v}_t$$
+
+$$
+\mathbf{v}_t = \beta \mathbf{v}_{t-1} + \nabla_\theta \mathcal{L}(\theta_t), \qquad \theta_{t+1} = \theta_t - \eta \mathbf{v}_t
+$$
+
 Unrolling $\mathbf{v}_t = \sum_{k=0}^{t-1} \beta^k \mathbf{g}_{t-k}$ shows it is an exponentially weighted sum of past gradients with effective window $\frac{1}{1 - \beta}$ (for $\beta = 0.9$, $\frac{1}{1 - 0.9} = 10\times$ amplification along consistent directions).
 
 **Nesterov Accelerated Gradient (NAG):**
-$$\mathbf{v}_t = \beta \mathbf{v}_{t-1} + \nabla_\theta \mathcal{L}(\theta_t - \eta \beta \mathbf{v}_{t-1}), \qquad \theta_{t+1} = \theta_t - \eta \mathbf{v}_t$$
+
+$$
+\mathbf{v}_t = \beta \mathbf{v}_{t-1} + \nabla_\theta \mathcal{L}(\theta_t - \eta \beta \mathbf{v}_{t-1}), \qquad \theta_{t+1} = \theta_t - \eta \mathbf{v}_t
+$$
 
 ### 3.2 AdaGrad, RMSProp, and Adam
 Let $\mathbf{g}_t = \nabla_\theta \mathcal{L}(\theta_t)$ and $\mathbf{g}_t^2 = \mathbf{g}_t \odot \mathbf{g}_t$:
 
 1. **AdaGrad (Duchi et al., 2011):** Accumulates *all* past squared gradients:
-   $$\mathbf{G}_t = \mathbf{G}_{t-1} + \mathbf{g}_t^2, \qquad \theta_{t+1} = \theta_t - \frac{\eta}{\sqrt{\mathbf{G}_t} + \epsilon} \odot \mathbf{g}_t$$
+
+$$
+\mathbf{G}_t = \mathbf{G}_{t-1} + \mathbf{g}_t^2, \qquad \theta_{t+1} = \theta_t - \frac{\eta}{\sqrt{\mathbf{G}_t} + \epsilon} \odot \mathbf{g}_t
+$$
+
    *Flaw:* $\mathbf{G}_t$ grows monotonically forever, shrinking the effective learning rate $\to 0$ and stopping learning prematurely in deep nets.
 
 2. **RMSProp (Hinton, 2012):** Replaces cumulative sum with an **Exponential Moving Average (EMA)**:
-   $$\mathbf{v}_t = \beta \mathbf{v}_{t-1} + (1 - \beta)\mathbf{g}_t^2, \qquad \theta_{t+1} = \theta_t - \frac{\eta}{\sqrt{\mathbf{v}_t} + \epsilon} \odot \mathbf{g}_t$$
+
+$$
+\mathbf{v}_t = \beta \mathbf{v}_{t-1} + (1 - \beta)\mathbf{g}_t^2, \qquad \theta_{t+1} = \theta_t - \frac{\eta}{\sqrt{\mathbf{v}_t} + \epsilon} \odot \mathbf{g}_t
+$$
 
 3. **Adam (Kingma & Ba, 2015):** Combines **first moment** (momentum $\mathbf{m}_t$) + **second moment** (RMSProp $\mathbf{v}_t$) + **bias correction**:
-   $$\mathbf{m}_t = \beta_1 \mathbf{m}_{t-1} + (1 - \beta_1)\mathbf{g}_t, \qquad \mathbf{v}_t = \beta_2 \mathbf{v}_{t-1} + (1 - \beta_2)\mathbf{g}_t^2$$
+
+$$
+\mathbf{m}_t = \beta_1 \mathbf{m}_{t-1} + (1 - \beta_1)\mathbf{g}_t, \qquad \mathbf{v}_t = \beta_2 \mathbf{v}_{t-1} + (1 - \beta_2)\mathbf{g}_t^2
+$$
+
    **Why Bias Correction is Needed:** Because $\mathbf{m}_0 = \mathbf{0}$ and $\mathbf{v}_0 = \mathbf{0}$, at early steps $t$ the EMAs are biased toward zero! Let's derive the exact correction for $\mathbf{v}_t$:
-   $$\mathbf{v}_t = (1 - \beta_2)\sum_{i=1}^t \beta_2^{t-i} \mathbf{g}_i^2$$
+
+$$
+\mathbf{v}_t = (1 - \beta_2)\sum_{i=1}^t \beta_2^{t-i} \mathbf{g}_i^2
+$$
+
    Assuming stationary second moment $\mathbb{E}[\mathbf{g}_i^2] = \boldsymbol{\mu}_2$:
-   $$\mathbb{E}[\mathbf{v}_t] = \boldsymbol{\mu}_2 (1 - \beta_2)\sum_{i=1}^t \beta_2^{t-i} = \boldsymbol{\mu}_2 (1 - \beta_2)\frac{1 - \beta_2^t}{1 - \beta_2} = \boldsymbol{\mu}_2 (1 - \beta_2^t)$$
+
+$$
+\mathbb{E}[\mathbf{v}_t] = \boldsymbol{\mu}_2 (1 - \beta_2)\sum_{i=1}^t \beta_2^{t-i} = \boldsymbol{\mu}_2 (1 - \beta_2)\frac{1 - \beta_2^t}{1 - \beta_2} = \boldsymbol{\mu}_2 (1 - \beta_2^t)
+$$
+
    Dividing by $(1 - \beta_2^t)$ yields an **unbiased** estimate:
-   $$\hat{\mathbf{m}}_t = \frac{\mathbf{m}_t}{1 - \beta_1^t}, \qquad \hat{\mathbf{v}}_t = \frac{\mathbf{v}_t}{1 - \beta_2^t}, \qquad \theta_{t+1} = \theta_t - \frac{\eta}{\sqrt{\hat{\mathbf{v}}_t} + \epsilon} \odot \hat{\mathbf{m}}_t$$
+
+$$
+\hat{\mathbf{m}}_t = \frac{\mathbf{m}_t}{1 - \beta_1^t}, \qquad \hat{\mathbf{v}}_t = \frac{\mathbf{v}_t}{1 - \beta_2^t}, \qquad \theta_{t+1} = \theta_t - \frac{\eta}{\sqrt{\hat{\mathbf{v}}_t} + \epsilon} \odot \hat{\mathbf{m}}_t
+$$
 
 ### 3.3 Why AdamW (Decoupled Weight Decay) Matters (Loshchilov & Hutter, 2019)
 In standard SGD, $L_2$ regularization $\frac{\lambda}{2}\|\theta\|_2^2$ adds $\lambda\theta_t$ to $\mathbf{g}_t$, giving $\theta_{t+1} = (1 - \eta\lambda)\theta_t - \eta \mathbf{g}_t^{\text{loss}}$.
 In **Adam with $L_2$**, adding $\lambda\theta_t$ to $\mathbf{g}_t$ gets divided by $\sqrt{\hat{\mathbf{v}}_t}$! Weights with large historical gradients get *less* regularization. **AdamW** decouples weight decay from the adaptive gradient step:
-$$\theta_{t+1} = (1 - \eta \lambda)\theta_t - \frac{\eta}{\sqrt{\hat{\mathbf{v}}_t} + \epsilon} \odot \hat{\mathbf{m}}_t$$
+
+$$
+\theta_{t+1} = (1 - \eta \lambda)\theta_t - \frac{\eta}{\sqrt{\hat{\mathbf{v}}_t} + \epsilon} \odot \hat{\mathbf{m}}_t
+$$
 
 ---
 
@@ -90,9 +122,17 @@ Let $\theta_0 = 1.0$, $\eta = 0.1$, $\beta_1 = 0.9$, $\beta_2 = 0.999$, $\epsilo
 1. $m_1 = 0.9(0) + 0.1(2.0) = 0.2$
 2. $v_1 = 0.999(0) + 0.001(2.0^2) = 0.004$
 3. Bias-corrected moments:
-   $$\hat{m}_1 = \frac{0.2}{1 - 0.9^1} = 2.0, \qquad \hat{v}_1 = \frac{0.004}{1 - 0.999^1} = 4.0$$
+
+$$
+\hat{m}_1 = \frac{0.2}{1 - 0.9^1} = 2.0, \qquad \hat{v}_1 = \frac{0.004}{1 - 0.999^1} = 4.0
+$$
+
 4. Update:
-   $$\theta_1 = 1.0 - 0.1 \times \frac{2.0}{\sqrt{4.0} + 10^{-8}} \approx 1.0 - 0.1(1.0) = 0.9$$
+
+$$
+\theta_1 = 1.0 - 0.1 \times \frac{2.0}{\sqrt{4.0} + 10^{-8}} \approx 1.0 - 0.1(1.0) = 0.9
+$$
+
 Notice how without bias correction, $\frac{m_1}{\sqrt{v_1}} = \frac{0.2}{\sqrt{0.004}} \approx 3.16$ would have caused an artificial $3.16\times$ overshoot on step 1!
 
 ### Numerical 2: GD Convergence Rate & Condition Number
@@ -101,6 +141,24 @@ A quadratic loss has Hessian eigenvalues $\lambda_{\max} = 100$ and $\lambda_{\m
 **Solution:**
 - Condition number: $\kappa = \frac{\lambda_{\max}}{\lambda_{\min}} = \frac{100}{1} = 100$.
 - Maximum stable learning rate: $\eta < \frac{2}{\lambda_{\max}} = \frac{2}{100} = 0.02$.
+
+---
+
+### Numerical 3: Heavy-Ball Momentum vs. Nesterov Lookahead Step
+
+Let $\theta_0 = 4.0$, $v_0 = 1.0$, $\beta = 0.9$, $\eta = 0.1$, and gradient $g(\theta) = 2\theta$ (for $f(\theta) = \theta^2$). Compare $\theta_1$ under Heavy-Ball Momentum vs. Nesterov Accelerated Gradient (NAG).
+
+**Solution:**
+- **Heavy-Ball:** $g(\theta_0) = 2(4) = 8.0 \implies v_1 = 0.9(1.0) + 8.0 = 8.9 \implies \theta_1 = 4.0 - 0.1(8.9) = \mathbf{3.11}$.
+- **NAG:** Lookahead $\tilde{\theta}_0 = \theta_0 - \eta\beta v_0 = 4.0 - 0.1(0.9)(1.0) = 3.91$. Gradient at lookahead: $g(3.91) = 7.82 \implies v_1 = 0.9(1.0) + 7.82 = 8.72 \implies \theta_1 = 4.0 - 0.1(8.72) = \mathbf{3.128}$.
+
+### Numerical 4: Adam+$L_2$ vs. AdamW Effective Decay
+
+Suppose parameter $w_t = 2.0$, loss gradient $\hat{m}_t = 0$, historical second moment $\hat{v}_t = 100$, $\eta = 0.01$, and decay $\lambda = 0.1$. Compare the weight shrinkage $\Delta w$ under Adam+$L_2$ vs. AdamW.
+
+**Solution:**
+- **Adam+$L_2$:** Adds $\lambda w_t = 0.2$ to gradient, then divides by $\sqrt{100} = 10$: $\Delta w = -0.01 \cdot \frac{0.2}{10} = \mathbf{-0.0002}$.
+- **AdamW:** Decoupled decay: $\Delta w = -\eta\lambda w_t = -0.01(0.1)(2.0) = \mathbf{-0.0020}$ ($10\times$ stronger uniform decay!).
 
 ---
 

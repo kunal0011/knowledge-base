@@ -34,7 +34,10 @@ In a **DDPM** forward diffusion process, at timestep $t$ the cumulative product 
 
 **Step-by-Step Explanation:**
 Using $x_t = \sqrt{\bar{\alpha}_t}\, x_0 + \sqrt{1 - \bar{\alpha}_t}\, \epsilon$:
-$$x_t = \sqrt{0.36}(2.0) + \sqrt{1 - 0.36}(-0.5) = 0.6(2.0) + \sqrt{0.64}(-0.5) = 1.2 + 0.8(-0.5) = 1.2 - 0.4 = 0.8$$
+
+$$
+x_t = \sqrt{0.36}(2.0) + \sqrt{1 - 0.36}(-0.5) = 0.6(2.0) + \sqrt{0.64}(-0.5) = 1.2 + 0.8(-0.5) = 1.2 - 0.4 = 0.8
+$$
 
 </details>
 
@@ -66,12 +69,23 @@ An LLM has $n_{\text{layers}} = 24$, $n_{\text{kv\_heads}} = 4$ (Grouped Query A
 **Correct Answer:** **`96 MiB`**
 
 **Step-by-Step Explanation:**
-$$\text{Bytes} = 2\text{ (K\&V)} \times 24 \times 4 \times 128 \times 1024 \times 2\text{ (batch)} \times 2\text{ (bytes)}$$
+
+$$
+\text{Bytes} = 2\text{ (K\&V)} \times 24 \times 4 \times 128 \times 1024 \times 2\text{ (batch)} \times 2\text{ (bytes)}
+$$
+
 Notice $1024 \times 1024 = 2^{20} = 1\text{ MiB}$! Grouping factors of $1024$:
-$$\text{Bytes} = (2 \times 24 \times 4 \times 2 \times 2) \times (128 \times 1024) = (768) \times (128 \times 1024)$$
+
+$$
+\text{Bytes} = (2 \times 24 \times 4 \times 2 \times 2) \times (128 \times 1024) = (768) \times (128 \times 1024)
+$$
+
 Wait—let's factor $2^{20} = 1024 \times 1024$:
 $128 \times 2 \times 2 \times 2 = 1024$, so:
-$$\text{MiB} = \frac{2 \times 24 \times 4 \times 128 \times 1024 \times 2 \times 2}{1024 \times 1024} = \frac{2 \times 24 \times 4 \times 128 \times 4}{1024} = \frac{24 \times 4 \times 1024}{1024} = 96\text{ MiB}$$
+
+$$
+\text{MiB} = \frac{2 \times 24 \times 4 \times 128 \times 1024 \times 2 \times 2}{1024 \times 1024} = \frac{2 \times 24 \times 4 \times 128 \times 4}{1024} = \frac{24 \times 4 \times 1024}{1024} = 96\text{ MiB}
+$$
 
 </details>
 

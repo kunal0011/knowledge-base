@@ -30,8 +30,14 @@ From $\mathbf{v}^\pi = \mathbf{r}^\pi + \gamma \mathbf{P}^\pi \mathbf{v}^\pi$:
 1. $V_1 = 4 + 0.5 V_2$
 2. $V_2 = 2 + 0.5 V_1$
 Substitute (2) into (1):
-$$V_1 = 4 + 0.5(2 + 0.5 V_1) = 5 + 0.25 V_1 \implies 0.75 V_1 = 5 \implies V_1 = \mathbf{\frac{20}{3} \approx 6.6667}$$
-$$V_2 = 2 + 0.5\left(\frac{20}{3}\right) = 2 + \frac{10}{3} = \mathbf{\frac{16}{3} \approx 5.3333}$$
+
+$$
+V_1 = 4 + 0.5(2 + 0.5 V_1) = 5 + 0.25 V_1 \implies 0.75 V_1 = 5 \implies V_1 = \mathbf{\frac{20}{3} \approx 6.6667}
+$$
+
+$$
+V_2 = 2 + 0.5\left(\frac{20}{3}\right) = 2 + \frac{10}{3} = \mathbf{\frac{16}{3} \approx 5.3333}
+$$
 
 </details>
 
@@ -45,7 +51,10 @@ If $\|V_1 - V_0\|_\infty = 8$ and $\gamma = 0.5$, what is the guaranteed upper b
 
 1. By $\gamma$-contraction, $\|V_5 - V_4\|_\infty \le \gamma^4 \|V_1 - V_0\|_\infty = 0.5^4(8) = \frac{8}{16} = 0.5$.
 2. By the Banach a posteriori bound:
-   $$\|V_4 - V^*\|_\infty \le \frac{\|V_5 - V_4\|_\infty}{1 - \gamma} = \frac{0.5}{1 - 0.5} = \mathbf{1.0}$$
+
+$$
+\|V_4 - V^*\|_\infty \le \frac{\|V_5 - V_4\|_\infty}{1 - \gamma} = \frac{0.5}{1 - 0.5} = \mathbf{1.0}
+$$
 
 </details>
 
@@ -71,9 +80,16 @@ At $s_1 \xrightarrow{a_1, r=3} s_2$, $Q(s_1, a_1) = 5$, $Q(s_2, a_1) = 10, Q(s_2
 <summary>Reveal Detailed Solution</summary>
 
 - **Q-Learning** (uses $\max_{a'} Q(s_2, a') = 10$):
-  $$5 + 0.5\big(3 + 0.8(10) - 5\big) = 5 + 0.5(6) = \mathbf{8.0}$$
+
+$$
+5 + 0.5\big(3 + 0.8(10) - 5\big) = 5 + 0.5(6) = \mathbf{8.0}
+$$
+
 - **SARSA** (uses actual $A_{t+1} = a_2 \implies Q(s_2, a_2) = 2$):
-  $$5 + 0.5\big(3 + 0.8(2) - 5\big) = 5 + 0.5(-0.4) = \mathbf{4.8}$$
+
+$$
+5 + 0.5\big(3 + 0.8(2) - 5\big) = 5 + 0.5(-0.4) = \mathbf{4.8}
+$$
 
 </details>
 

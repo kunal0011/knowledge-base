@@ -29,10 +29,20 @@ Given $\gamma = 0.8$, $\mathbf{r}^\pi = [1, 0]^T$, $\mathbf{P}^\pi = \begin{bmat
 
 Write out $\mathbf{v}^\pi = \mathbf{r}^\pi + \gamma \mathbf{P}^\pi \mathbf{v}^\pi$ component-by-component:
 1. Row 2 ($s_2$ is an absorbing state with 0 reward):
-   $$V^\pi(s_2) = 0 + 0.8 \big(0 \cdot V^\pi(s_1) + 1 \cdot V^\pi(s_2)\big) = 0.8 V^\pi(s_2) \implies 0.2 V^\pi(s_2) = 0 \implies V^\pi(s_2) = \mathbf{0}$$
+
+$$
+V^\pi(s_2) = 0 + 0.8 \big(0 \cdot V^\pi(s_1) + 1 \cdot V^\pi(s_2)\big) = 0.8 V^\pi(s_2) \implies 0.2 V^\pi(s_2) = 0 \implies V^\pi(s_2) = \mathbf{0}
+$$
+
 2. Row 1:
-   $$V^\pi(s_1) = 1 + 0.8 \big(0.5 V^\pi(s_1) + 0.5(0)\big) = 1 + 0.4 V^\pi(s_1)$$
-   $$0.6 V^\pi(s_1) = 1 \implies V^\pi(s_1) = \frac{1}{0.6} = \mathbf{\frac{5}{3} \approx 1.6667}$$
+
+$$
+V^\pi(s_1) = 1 + 0.8 \big(0.5 V^\pi(s_1) + 0.5(0)\big) = 1 + 0.4 V^\pi(s_1)
+$$
+
+$$
+0.6 V^\pi(s_1) = 1 \implies V^\pi(s_1) = \frac{1}{0.6} = \mathbf{\frac{5}{3} \approx 1.6667}
+$$
 
 </details>
 
@@ -60,7 +70,9 @@ In state $s$, $\pi(a_1 \mid s) = 0.3, \pi(a_2 \mid s) = 0.7$, $Q^\pi(s, a_1) = 1
 <details>
 <summary>Reveal Detailed Solution</summary>
 
-$$V^\pi(s) = \sum_a \pi(a \mid s) Q^\pi(s, a) = 0.3(10) + 0.7(-2) = 3.0 - 1.4 = \mathbf{1.6}$$
+$$
+V^\pi(s) = \sum_a \pi(a \mid s) Q^\pi(s, a) = 0.3(10) + 0.7(-2) = 3.0 - 1.4 = \mathbf{1.6}
+$$
 
 </details>
 

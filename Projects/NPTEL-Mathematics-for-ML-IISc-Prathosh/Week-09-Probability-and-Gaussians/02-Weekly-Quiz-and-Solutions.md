@@ -50,7 +50,10 @@ Compute the squared **Mahalanobis distance** $d_M^2(\mathbf{x}, \boldsymbol{\mu}
 
 **Step-by-Step Explanation:**
 $\mathbf{x} - \boldsymbol{\mu} = [2, 0]^T$ and $\Sigma^{-1} = \begin{bmatrix} 1/2 & 0 \\ 0 & 1/5 \end{bmatrix}$:
-$$d_M^2 = \begin{bmatrix} 2 & 0 \end{bmatrix}\begin{bmatrix} 1/2 & 0 \\ 0 & 1/5 \end{bmatrix}\begin{bmatrix} 2 \\ 0 \end{bmatrix} = \frac{2^2}{2} + \frac{0^2}{5} = 2$$
+
+$$
+d_M^2 = \begin{bmatrix} 2 & 0 \end{bmatrix}\begin{bmatrix} 1/2 & 0 \\ 0 & 1/5 \end{bmatrix}\begin{bmatrix} 2 \\ 0 \end{bmatrix} = \frac{2^2}{2} + \frac{0^2}{5} = 2
+$$
 
 </details>
 

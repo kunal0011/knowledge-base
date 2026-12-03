@@ -34,7 +34,10 @@ Let $X_1, \dots, X_N \stackrel{\text{iid}}{\in} [0, 1]$. Using the **two-sided H
 
 **Step-by-Step Explanation:**
 Set $2 e^{-2 N (0.1)^2} = 2 e^{-4}$:
-$$2 N (0.01) = 4 \implies 0.02 N = 4 \implies N = \frac{4}{0.02} = 200$$
+
+$$
+2 N (0.01) = 4 \implies 0.02 N = 4 \implies N = \frac{4}{0.02} = 200
+$$
 
 </details>
 
@@ -50,7 +53,10 @@ A random variable $X$ has mean $\mu = 50$ and standard deviation $\sigma = 5$. U
 
 **Step-by-Step Explanation:**
 By Chebyshev's inequality:
-$$P(|X - \mu| \ge \epsilon) \le \frac{\sigma^2}{\epsilon^2} = \frac{5^2}{15^2} = \frac{25}{225} = \frac{1}{9} \approx 0.1111$$
+
+$$
+P(|X - \mu| \ge \epsilon) \le \frac{\sigma^2}{\epsilon^2} = \frac{5^2}{15^2} = \frac{25}{225} = \frac{1}{9} \approx 0.1111
+$$
 
 </details>
 
@@ -65,7 +71,10 @@ Let $X_1, \dots, X_{64}$ be i.i.d. random variables with mean $\mu = 5$ and vari
 **Correct Answer:** **`0.5`**
 
 **Step-by-Step Explanation:**
-$$\text{Var}(\bar{X}_{64}) = \frac{\sigma^2}{N} = \frac{16}{64} = 0.25 \implies \text{Std}(\bar{X}_{64}) = \sqrt{0.25} = 0.5$$
+
+$$
+\text{Var}(\bar{X}_{64}) = \frac{\sigma^2}{N} = \frac{16}{64} = 0.25 \implies \text{Std}(\bar{X}_{64}) = \sqrt{0.25} = 0.5
+$$
 
 </details>
 

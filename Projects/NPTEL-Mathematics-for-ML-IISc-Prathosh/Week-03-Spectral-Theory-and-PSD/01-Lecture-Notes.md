@@ -25,7 +25,11 @@ Why are **symmetric** matrices so magical? Because the **Spectral Theorem** guar
 
 ### 2.1 Spectral Decomposition ($A = Q \Lambda Q^T$)
 For any real symmetric matrix $A = A^T \in \mathbb{R}^{n \times n}$, there exists an orthogonal matrix $Q$ ($Q^T Q = Q Q^T = I$) and real diagonal matrix $\Lambda = \text{diag}(\lambda_1, \dots, \lambda_n)$ such that:
-$$A = Q \Lambda Q^T = \sum_{i=1}^n \lambda_i \mathbf{q}_i \mathbf{q}_i^T$$
+
+$$
+A = Q \Lambda Q^T = \sum_{i=1}^n \lambda_i \mathbf{q}_i \mathbf{q}_i^T
+$$
+
 Each rank-1 matrix $\mathbf{q}_i \mathbf{q}_i^T$ is an orthogonal projector onto the $i$-th eigen-axis!
 
 ### 2.2 Rayleigh Quotient & Geometry of PSD Matrices
@@ -41,28 +45,60 @@ The quadratic form $\mathbf{x}^T A \mathbf{x}$ describes a bowl, saddle, or inve
 ### 3.1 Proof of the Two Core Spectral Properties (Real Eigenvalues & Orthogonal Eigenvectors)
 Let $A = A^T \in \mathbb{R}^{n \times n}$.
 1. **All eigenvalues $\lambda$ are real:** Suppose $A\mathbf{v} = \lambda\mathbf{v}$ with $\mathbf{v} \in \mathbb{C}^n \setminus \{\mathbf{0}\}$. Take the conjugate transpose $\mathbf{v}^* A \mathbf{v}$:
-   $$\mathbf{v}^* A \mathbf{v} = \lambda (\mathbf{v}^* \mathbf{v}) = \lambda \|\mathbf{v}\|_2^2$$
+
+$$
+\mathbf{v}^* A \mathbf{v} = \lambda (\mathbf{v}^* \mathbf{v}) = \lambda \|\mathbf{v}\|_2^2
+$$
+
    Take the complex conjugate transpose of the scalar $\mathbf{v}^* A \mathbf{v}$ (using $A^* = A^T = A$):
-   $$(\mathbf{v}^* A \mathbf{v})^* = \mathbf{v}^* A^* \mathbf{v} = \mathbf{v}^* A \mathbf{v} \implies \bar{\lambda}\|\mathbf{v}\|_2^2 = \lambda \|\mathbf{v}\|_2^2 \implies \bar{\lambda} = \lambda \in \mathbb{R}$$
+
+$$
+(\mathbf{v}^* A \mathbf{v})^* = \mathbf{v}^* A^* \mathbf{v} = \mathbf{v}^* A \mathbf{v} \implies \bar{\lambda}\|\mathbf{v}\|_2^2 = \lambda \|\mathbf{v}\|_2^2 \implies \bar{\lambda} = \lambda \in \mathbb{R}
+$$
+
 2. **Eigenvectors of distinct eigenvalues are orthogonal:** Suppose $A\mathbf{v}_1 = \lambda_1 \mathbf{v}_1$ and $A\mathbf{v}_2 = \lambda_2 \mathbf{v}_2$ with $\lambda_1 \neq \lambda_2$:
-   $$\lambda_1 (\mathbf{v}_1^T \mathbf{v}_2) = (A\mathbf{v}_1)^T \mathbf{v}_2 = \mathbf{v}_1^T A^T \mathbf{v}_2 = \mathbf{v}_1^T A \mathbf{v}_2 = \lambda_2 (\mathbf{v}_1^T \mathbf{v}_2)$$
+
+$$
+\lambda_1 (\mathbf{v}_1^T \mathbf{v}_2) = (A\mathbf{v}_1)^T \mathbf{v}_2 = \mathbf{v}_1^T A^T \mathbf{v}_2 = \mathbf{v}_1^T A \mathbf{v}_2 = \lambda_2 (\mathbf{v}_1^T \mathbf{v}_2)
+$$
+
    Thus $(\lambda_1 - \lambda_2)(\mathbf{v}_1^T \mathbf{v}_2) = 0$. Since $\lambda_1 \neq \lambda_2$, we must have $\mathbf{v}_1^T \mathbf{v}_2 = 0$!
 
 ### 3.2 Rayleigh Quotient & Courant-Fischer Min-Max Theorem
 For symmetric $A$, define the **Rayleigh Quotient** for $\mathbf{x} \neq \mathbf{0}$:
-$$R_A(\mathbf{x}) = \frac{\mathbf{x}^T A \mathbf{x}}{\mathbf{x}^T \mathbf{x}}$$
+
+$$
+R_A(\mathbf{x}) = \frac{\mathbf{x}^T A \mathbf{x}}{\mathbf{x}^T \mathbf{x}}
+$$
+
 Write $\mathbf{x} = Q\mathbf{c}$ in the orthonormal eigenbasis ($\|\mathbf{x}\|_2^2 = \|\mathbf{c}\|_2^2 = \sum_i c_i^2$):
-$$R_A(\mathbf{x}) = \frac{\mathbf{c}^T (Q^T A Q) \mathbf{c}}{\mathbf{c}^T \mathbf{c}} = \frac{\sum_{i=1}^n \lambda_i c_i^2}{\sum_{i=1}^n c_i^2}$$
+
+$$
+R_A(\mathbf{x}) = \frac{\mathbf{c}^T (Q^T A Q) \mathbf{c}}{\mathbf{c}^T \mathbf{c}} = \frac{\sum_{i=1}^n \lambda_i c_i^2}{\sum_{i=1}^n c_i^2}
+$$
+
 Since $\lambda_{\min} \le \lambda_i \le \lambda_{\max}$ and $c_i^2 \ge 0$, $R_A(\mathbf{x})$ is a weighted average of eigenvalues:
-$$\lambda_{\min} \le \frac{\mathbf{x}^T A \mathbf{x}}{\mathbf{x}^T \mathbf{x}} \le \lambda_{\max}$$
+
+$$
+\lambda_{\min} \le \frac{\mathbf{x}^T A \mathbf{x}}{\mathbf{x}^T \mathbf{x}} \le \lambda_{\max}
+$$
+
 with equality at $\mathbf{q}_{\min}$ and $\mathbf{q}_{\max}$!
 
 ### 3.3 Derivation of PCA (Maximum Variance Formulation)
 Let $\{\mathbf{x}_i\}_{i=1}^N \subset \mathbb{R}^d$ be centered ($\bar{\mathbf{x}} = \mathbf{0}$) with sample covariance $\Sigma = \frac{1}{N} \sum_{i=1}^N \mathbf{x}_i \mathbf{x}_i^T \succeq 0$.
 We seek a unit direction $\mathbf{u} \in \mathbb{R}^d$ ($\|\mathbf{u}\|_2 = 1$) maximizing the variance of the projected data $z_i = \mathbf{u}^T \mathbf{x}_i$:
-$$\max_{\|\mathbf{u}\|_2 = 1} \; \frac{1}{N}\sum_{i=1}^N (\mathbf{u}^T \mathbf{x}_i)^2 = \mathbf{u}^T \left(\frac{1}{N}\sum_{i=1}^N \mathbf{x}_i \mathbf{x}_i^T\right) \mathbf{u} = \mathbf{u}^T \Sigma \mathbf{u}$$
+
+$$
+\max_{\|\mathbf{u}\|_2 = 1} \; \frac{1}{N}\sum_{i=1}^N (\mathbf{u}^T \mathbf{x}_i)^2 = \mathbf{u}^T \left(\frac{1}{N}\sum_{i=1}^N \mathbf{x}_i \mathbf{x}_i^T\right) \mathbf{u} = \mathbf{u}^T \Sigma \mathbf{u}
+$$
+
 Using a Lagrange multiplier $\lambda$ for $\mathbf{u}^T \mathbf{u} = 1$:
-$$\mathcal{L}(\mathbf{u}, \lambda) = \mathbf{u}^T \Sigma \mathbf{u} - \lambda(\mathbf{u}^T \mathbf{u} - 1) \implies \nabla_{\mathbf{u}} \mathcal{L} = 2\Sigma \mathbf{u} - 2\lambda \mathbf{u} = \mathbf{0} \implies \Sigma \mathbf{u} = \lambda \mathbf{u}$$
+
+$$
+\mathcal{L}(\mathbf{u}, \lambda) = \mathbf{u}^T \Sigma \mathbf{u} - \lambda(\mathbf{u}^T \mathbf{u} - 1) \implies \nabla_{\mathbf{u}} \mathcal{L} = 2\Sigma \mathbf{u} - 2\lambda \mathbf{u} = \mathbf{0} \implies \Sigma \mathbf{u} = \lambda \mathbf{u}
+$$
+
 Thus $\mathbf{u}$ must be an eigenvector of $\Sigma$, and the projected variance is $\mathbf{u}^T \Sigma \mathbf{u} = \lambda$! Maximizing variance selects the **top eigenvector** $\mathbf{q}_1$ with eigenvalue $\lambda_1$, and iteratively constraining $\mathbf{u}_k \perp \mathbf{u}_1, \dots, \mathbf{u}_{k-1}$ selects the top-$k$ eigenvectors of $\Sigma$.
 
 ---
@@ -93,6 +129,24 @@ A 4D covariance matrix $\Sigma$ has eigenvalues $\lambda = [6.0, 2.5, 1.0, 0.5]$
 **Solution:**
 Total variance $= \text{tr}(\Sigma) = 6.0 + 2.5 + 1.0 + 0.5 = 10.0$.
 Explained variance ratio of top 2 PCs $= \frac{6.0 + 2.5}{10.0} = \frac{8.5}{10.0} = \mathbf{85\%}$.
+
+---
+
+### Numerical 3: Spectral Decomposition $A = Q \Lambda Q^T$ Construction
+
+Diagonalize $A = \begin{bmatrix} 3 & 1 \\ 1 & 3 \end{bmatrix}$ into $Q \Lambda Q^T$.
+
+**Solution:**
+1. Eigenvalues: $(3-\lambda)^2 - 1 = 0 \implies \lambda_1 = 4, \lambda_2 = 2$.
+2. Unit eigenvectors: $\mathbf{q}_1 = \frac{1}{\sqrt{2}}[1, 1]^T$, $\mathbf{q}_2 = \frac{1}{\sqrt{2}}[1, -1]^T$.
+3. Verify rank-1 sum: $4\mathbf{q}_1\mathbf{q}_1^T + 2\mathbf{q}_2\mathbf{q}_2^T = 2\begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix} + 1\begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix} = \begin{bmatrix} 3 & 1 \\ 1 & 3 \end{bmatrix}$.
+
+### Numerical 4: Rayleigh Quotient Bounds
+
+For $A = \begin{bmatrix} 3 & 1 \\ 1 & 3 \end{bmatrix}$, evaluate $R_A(\mathbf{x}) = \frac{\mathbf{x}^T A \mathbf{x}}{\mathbf{x}^T \mathbf{x}}$ at $\mathbf{x} = [1, 0]^T$ and verify it lies inside $[\lambda_{\min}, \lambda_{\max}] = [2, 4]$.
+
+**Solution:**
+$R_A([1, 0]^T) = \frac{3(1)^2 + 2(1)(0) + 3(0)^2}{1^2 + 0^2} = \mathbf{3.0} \in [2, 4]$.
 
 ---
 

@@ -32,30 +32,58 @@ GANs never write down $p_\theta(\mathbf{x})$ explicitly. Instead, $G_\theta(\mat
 
 ### 3.1 Complete Derivation of the ELBO (Evidence Lower Bound)
 For any distribution $q_\phi(\mathbf{z} \mid \mathbf{x})$ over latent $\mathbf{z}$:
-$$\begin{aligned}
+
+$$
+\begin{aligned}
 \log p_\theta(\mathbf{x}) &= \mathbb{E}_{\mathbf{z} \sim q_\phi(\mathbf{z}\mid\mathbf{x})}\big[\log p_\theta(\mathbf{x})\big] \\
 &= \mathbb{E}_{q_\phi}\left[\log \frac{p_\theta(\mathbf{x}, \mathbf{z})}{p_\theta(\mathbf{z} \mid \mathbf{x})}\right] \\
 &= \mathbb{E}_{q_\phi}\left[\log \frac{p_\theta(\mathbf{x}, \mathbf{z})}{q_\phi(\mathbf{z} \mid \mathbf{x})} \cdot \frac{q_\phi(\mathbf{z} \mid \mathbf{x})}{p_\theta(\mathbf{z} \mid \mathbf{x})}\right] \\
 &= \underbrace{\mathbb{E}_{q_\phi}\left[\log \frac{p_\theta(\mathbf{x}, \mathbf{z})}{q_\phi(\mathbf{z} \mid \mathbf{x})}\right]}_{\text{ELBO}(\theta, \phi; \mathbf{x})} + \underbrace{D_{\text{KL}}\big(q_\phi(\mathbf{z} \mid \mathbf{x}) \,\|\, p_\theta(\mathbf{z} \mid \mathbf{x})\big)}_{\ge 0}
-\end{aligned}$$
+\end{aligned}
+$$
+
 Since $D_{\text{KL}} \ge 0$, we have $\log p_\theta(\mathbf{x}) \ge \text{ELBO}(\theta, \phi; \mathbf{x})$! Now factor $p_\theta(\mathbf{x}, \mathbf{z}) = p_\theta(\mathbf{x} \mid \mathbf{z}) p(\mathbf{z})$ inside the ELBO:
-$$\text{ELBO}(\theta, \phi; \mathbf{x}) = \underbrace{\mathbb{E}_{\mathbf{z} \sim q_\phi(\mathbf{z}\mid\mathbf{x})}\big[\log p_\theta(\mathbf{x} \mid \mathbf{z})\big]}_{\text{Reconstruction likelihood}} - \underbrace{D_{\text{KL}}\big(q_\phi(\mathbf{z} \mid \mathbf{x}) \,\|\, p(\mathbf{z})\big)}_{\text{Prior regularization}}$$
+
+$$
+\text{ELBO}(\theta, \phi; \mathbf{x}) = \underbrace{\mathbb{E}_{\mathbf{z} \sim q_\phi(\mathbf{z}\mid\mathbf{x})}\big[\log p_\theta(\mathbf{x} \mid \mathbf{z})\big]}_{\text{Reconstruction likelihood}} - \underbrace{D_{\text{KL}}\big(q_\phi(\mathbf{z} \mid \mathbf{x}) \,\|\, p(\mathbf{z})\big)}_{\text{Prior regularization}}
+$$
+
 *(Equivalently, we can derive the exact same bound via Jensen's Inequality on $\log \int p_\theta(\mathbf{x}, \mathbf{z}) \frac{q_\phi(\mathbf{z}\mid\mathbf{x})}{q_\phi(\mathbf{z}\mid\mathbf{x})} d\mathbf{z}$.)*
 
 ### 3.2 Closed-Form KL Divergence Between Two Diagonal Gaussians
 When $q_\phi(\mathbf{z} \mid \mathbf{x}) = \mathcal{N}(\boldsymbol{\mu}, \text{diag}(\boldsymbol{\sigma}^2))$ and $p(\mathbf{z}) = \mathcal{N}(\mathbf{0}, I)$ in $d$ dimensions:
-$$D_{\text{KL}}\big(\mathcal{N}(\boldsymbol{\mu}, \text{diag}(\boldsymbol{\sigma}^2)) \,\|\, \mathcal{N}(\mathbf{0}, I)\big) = \frac{1}{2} \sum_{j=1}^d \Big(\mu_j^2 + \sigma_j^2 - \log(\sigma_j^2) - 1\Big)$$
+
+$$
+D_{\text{KL}}\big(\mathcal{N}(\boldsymbol{\mu}, \text{diag}(\boldsymbol{\sigma}^2)) \,\|\, \mathcal{N}(\mathbf{0}, I)\big) = \frac{1}{2} \sum_{j=1}^d \Big(\mu_j^2 + \sigma_j^2 - \log(\sigma_j^2) - 1\Big)
+$$
+
 Notice: when $\mu_j = 0$ and $\sigma_j^2 = 1$, $\frac{1}{2}(0 + 1 - 0 - 1) = 0$.
 
 ### 3.3 GAN Minimax Objective & Optimal Discriminator Proof (Goodfellow et al., 2014)
-$$\min_G \max_D \; V(D, G) = \mathbb{E}_{\mathbf{x} \sim p_{\text{data}}}\big[\log D(\mathbf{x})\big] + \mathbb{E}_{\mathbf{z} \sim p_{\mathbf{z}}}\big[\log(1 - D(G(\mathbf{z})))\big]$$
+
+$$
+\min_G \max_D \; V(D, G) = \mathbb{E}_{\mathbf{x} \sim p_{\text{data}}}\big[\log D(\mathbf{x})\big] + \mathbb{E}_{\mathbf{z} \sim p_{\mathbf{z}}}\big[\log(1 - D(G(\mathbf{z})))\big]
+$$
+
 **Optimal Discriminator $D_G^*(\mathbf{x})$ for fixed $G$:**
 Write $V(D, G)$ as an integral over $\mathbf{x}$:
-$$V(D, G) = \int_{\mathbf{x}} \Big[p_{\text{data}}(\mathbf{x})\log D(\mathbf{x}) + p_g(\mathbf{x})\log\big(1 - D(\mathbf{x})\big)\Big] d\mathbf{x}$$
+
+$$
+V(D, G) = \int_{\mathbf{x}} \Big[p_{\text{data}}(\mathbf{x})\log D(\mathbf{x}) + p_g(\mathbf{x})\log\big(1 - D(\mathbf{x})\big)\Big] d\mathbf{x}
+$$
+
 For any $a, b > 0$, the scalar function $f(y) = a \log y + b \log(1 - y)$ on $(0, 1)$ has derivative $\frac{a}{y} - \frac{b}{1-y} = 0 \implies y^* = \frac{a}{a + b}$. Thus:
-$$D_G^*(\mathbf{x}) = \frac{p_{\text{data}}(\mathbf{x})}{p_{\text{data}}(\mathbf{x}) + p_g(\mathbf{x})}$$
+
+$$
+D_G^*(\mathbf{x}) = \frac{p_{\text{data}}(\mathbf{x})}{p_{\text{data}}(\mathbf{x}) + p_g(\mathbf{x})}
+$$
+
 Plugging $D_G^*$ back into $V(D_G^*, G)$ and using $D_{\text{JS}}(P \| Q) = \frac{1}{2} D_{\text{KL}}(P \| \frac{P+Q}{2}) + \frac{1}{2} D_{\text{KL}}(Q \| \frac{P+Q}{2})$:
-$$V(D_G^*, G) = -\log 4 + 2 \, D_{\text{JS}}(p_{\text{data}} \| p_g)$$
+
+$$
+V(D_G^*, G) = -\log 4 + 2 \, D_{\text{JS}}(p_{\text{data}} \| p_g)
+$$
+
 Since $D_{\text{JS}} \ge 0$ with equality iff $p_g = p_{\text{data}}$, the global minimum of the game is $-\log 4$!
 
 ---
@@ -76,7 +104,10 @@ Since $D_{\text{JS}} \ge 0$ with equality iff $p_g = p_{\text{data}}$, the globa
 A 2D VAE encoder outputs $\boldsymbol{\mu} = [1.0, 0.0]^T$ and $\log(\boldsymbol{\sigma}^2) = [0.0, \ln(4)]^T$ (so $\sigma_1^2 = 1.0, \sigma_2^2 = 4.0$). Compute $D_{\text{KL}}(q_\phi(\mathbf{z} \mid \mathbf{x}) \| \mathcal{N}(\mathbf{0}, I))$.
 
 **Solution:**
-$$D_{\text{KL}} = \frac{1}{2}\Big[\big(1^2 + 1 - 0 - 1\big) + \big(0^2 + 4 - \ln(4) - 1\big)\Big] = \frac{1}{2}\big[1 + (3 - 1.3863)\big] = \frac{1}{2}(2.6137) = 1.3069 \text{ nats}$$
+
+$$
+D_{\text{KL}} = \frac{1}{2}\Big[\big(1^2 + 1 - 0 - 1\big) + \big(0^2 + 4 - \ln(4) - 1\big)\Big] = \frac{1}{2}\big[1 + (3 - 1.3863)\big] = \frac{1}{2}(2.6137) = 1.3069 \text{ nats}
+$$
 
 ### Numerical 2: Optimal GAN Discriminator & Game Value
 At a point $\mathbf{x}$, $p_{\text{data}}(\mathbf{x}) = 0.6$ and $p_g(\mathbf{x}) = 0.2$. What is $D_G^*(\mathbf{x})$? And if $p_g = p_{\text{data}}$ everywhere, what is $V(D_G^*, G)$?
@@ -84,6 +115,25 @@ At a point $\mathbf{x}$, $p_{\text{data}}(\mathbf{x}) = 0.6$ and $p_g(\mathbf{x}
 **Solution:**
 - $D_G^*(\mathbf{x}) = \frac{0.6}{0.6 + 0.2} = \frac{0.6}{0.8} = 0.75$.
 - When $p_g = p_{\text{data}}$ everywhere, $D_{\text{JS}} = 0$, so $V(D_G^*, G) = -\ln 4 \approx -1.3863$.
+
+---
+
+### Numerical 3: Reparameterization Trick & ELBO Evaluation
+
+A 1D VAE encoder outputs $\mu = 1.0, \sigma = 0.5$ for input $x$, and we sample $\epsilon = 2.0$. Compute latent sample $z$, KL loss, and ELBO if $\log p_\theta(x \mid z) = -1.5$.
+
+**Solution:**
+1. Sample: $z = \mu + \sigma \epsilon = 1.0 + 0.5(2.0) = \mathbf{2.0}$.
+2. KL: $\frac{1}{2}\big(1^2 + 0.25 - \ln(0.25) - 1\big) = \frac{1}{2}(0.25 + 1.3863) \approx \mathbf{0.8181}$.
+3. ELBO: $\log p_\theta(x \mid z) - D_{\text{KL}} \approx -1.5 - 0.8181 = \mathbf{-2.3181}$.
+
+### Numerical 4: Non-Saturating vs. Minimax GAN Generator Gradient
+
+Suppose $D(G(z)) = 0.01$. Compare $\frac{\partial}{\partial D}\ln(1 - D)$ (minimax) vs. $\frac{\partial}{\partial D}[-\ln D]$ (non-saturating).
+
+**Solution:**
+- Minimax $\frac{\partial}{\partial D}\ln(1 - D) = -\frac{1}{1 - 0.01} \approx -1.01$ (nearly zero once multiplied by $D$'s tiny sigmoid slope!).
+- Non-saturating $\frac{\partial}{\partial D}[-\ln D] = -\frac{1}{0.01} = \mathbf{-100.0}$ ($100\times$ stronger corrective signal!).
 
 ---
 

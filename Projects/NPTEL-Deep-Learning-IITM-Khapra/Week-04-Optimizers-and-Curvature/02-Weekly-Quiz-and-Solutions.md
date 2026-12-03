@@ -55,7 +55,11 @@ For a scalar parameter $\theta_0 = 2.0$ optimized with **Adam** ($\eta = 0.1, \b
 1. $m_1 = 0.9(0) + 0.1(-3.0) = -0.3 \implies \hat{m}_1 = \frac{-0.3}{1 - 0.9} = -3.0$.
 2. $v_1 = 0.99(0) + 0.01((-3.0)^2) = 0.09 \implies \hat{v}_1 = \frac{0.09}{1 - 0.99} = 9.0$.
 3. Update:
-   $$\theta_1 = \theta_0 - \eta \frac{\hat{m}_1}{\sqrt{\hat{v}_1}} = 2.0 - 0.1 \times \frac{-3.0}{3.0} = 2.0 + 0.1 = 2.1$$
+
+$$
+\theta_1 = \theta_0 - \eta \frac{\hat{m}_1}{\sqrt{\hat{v}_1}} = 2.0 - 0.1 \times \frac{-3.0}{3.0} = 2.0 + 0.1 = 2.1
+$$
+
 Notice a remarkable property of Adam at $t=1$: $\frac{\hat{m}_1}{\sqrt{\hat{v}_1}} = \text{sign}(g_1)$, so the first step always has magnitude $\eta$!
 
 </details>

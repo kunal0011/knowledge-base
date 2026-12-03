@@ -22,7 +22,11 @@ In **Denominator Layout** (used throughout ML & PyTorch), the gradient $\nabla_X
 
 ### 2.2 The Differential & Trace Trick ($df = \text{tr}(G^T dX) \implies \nabla_X f = G$)
 For any scalar function $f(X)$ of a matrix $X \in \mathbb{R}^{m \times n}$, the first-order change is the Frobenius inner product:
-$$df = \sum_{i, j} \frac{\partial f}{\partial X_{ij}} dX_{ij} = \text{tr}\big((\nabla_X f)^T dX\big)$$
+
+$$
+df = \sum_{i, j} \frac{\partial f}{\partial X_{ij}} dX_{ij} = \text{tr}\big((\nabla_X f)^T dX\big)
+$$
+
 Because `trace` is linear and cyclic ($\text{tr}(ABC) = \text{tr}(CAB)$) and invariant to transpose ($\text{tr}(M) = \text{tr}(M^T)$), we simply take $df$, wrap it in $\text{tr}(\cdot)$, cycle $dX$ to the right, and whatever sits to the left (transposed!) is $\nabla_X f$!
 
 ---
@@ -35,26 +39,46 @@ For constant matrices $A, B$ and variable $X$:
 2. $d(X^T) = (dX)^T$
 3. $d(XY) = (dX)Y + X(dY)$ (product rule — preserve order!)
 4. **Matrix Inverse Differential:** Differentiate $X X^{-1} = I$:
-   $$(dX) X^{-1} + X d(X^{-1}) = 0 \implies d(X^{-1}) = -X^{-1} (dX) X^{-1}$$
+
+$$
+(dX) X^{-1} + X d(X^{-1}) = 0 \implies d(X^{-1}) = -X^{-1} (dX) X^{-1}
+$$
+
 5. **Log-Determinant Differential (Jacobi's Formula):**
-   $$d(\log \det X) = \text{tr}(X^{-1} dX) \implies \nabla_X \log \det X = X^{-T}$$
+
+$$
+d(\log \det X) = \text{tr}(X^{-1} dX) \implies \nabla_X \log \det X = X^{-T}
+$$
+
    *(Proof idea: around $X = I$, $\det(I + \epsilon M) = 1 + \epsilon \text{tr}(M) + O(\epsilon^2)$, so $d\log\det(I) = \text{tr}(dM)$; in general $\log\det(X + dX) - \log\det X = \log\det(I + X^{-1} dX) = \text{tr}(X^{-1} dX)$.)*
 
 ### 3.2 Deriving Four Classic ML Matrix Gradients
 1. **Linear Trace $\nabla_X \text{tr}(AXB)$:**
-   $$df = \text{tr}(A (dX) B) = \text{tr}(BA \, dX) = \text{tr}\big((A^T B^T)^T dX\big) \implies \nabla_X \text{tr}(AXB) = A^T B^T$$
+
+$$
+df = \text{tr}(A (dX) B) = \text{tr}(BA \, dX) = \text{tr}\big((A^T B^T)^T dX\big) \implies \nabla_X \text{tr}(AXB) = A^T B^T
+$$
+
 2. **Frobenius Least Squares $\nabla_W \frac{1}{2}\|XW - Y\|_F^2$:**
    Using $\|M\|_F^2 = \text{tr}(M^T M)$:
-   $$df = \frac{1}{2}\text{tr}\big(d(XW-Y)^T(XW-Y) + (XW-Y)^T d(XW-Y)\big) = \text{tr}\big((XW - Y)^T X\, dW\big)$$
+
+$$
+df = \frac{1}{2}\text{tr}\big(d(XW-Y)^T(XW-Y) + (XW-Y)^T d(XW-Y)\big) = \text{tr}\big((XW - Y)^T X\, dW\big)
+$$
+
    Cycle $X^T(XW - Y)$: $\nabla_W f = X^T(XW - Y)$!
 3. **Quadratic Form in $X$: $\nabla_X (\mathbf{a}^T X \mathbf{b})$:**
    Notice $\mathbf{a}^T X \mathbf{b} = \text{tr}(\mathbf{a}^T X \mathbf{b}) = \text{tr}(\mathbf{b}\mathbf{a}^T X)$, so $\nabla_X (\mathbf{a}^T X \mathbf{b}) = \mathbf{a}\mathbf{b}^T$.
 4. **Gaussian Precision MLE $\nabla_\Sigma \big(\log\det\Sigma + \text{tr}(\Sigma^{-1} S)\big)$** (where $S = S^T$):
-   $$\begin{aligned}
-   df &= \text{tr}(\Sigma^{-1} d\Sigma) + \text{tr}\big(d(\Sigma^{-1}) S\big) \\
-   &= \text{tr}(\Sigma^{-1} d\Sigma) - \text{tr}(\Sigma^{-1} (d\Sigma) \Sigma^{-1} S) \\
-   &= \text{tr}\Big((\Sigma^{-1} - \Sigma^{-1} S \Sigma^{-1}) d\Sigma\Big)
-   \end{aligned}$$
+
+$$
+\begin{aligned}
+df &= \text{tr}(\Sigma^{-1} d\Sigma) + \text{tr}\big(d(\Sigma^{-1}) S\big) \\
+&= \text{tr}(\Sigma^{-1} d\Sigma) - \text{tr}(\Sigma^{-1} (d\Sigma) \Sigma^{-1} S) \\
+&= \text{tr}\Big((\Sigma^{-1} - \Sigma^{-1} S \Sigma^{-1}) d\Sigma\Big)
+\end{aligned}
+$$
+
    Setting $\nabla_\Sigma f = \mathbf{0}$ (and using $\Sigma^T = \Sigma$) gives $\Sigma^{-1} = \Sigma^{-1} S \Sigma^{-1} \implies \hat{\Sigma} = S$ (the sample covariance is the exact MLE!).
 
 ---
@@ -74,7 +98,11 @@ For constant matrices $A, B$ and variable $X$:
 Compute $\nabla_X \text{tr}(A X^T B)$ for general matrices $A, B$.
 
 **Solution:**
-$$df = \text{tr}\big(A (dX)^T B\big) = \text{tr}\big(B A (dX)^T\big) = \text{tr}\big((BA (dX)^T)^T\big) = \text{tr}\big((dX) A^T B^T\big) = \text{tr}\big(A^T B^T dX\big)$$
+
+$$
+df = \text{tr}\big(A (dX)^T B\big) = \text{tr}\big(B A (dX)^T\big) = \text{tr}\big((BA (dX)^T)^T\big) = \text{tr}\big((dX) A^T B^T\big) = \text{tr}\big(A^T B^T dX\big)
+$$
+
 Comparing with $\text{tr}(G^T dX)$, we get $G^T = A^T B^T \implies \nabla_X \text{tr}(A X^T B) = (A^T B^T)^T = B A$.
 
 ### Numerical 2: Evaluating $\nabla_X \log\det(X)$ at a $2 \times 2$ Matrix
@@ -82,7 +110,24 @@ Let $X = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$. Compute $\nabla_X \log\d
 
 **Solution:**
 $\nabla_X \log\det(X) = X^{-T}$. Since $X$ is symmetric with $\det(X) = 4 - 1 = 3$:
-$$X^{-T} = X^{-1} = \frac{1}{3}\begin{bmatrix} 2 & -1 \\ -1 & 2 \end{bmatrix}$$
+
+$$
+X^{-T} = X^{-1} = \frac{1}{3}\begin{bmatrix} 2 & -1 \\ -1 & 2 \end{bmatrix}
+$$
+
+---
+
+### Numerical 3: Quadratic Form Gradient $\nabla_{\mathbf{w}} \frac{1}{2}\|X\mathbf{w} - \mathbf{y}\|_2^2$
+
+Let $X = \begin{bmatrix} 1 & 0 \\ 1 & 2 \end{bmatrix}$, $\mathbf{y} = [1, 5]^T$, and $\mathbf{w} = [1, 1]^T$. Compute $\nabla_{\mathbf{w}} f = X^T(X\mathbf{w} - \mathbf{y})$.
+
+**Solution:**
+1. Residual: $X\mathbf{w} - \mathbf{y} = [1, 3]^T - [1, 5]^T = [0, -2]^T$.
+2. Gradient: $X^T [0, -2]^T = \begin{bmatrix} 1 & 1 \\ 0 & 2 \end{bmatrix}\begin{bmatrix} 0 \\ -2 \end{bmatrix} = \mathbf{[-2, -4]^T}$.
+
+### Numerical 4: Frobenius Norm Derivative $\nabla_W \|A W\|_F^2$
+
+Using $df = \text{tr}(2 (AW)^T A\, dW) = \text{tr}(2 W^T A^T A\, dW)$, we read off $\nabla_W \|AW\|_F^2 = 2 A^T A W$. For $A = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$ and $W = I_2$, $\nabla_W f = 2 A^T A = 2\begin{bmatrix} 1 & 1 \\ 1 & 2 \end{bmatrix} = \mathbf{\begin{bmatrix} 2 & 2 \\ 2 & 4 \end{bmatrix}}$.
 
 ---
 

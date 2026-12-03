@@ -14,7 +14,11 @@ In Week 2, we saw that the Bellman Optimality Equation for $V^*$ is **non-linear
 ## 2. Key Idea & Geometric Interpretation
 
 Think of the space of all value functions $\mathbb{R}^{|\mathcal{S}|}$ as a metric space equipped with the **Supremum ($L_\infty$) Distance**:
-$$\|U - V\|_\infty \triangleq \max_{s \in \mathcal{S}} |U(s) - V(s)|$$
+
+$$
+\|U - V\|_\infty \triangleq \max_{s \in \mathcal{S}} |U(s) - V(s)|
+$$
+
 Applying the Bellman operator $\mathcal{T}^*$ acts like a **photocopier set to $\gamma$ zoom (e.g., 90%)**: no matter how far apart two vectors $U$ and $V$ start, after one application of $\mathcal{T}^*$, their worst-case distance shrinks by at least a factor of $\gamma < 1$. Repeating this infinitely collapses *every* starting point to a single fixed point $V^*$.
 
 ---
@@ -23,19 +27,32 @@ Applying the Bellman operator $\mathcal{T}^*$ acts like a **photocopier set to $
 
 ### 3.1 Bellman Operators
 Define $\mathcal{T}^\pi, \mathcal{T}^* : \mathbb{R}^{|\mathcal{S}|} \to \mathbb{R}^{|\mathcal{S}|}$:
-$$(\mathcal{T}^\pi V)(s) = \sum_{a \in \mathcal{A}} \pi(a \mid s)\Big[\mathcal{R}(s,a) + \gamma \sum_{s' \in \mathcal{S}} \mathcal{P}(s' \mid s,a) V(s')\Big]$$
-$$(\mathcal{T}^* V)(s) = \max_{a \in \mathcal{A}} \Big[\mathcal{R}(s,a) + \gamma \sum_{s' \in \mathcal{S}} \mathcal{P}(s' \mid s,a) V(s')\Big]$$
+
+$$
+(\mathcal{T}^\pi V)(s) = \sum_{a \in \mathcal{A}} \pi(a \mid s)\Big[\mathcal{R}(s,a) + \gamma \sum_{s' \in \mathcal{S}} \mathcal{P}(s' \mid s,a) V(s')\Big]
+$$
+
+$$
+(\mathcal{T}^* V)(s) = \max_{a \in \mathcal{A}} \Big[\mathcal{R}(s,a) + \gamma \sum_{s' \in \mathcal{S}} \mathcal{P}(s' \mid s,a) V(s')\Big]
+$$
 
 ### 3.2 Proof: $\mathcal{T}^*$ is a $\gamma$-Contraction in $L_\infty$ Norm
 Let $U, V \in \mathbb{R}^{|\mathcal{S}|}$ be arbitrary. Using the elementary inequality $\big|\max_a f(a) - \max_a g(a)\big| \le \max_a |f(a) - g(a)|$:
-$$\begin{aligned}
+
+$$
+\begin{aligned}
 |(\mathcal{T}^* U)(s) - (\mathcal{T}^* V)(s)|
 &\le \max_{a \in \mathcal{A}} \left| \gamma \sum_{s' \in \mathcal{S}} \mathcal{P}(s' \mid s,a) \big(U(s') - V(s')\big) \right| \\
 &\le \gamma \max_{a \in \mathcal{A}} \sum_{s' \in \mathcal{S}} \mathcal{P}(s' \mid s,a)\, |U(s') - V(s')| \\
 &\le \gamma \max_{a \in \mathcal{A}} \sum_{s' \in \mathcal{S}} \mathcal{P}(s' \mid s,a)\, \|U - V\|_\infty = \gamma \|U - V\|_\infty
-\end{aligned}$$
+\end{aligned}
+$$
+
 Taking $\max_{s \in \mathcal{S}}$ on the LHS:
-$$\|\mathcal{T}^* U - \mathcal{T}^* V\|_\infty \le \gamma \|U - V\|_\infty \quad \blacksquare$$
+
+$$
+\|\mathcal{T}^* U - \mathcal{T}^* V\|_\infty \le \gamma \|U - V\|_\infty \quad \blacksquare
+$$
 
 By the **Banach Fixed-Point Theorem** (since $(\mathbb{R}^{|\mathcal{S}|}, \|\cdot\|_\infty)$ is a complete metric space and $\gamma \in [0, 1)$):
 1. $\mathcal{T}^*$ has a **unique fixed point** $V^*$ satisfying $\mathcal{T}^* V^* = V^*$.
@@ -54,7 +71,10 @@ By the **Banach Fixed-Point Theorem** (since $(\mathbb{R}^{|\mathcal{S}|}, \|\cd
 
 ### Policy Improvement Theorem (Proof Sketch)
 If $\pi'(s)$ satisfies $Q^\pi(s, \pi'(s)) \ge V^\pi(s)$ for all $s$:
-$$V^\pi(s) \le Q^\pi(s, \pi'(s)) = \mathbb{E}_{\pi'}[R_{t+1} + \gamma V^\pi(S_{t+1}) \mid S_t = s] \le \mathbb{E}_{\pi'}[R_{t+1} + \gamma R_{t+2} + \gamma^2 V^\pi(S_{t+2}) \mid S_t = s] \le \dots \le V^{\pi'}(s)$$
+
+$$
+V^\pi(s) \le Q^\pi(s, \pi'(s)) = \mathbb{E}_{\pi'}[R_{t+1} + \gamma V^\pi(S_{t+1}) \mid S_t = s] \le \mathbb{E}_{\pi'}[R_{t+1} + \gamma R_{t+2} + \gamma^2 V^\pi(S_{t+2}) \mid S_t = s] \le \dots \le V^{\pi'}(s)
+$$
 
 ---
 
@@ -72,6 +92,28 @@ Start with $V_0 = [0, 0]^T$:
 - **Gauss–Seidel (In-Place) Sweep 1 ($s_1$ then $s_2$):**
   - Update $s_1$ first: $V(s_1) \leftarrow \mathbf{4.0}$.
   - Immediately use $V(s_1) = 4.0$ to update $s_2$: $V(s_2) \leftarrow \max(1 + 0.5(0),\ 0 + 0.5(4.0)) = \mathbf{2.0}$ *(already reaches $2.0$ in 1 sweep instead of 2!)*.
+
+---
+
+### Numerical 2: Policy Iteration (Evaluation + Greedy Improvement)
+
+In a 2-state MDP ($\gamma = 0.5$), policy $\pi_0$ gives $V^{\pi_0}(s_1) = 2.0, V^{\pi_0}(s_2) = 4.0$. At state $s_1$, action $a_1$ (current) gives $r = 1.0$, transitions $[1.0, 0.0]$; action $a_2$ gives $r = 1.5$, transitions $[0.0, 1.0]$. Perform one Policy Improvement step at $s_1$.
+
+**Solution:**
+- $Q^{\pi_0}(s_1, a_1) = 1.0 + 0.5(2.0) = 2.0 = V^{\pi_0}(s_1)$.
+- $Q^{\pi_0}(s_1, a_2) = 1.5 + 0.5(4.0) = 3.5 > 2.0$.
+Greedy improvement switches $\pi_1(s_1) = a_2$, strictly increasing $V^{\pi_1}(s_1) \ge 3.5$!
+
+### Numerical 3: Contraction Error Bound for Asynchronous VI
+
+Suppose $\|V_k - V_{k-1}\|_\infty = 0.25$ and $\gamma = 0.8$. What is the guaranteed bound on $\|V_k - V^*\|_\infty$?
+
+**Solution:**
+By the standard Bellman residual bound $\|V_k - V^*\|_\infty \le \frac{\gamma}{1 - \gamma}\|V_k - V_{k-1}\|_\infty$:
+
+$$
+\|V_k - V^*\|_\infty \le \frac{0.8}{1 - 0.8}(0.25) = 4.0 \times 0.25 = \mathbf{1.0}
+$$
 
 ---
 

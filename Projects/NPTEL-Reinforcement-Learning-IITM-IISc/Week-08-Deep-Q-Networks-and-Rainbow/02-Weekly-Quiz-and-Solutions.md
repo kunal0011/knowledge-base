@@ -26,9 +26,16 @@ In a buffer of $N = 3$ transitions with priorities $p = [4, 1, 1]$ and $\alpha =
 <summary>Reveal Detailed Solution</summary>
 
 1. Sampling probability:
-   $$P(0) = \frac{4^1}{4^1 + 1^1 + 1^1} = \frac{4}{6} = \mathbf{\frac{2}{3} \approx 0.6667}$$
+
+$$
+P(0) = \frac{4^1}{4^1 + 1^1 + 1^1} = \frac{4}{6} = \mathbf{\frac{2}{3} \approx 0.6667}
+$$
+
 2. Importance Sampling weight:
-   $$w_0 = \left(3 \times \frac{2}{3}\right)^{-0.5} = 2^{-0.5} = \frac{1}{\sqrt{2}} \approx \mathbf{0.7071}$$
+
+$$
+w_0 = \left(3 \times \frac{2}{3}\right)^{-0.5} = 2^{-0.5} = \frac{1}{\sqrt{2}} \approx \mathbf{0.7071}
+$$
 
 </details>
 

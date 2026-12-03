@@ -52,7 +52,11 @@ In a **Sparse Autoencoder**, target sparsity is $\rho = 0.1$ and a hidden unit h
 **Correct Answer:** **`0`**
 
 **Step-by-Step Explanation:**
-$$D_{\text{KL}}(0.1 \| 0.1) = 0.1 \ln\left(\frac{0.1}{0.1}\right) + 0.9 \ln\left(\frac{0.9}{0.9}\right) = 0.1(0) + 0.9(0) = 0$$
+
+$$
+D_{\text{KL}}(0.1 \| 0.1) = 0.1 \ln\left(\frac{0.1}{0.1}\right) + 0.9 \ln\left(\frac{0.9}{0.9}\right) = 0.1(0) + 0.9(0) = 0
+$$
+
 The KL divergence is minimized (and equals $0$) iff $\hat{\rho} = \rho$.
 
 </details>
@@ -61,7 +65,11 @@ The KL divergence is minimized (and equals $0$) iff $\hat{\rho} = \rho$.
 
 ### Question 4 (Numerical)
 A 1-layer **Contractive Autoencoder** has a sigmoid encoder $\mathbf{h} = \sigma(W\mathbf{x} + \mathbf{b})$ with $k = 2$ hidden units and weight matrix:
-$$W = \begin{bmatrix} 1 & 2 \\ -2 & 1 \end{bmatrix}$$
+
+$$
+W = \begin{bmatrix} 1 & 2 \\ -2 & 1 \end{bmatrix}
+$$
+
 At a particular input $\mathbf{x}$, the hidden activations are $h_1 = 0.5$ and $h_2 = 0.2$. Compute the Jacobian Frobenius norm squared $\|J_f(\mathbf{x})\|_F^2$. *(Round to 4 decimal places.)*
 
 <details>
@@ -78,7 +86,10 @@ Using $\|J_f(\mathbf{x})\|_F^2 = \sum_{j=1}^2 \big(h_j(1 - h_j)\big)^2 \|W_{j,:}
    - $(h_1(1 - h_1))^2 = (0.5 \times 0.5)^2 = (0.25)^2 = 0.0625$
    - $(h_2(1 - h_2))^2 = (0.2 \times 0.8)^2 = (0.16)^2 = 0.0256$
 3. Sum:
-   $$\|J_f(\mathbf{x})\|_F^2 = 0.0625(5) + 0.0256(5) = 0.3125 + 0.1280 = 0.4405$$
+
+$$
+\|J_f(\mathbf{x})\|_F^2 = 0.0625(5) + 0.0256(5) = 0.3125 + 0.1280 = 0.4405
+$$
 
 </details>
 

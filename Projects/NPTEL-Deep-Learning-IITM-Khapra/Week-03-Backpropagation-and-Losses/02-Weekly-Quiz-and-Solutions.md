@@ -79,7 +79,10 @@ Suppose $z = x_1 x_2 + x_1^2$ at $(x_1, x_2) = (2, 3)$, and $\mathcal{L} = \frac
    - $\frac{\partial \mathcal{L}}{\partial z} = z = 10$.
    - $\frac{\partial \mathcal{L}}{\partial u} = 10$, $\frac{\partial \mathcal{L}}{\partial v} = 10$.
    - $x_1$ feeds into both $u$ and $v$:
-     $$\frac{\partial \mathcal{L}}{\partial x_1} = \frac{\partial \mathcal{L}}{\partial u} \frac{\partial u}{\partial x_1} + \frac{\partial \mathcal{L}}{\partial v} \frac{\partial v}{\partial x_1} = 10(x_2) + 10(2x_1) = 10(3) + 10(4) = 30 + 40 = 70$$
+
+$$
+\frac{\partial \mathcal{L}}{\partial x_1} = \frac{\partial \mathcal{L}}{\partial u} \frac{\partial u}{\partial x_1} + \frac{\partial \mathcal{L}}{\partial v} \frac{\partial v}{\partial x_1} = 10(x_2) + 10(2x_1) = 10(3) + 10(4) = 30 + 40 = 70
+$$
 
 </details>
 
@@ -95,7 +98,10 @@ A layer has $\mathbf{h}^{(l-1)} = [2.0, -1.0, 0.5]^T$ and error signal $\boldsym
 
 **Step-by-Step Explanation:**
 Using $\frac{\partial \mathcal{L}}{\partial W^{(l)}} = \boldsymbol{\delta}^{(l)} (\mathbf{h}^{(l-1)})^T$:
-$$\left(\frac{\partial \mathcal{L}}{\partial W^{(l)}}\right)_{1,2} = \delta^{(l)}_1 \cdot h^{(l-1)}_2 = 0.4 \times (-1.0) = -0.4$$
+
+$$
+\left(\frac{\partial \mathcal{L}}{\partial W^{(l)}}\right)_{1,2} = \delta^{(l)}_1 \cdot h^{(l-1)}_2 = 0.4 \times (-1.0) = -0.4
+$$
 
 </details>
 

@@ -60,9 +60,16 @@ Compute the DPO logit $u = \hat{r}_\theta(x, y_w) - \hat{r}_\theta(x, y_l)$ and 
    - $\hat{r}_w = 0.2 \times 2.5 = 0.5$
    - $\hat{r}_l = 0.2 \times (-1.5) = -0.3$
 2. Compute the margin (logit):
-   $$u = \hat{r}_w - \hat{r}_l = 0.5 - (-0.3) = 0.8$$
+
+$$
+u = \hat{r}_w - \hat{r}_l = 0.5 - (-0.3) = 0.8
+$$
+
 3. Compute the gradient weight $\sigma(-u)$:
-   $$\sigma(-0.8) = \frac{1}{1 + e^{0.8}} \approx \frac{1}{1 + 2.2255} = \frac{1}{3.2255} \approx 0.310$$
+
+$$
+\sigma(-0.8) = \frac{1}{1 + e^{0.8}} \approx \frac{1}{1 + 2.2255} = \frac{1}{3.2255} \approx 0.310
+$$
 
 </details>
 
@@ -79,7 +86,11 @@ In GRPO, a prompt generates $G = 5$ completions with verifiable rewards $r = [1,
 **Step-by-Step Explanation:**
 1. Mean: $\mu = \frac{1+1+0+0+0}{5} = 0.4$.
 2. Variance:
-   $$\sigma^2 = \frac{2(1 - 0.4)^2 + 3(0 - 0.4)^2}{5} = \frac{2(0.36) + 3(0.16)}{5} = \frac{0.72 + 0.48}{5} = \frac{1.20}{5} = 0.24$$
+
+$$
+\sigma^2 = \frac{2(1 - 0.4)^2 + 3(0 - 0.4)^2}{5} = \frac{2(0.36) + 3(0.16)}{5} = \frac{0.72 + 0.48}{5} = \frac{1.20}{5} = 0.24
+$$
+
 3. Standard deviation: $\sigma = \sqrt{0.24} \approx 0.4899$.
 4. Advantages:
    - Correct ($r_i = 1$): $\frac{1 - 0.4}{0.4899} = \frac{0.6}{0.4899} \approx +1.225$
@@ -122,7 +133,11 @@ In GRPO, why is the $k_3$ KL estimator $\frac{\pi_{\text{ref}}}{\pi_\theta} - \l
 
 **Step-by-Step Explanation:**
 Let $x = \frac{\pi_{\text{ref}}(a \mid s)}{\pi_\theta(a \mid s)} > 0$. Taking expectation under $a \sim \pi_\theta(\cdot \mid s)$:
-$$\mathbb{E}_{a \sim \pi_\theta}[x] = \sum_a \pi_\theta(a\mid s) \frac{\pi_{\text{ref}}(a\mid s)}{\pi_\theta(a\mid s)} = \sum_a \pi_{\text{ref}}(a\mid s) = 1$$
+
+$$
+\mathbb{E}_{a \sim \pi_\theta}[x] = \sum_a \pi_\theta(a\mid s) \frac{\pi_{\text{ref}}(a\mid s)}{\pi_\theta(a\mid s)} = \sum_a \pi_{\text{ref}}(a\mid s) = 1
+$$
+
 Therefore $\mathbb{E}[x - 1 - \log x] = 1 - 1 - \mathbb{E}[\log(\pi_{\text{ref}}/\pi_\theta)] = D_{\text{KL}}(\pi_\theta \| \pi_\text{ref})$ (exact unbiasedness!). Moreover, by $x - 1 \ge \ln x$ for all $x > 0$, every single sample is guaranteed $\ge 0$ with significantly lower variance.
 
 </details>

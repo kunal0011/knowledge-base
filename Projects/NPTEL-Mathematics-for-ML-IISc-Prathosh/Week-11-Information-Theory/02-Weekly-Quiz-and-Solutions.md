@@ -33,8 +33,14 @@ Let $P = [0.5, 0.5]$ and $Q = [0.25, 0.75]$. Compute $D_{\text{KL}}(P \| Q)$ in 
 **Correct Answer:** **`0.2075` bits**
 
 **Step-by-Step Explanation:**
-$$D_{\text{KL}}(P \| Q) = 0.5\log_2\left(\frac{0.5}{0.25}\right) + 0.5\log_2\left(\frac{0.5}{0.75}\right) = 0.5\log_2(2) + 0.5\log_2\left(\frac{2}{3}\right)$$
-$$= 0.5(1) + 0.5(1 - \log_2 3) = 1 - 0.5(1.58496) = 1 - 0.79248 = 0.20752 \approx 0.2075 \text{ bits}$$
+
+$$
+D_{\text{KL}}(P \| Q) = 0.5\log_2\left(\frac{0.5}{0.25}\right) + 0.5\log_2\left(\frac{0.5}{0.75}\right) = 0.5\log_2(2) + 0.5\log_2\left(\frac{2}{3}\right)
+$$
+
+$$
+= 0.5(1) + 0.5(1 - \log_2 3) = 1 - 0.5(1.58496) = 1 - 0.79248 = 0.20752 \approx 0.2075 \text{ bits}
+$$
 
 </details>
 

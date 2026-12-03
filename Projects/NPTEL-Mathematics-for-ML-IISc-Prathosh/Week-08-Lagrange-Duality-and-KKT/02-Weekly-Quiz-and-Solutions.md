@@ -26,7 +26,11 @@ For each fixed $\mathbf{x}$, $\mathcal{L}(\mathbf{x}, \boldsymbol{\lambda}, \bol
 
 ### Question 2 (Numerical)
 Consider the optimization problem:
-$$\min_{x \in \mathbb{R}} \; (x - 5)^2 \quad \text{subject to} \quad x \le 3$$
+
+$$
+\min_{x \in \mathbb{R}} \; (x - 5)^2 \quad \text{subject to} \quad x \le 3
+$$
+
 Find the primal optimal $x^*$, the KKT Lagrange multiplier $\lambda^*$, and the optimal objective value $p^*$.
 
 <details>
@@ -40,7 +44,11 @@ Write the constraint as $g(x) = x - 3 \le 0$.
 2. Stationarity: $\frac{\partial \mathcal{L}}{\partial x} = 2(x - 5) + \lambda = 0$.
 3. Try $\lambda = 0$: $x = 5$, which violates $x \le 3$.
 4. Therefore the constraint must be active ($x^* = 3$):
-   $$2(3 - 5) + \lambda^* = 0 \implies -4 + \lambda^* = 0 \implies \lambda^* = 4 \ge 0$$
+
+$$
+2(3 - 5) + \lambda^* = 0 \implies -4 + \lambda^* = 0 \implies \lambda^* = 4 \ge 0
+$$
+
 5. Optimal value: $p^* = (3 - 5)^2 = 4$.
 
 </details>
@@ -75,8 +83,14 @@ In a Soft-Margin SVM with box constraints $0 \le \alpha_i \le C$ where $C = 2.0$
 **Correct Answer:** **`0.5`**
 
 **Step-by-Step Explanation:**
-$$\sum_{i=1}^4 \alpha_i y_i = (1.5)(+1) + (0.0)(+1) + (1.0)(-1) + \alpha_4(-1) = 0$$
-$$1.5 - 1.0 - \alpha_4 = 0 \implies \alpha_4 = 0.5 \in [0, 2.0]$$
+
+$$
+\sum_{i=1}^4 \alpha_i y_i = (1.5)(+1) + (0.0)(+1) + (1.0)(-1) + \alpha_4(-1) = 0
+$$
+
+$$
+1.5 - 1.0 - \alpha_4 = 0 \implies \alpha_4 = 0.5 \in [0, 2.0]
+$$
 
 </details>
 

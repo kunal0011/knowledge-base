@@ -53,7 +53,10 @@ A ReLU layer has $n_{\text{in}} = 50$ inputs and $n_{\text{out}} = 200$ outputs.
 
 **Step-by-Step Explanation:**
 $\text{Uniform}(-a, a)$ has variance $\frac{a^2}{3}$. Setting this equal to He variance $\frac{2}{n_{\text{in}}}$:
-$$\frac{a^2}{3} = \frac{2}{50} \implies a^2 = \frac{6}{50} = 0.12 \implies a = \sqrt{0.12} \approx 0.3464$$
+
+$$
+\frac{a^2}{3} = \frac{2}{50} \implies a^2 = \frac{6}{50} = 0.12 \implies a = \sqrt{0.12} \approx 0.3464
+$$
 
 </details>
 
@@ -69,9 +72,17 @@ Compute the **RMSNorm** output for the vector $\mathbf{x} = [3.0, 4.0]^T$ with $
 
 **Step-by-Step Explanation:**
 1. Compute RMS of $\mathbf{x}$ ($d = 2$):
-   $$\text{RMS}(\mathbf{x}) = \sqrt{\frac{3^2 + 4^2}{2}} = \sqrt{\frac{9 + 16}{2}} = \sqrt{12.5} \approx 3.5355$$
+
+$$
+\text{RMS}(\mathbf{x}) = \sqrt{\frac{3^2 + 4^2}{2}} = \sqrt{\frac{9 + 16}{2}} = \sqrt{12.5} \approx 3.5355
+$$
+
 2. Normalize:
-   $$\mathbf{y} = \frac{[3.0, 4.0]^T}{3.5355} \approx [0.8485, 1.1314]^T \approx [0.849, 1.131]^T$$
+
+$$
+\mathbf{y} = \frac{[3.0, 4.0]^T}{3.5355} \approx [0.8485, 1.1314]^T \approx [0.849, 1.131]^T
+$$
+
 Note that RMSNorm does **not** subtract the mean ($3.5$), unlike LayerNorm.
 
 </details>

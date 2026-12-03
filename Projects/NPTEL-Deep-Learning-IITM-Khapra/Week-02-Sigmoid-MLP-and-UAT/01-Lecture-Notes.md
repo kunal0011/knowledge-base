@@ -30,7 +30,11 @@ Even more remarkably: once we stack just **one hidden layer** of sigmoid (or ReL
 How can a sum of sigmoids $\sum_{j=1}^M \alpha_j \sigma(w_j x + b_j)$ build *any* continuous 1D curve $f(x)$ on $[0, 1]$?
 1. **Steep Sigmoid $\to$ Step:** Make $w$ huge (e.g., $w = 1000$) and set $b = -w \cdot c$. Then $\sigma(w(x - c))$ is $0$ for $x < c$ and $1$ for $x > c$.
 2. **Two Opposite Steps $\to$ Tower (Bump) Function:** Subtract a shifted step from an unshifted step:
-   $$\tau_j(x) = \sigma\big(w(x - a_j)\big) - \sigma\big(w(x - b_j)\big)$$
+
+$$
+\tau_j(x) = \sigma\big(w(x - a_j)\big) - \sigma\big(w(x - b_j)\big)
+$$
+
    This equals $\approx 1$ inside $[a_j, b_j]$ and $\approx 0$ outside!
 3. **Weighted Sum of Towers $\to$ Riemann Approximation:** Multiply each tower $\tau_j(x)$ by height $h_j = f\big(\frac{a_j + b_j}{2}\big)$ and sum them up! Just like Riemann integration approximates any continuous curve with thin rectangles, an MLP with $2K$ hidden neurons builds $K$ rectangles to approximate $f(x)$ to error $< \epsilon$.
 
@@ -42,23 +46,44 @@ In $d$ dimensions, $2d$ hyperplanes bound a $d$-dimensional hypercube (tower), a
 
 ### 3.1 Derivatives of Common Activations
 **Sigmoid Derivative:**
-$$\sigma(z) = (1 + e^{-z})^{-1}$$
-$$\frac{d\sigma}{dz} = -(1 + e^{-z})^{-2}(-e^{-z}) = \frac{e^{-z}}{(1 + e^{-z})^2} = \frac{1}{1 + e^{-z}} \cdot \frac{e^{-z}}{1 + e^{-z}} = \sigma(z)\big(1 - \sigma(z)\big)$$
+
+$$
+\sigma(z) = (1 + e^{-z})^{-1}
+$$
+
+$$
+\frac{d\sigma}{dz} = -(1 + e^{-z})^{-2}(-e^{-z}) = \frac{e^{-z}}{(1 + e^{-z})^2} = \frac{1}{1 + e^{-z}} \cdot \frac{e^{-z}}{1 + e^{-z}} = \sigma(z)\big(1 - \sigma(z)\big)
+$$
+
 Since $\sigma(z) \in (0, 1)$, by AM-GM, $\sigma(z)(1 - \sigma(z)) \le \left(\frac{\sigma + (1-\sigma)}{2}\right)^2 = \mathbf{0.25}$! Multiplying $L$ such derivatives in an $L$-layer deep net shrinks gradients by at least $(0.25)^L$ (**vanishing gradient**).
 
 **$\tanh$ Derivative:**
-$$\tanh(z) = \frac{\sinh(z)}{\cosh(z)} \implies \frac{d}{dz}\tanh(z) = \frac{\cosh^2(z) - \sinh^2(z)}{\cosh^2(z)} = 1 - \tanh^2(z)$$
+
+$$
+\tanh(z) = \frac{\sinh(z)}{\cosh(z)} \implies \frac{d}{dz}\tanh(z) = \frac{\cosh^2(z) - \sinh^2(z)}{\cosh^2(z)} = 1 - \tanh^2(z)
+$$
 
 ### 3.2 MLP Forward Equations & Representation Power
 An $L$-layer MLP maps $\mathbf{h}^{(0)} = \mathbf{x} \in \mathbb{R}^{d_0}$ to $\hat{\mathbf{y}} \in \mathbb{R}^{d_L}$ via:
-$$\mathbf{a}^{(l)} = W^{(l)} \mathbf{h}^{(l-1)} + \mathbf{b}^{(l)}, \qquad \mathbf{h}^{(l)} = g^{(l)}\big(\mathbf{a}^{(l)}\big), \qquad l = 1, \dots, L$$
+
+$$
+\mathbf{a}^{(l)} = W^{(l)} \mathbf{h}^{(l-1)} + \mathbf{b}^{(l)}, \qquad \mathbf{h}^{(l)} = g^{(l)}\big(\mathbf{a}^{(l)}\big), \qquad l = 1, \dots, L
+$$
+
 **Why Nonlinearity is Mandatory:** If $g^{(l)}(z) = z$ (linear), then:
-$$\hat{\mathbf{y}} = W^{(L)} W^{(L-1)} \cdots W^{(1)} \mathbf{x} + \tilde{\mathbf{b}} = W_{\text{eff}} \mathbf{x} + \tilde{\mathbf{b}}$$
+
+$$
+\hat{\mathbf{y}} = W^{(L)} W^{(L-1)} \cdots W^{(1)} \mathbf{x} + \tilde{\mathbf{b}} = W_{\text{eff}} \mathbf{x} + \tilde{\mathbf{b}}
+$$
+
 Any depth of linear layers collapses to a **single affine transformation**!
 
 ### 3.3 Universal Approximation Theorem (Formal Statement)
 **Theorem (Cybenko, 1989; Hornik, 1991):** Let $\sigma : \mathbb{R} \to \mathbb{R}$ be any continuous, non-constant, bounded (or non-polynomial, Leshno et al. 1993) activation function. Let $K \subset \mathbb{R}^d$ be compact, and let $f \in C(K)$ be any continuous function on $K$. For any $\epsilon > 0$, there exists an integer $M$ (hidden width), weights $\mathbf{w}_j \in \mathbb{R}^d$, biases $b_j \in \mathbb{R}$, and output weights $\alpha_j \in \mathbb{R}$ such that:
-$$F(\mathbf{x}) = \sum_{j=1}^M \alpha_j \, \sigma(\mathbf{w}_j^T \mathbf{x} + b_j) \quad \text{satisfies} \quad \sup_{\mathbf{x} \in K} |F(\mathbf{x}) - f(\mathbf{x})| < \epsilon$$
+
+$$
+F(\mathbf{x}) = \sum_{j=1}^M \alpha_j \, \sigma(\mathbf{w}_j^T \mathbf{x} + b_j) \quad \text{satisfies} \quad \sup_{\mathbf{x} \in K} |F(\mathbf{x}) - f(\mathbf{x})| < \epsilon
+$$
 
 **Why Deep Networks Instead of Width-1 Shallow Networks?**
 UAT guarantees *existence*, not *efficiency*. In the worst case, a 1-hidden-layer network requires $M = O((1/\epsilon)^d)$ neurons (exponential in dimension $d$), whereas deep networks represent hierarchical/compositional functions (like parity or radial functions) with **exponentially fewer** parameters (Telgarsky, 2016; Eldan & Shamir, 2016).
@@ -91,8 +116,32 @@ A 5-layer MLP uses sigmoid activations at all 4 hidden layers, with unit weights
 
 **Solution:**
 Since $\max_z \sigma'(z) = \sigma(0)(1 - \sigma(0)) = 0.5 \times 0.5 = 0.25$:
-$$\prod_{l=1}^4 \sigma'(a^{(l)}) \le (0.25)^4 = \frac{1}{256} \approx 0.0039$$
+
+$$
+\prod_{l=1}^4 \sigma'(a^{(l)}) \le (0.25)^4 = \frac{1}{256} \approx 0.0039
+$$
+
 Over 99.6% of the gradient signal is attenuated purely by the sigmoid derivatives!
+
+---
+
+### Numerical 3: 2-Layer ReLU MLP Computing XOR
+
+Verify that $f(x_1, x_2) = \text{ReLU}(x_1 + x_2) - 2\,\text{ReLU}(x_1 + x_2 - 1)$ computes $\text{XOR}(x_1, x_2)$ on $\{0, 1\}^2$.
+
+**Solution:**
+- $(0, 0)$: $\text{ReLU}(0) - 2\,\text{ReLU}(-1) = 0 - 0 = \mathbf{0}$.
+- $(0, 1)$: $\text{ReLU}(1) - 2\,\text{ReLU}(0) = 1 - 0 = \mathbf{1}$.
+- $(1, 0)$: $\text{ReLU}(1) - 2\,\text{ReLU}(0) = 1 - 0 = \mathbf{1}$.
+- $(1, 1)$: $\text{ReLU}(2) - 2\,\text{ReLU}(1) = 2 - 2 = \mathbf{0}$.
+
+### Numerical 4: $\tanh$ vs. Sigmoid Derivative at $z = 1.0$
+
+Compute $\sigma'(1.0)$ and $\tanh'(1.0)$ given $\sigma(1.0) \approx 0.7311$ and $\tanh(1.0) \approx 0.7616$.
+
+**Solution:**
+- $\sigma'(1.0) = 0.7311(1 - 0.7311) = 0.7311 \times 0.2689 \approx \mathbf{0.1966}$.
+- $\tanh'(1.0) = 1 - (0.7616)^2 = 1 - 0.5800 = \mathbf{0.4200}$.
 
 ---
 

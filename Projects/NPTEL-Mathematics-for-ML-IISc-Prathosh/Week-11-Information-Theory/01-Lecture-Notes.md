@@ -21,11 +21,22 @@ In **1948**, **Claude Shannon** founded Information Theory by quantifying inform
 
 ### 2.1 Entropy, Cross-Entropy, and KL Divergence
 - **Shannon Entropy $H(P)$:** Minimum average bits per symbol needed to losslessly compress data from $P$:
-  $$H(P) = -\sum_x p(x) \log p(x) = \mathbb{E}_{x \sim P}[-\log p(x)] \ge 0$$
+
+$$
+H(P) = -\sum_x p(x) \log p(x) = \mathbb{E}_{x \sim P}[-\log p(x)] \ge 0
+$$
+
 - **Cross-Entropy $H(P, Q)$:** Average bits per symbol used when data comes from $P$, but you build your compression code assuming $Q$:
-  $$H(P, Q) = -\sum_x p(x) \log q(x) = H(P) + D_{\text{KL}}(P \| Q)$$
+
+$$
+H(P, Q) = -\sum_x p(x) \log q(x) = H(P) + D_{\text{KL}}(P \| Q)
+$$
+
 - **KL Divergence (Relative Entropy) $D_{\text{KL}}(P \| Q)$:** The **extra** bits wasted by assuming $Q$ instead of $P$:
-  $$D_{\text{KL}}(P \| Q) = \sum_x p(x) \log \frac{p(x)}{q(x)} = \mathbb{E}_{x \sim P}\left[\log \frac{p(x)}{q(x)}\right]$$
+
+$$
+D_{\text{KL}}(P \| Q) = \sum_x p(x) \log \frac{p(x)}{q(x)} = \mathbb{E}_{x \sim P}\left[\log \frac{p(x)}{q(x)}\right]
+$$
 
 ### 2.2 Asymmetry of KL: Forward KL (Mode-Covering) vs. Reverse KL (Mode-Seeking)
 Because $D_{\text{KL}}(P \| Q) \neq D_{\text{KL}}(Q \| P)$:
@@ -40,12 +51,20 @@ Because $D_{\text{KL}}(P \| Q) \neq D_{\text{KL}}(Q \| P)$:
 **Theorem:** For any two probability distributions $P, Q$, $D_{\text{KL}}(P \| Q) \ge 0$, with equality **iff** $P = Q$ almost everywhere.
 
 **Proof (via Jensen's Inequality):** Since $-\ln(\cdot)$ is **strictly convex** on $(0, \infty)$:
-$$D_{\text{KL}}(P \| Q) = \mathbb{E}_{x \sim P}\left[-\ln \frac{q(x)}{p(x)}\right] \ge -\ln \left(\mathbb{E}_{x \sim P}\left[\frac{q(x)}{p(x)}\right]\right) = -\ln\left(\sum_{x : p(x) > 0} p(x) \frac{q(x)}{p(x)}\right) = -\ln\left(\sum_{x} q(x)\right) \ge -\ln(1) = 0$$
+
+$$
+D_{\text{KL}}(P \| Q) = \mathbb{E}_{x \sim P}\left[-\ln \frac{q(x)}{p(x)}\right] \ge -\ln \left(\mathbb{E}_{x \sim P}\left[\frac{q(x)}{p(x)}\right]\right) = -\ln\left(\sum_{x : p(x) > 0} p(x) \frac{q(x)}{p(x)}\right) = -\ln\left(\sum_{x} q(x)\right) \ge -\ln(1) = 0
+$$
+
 Because $-\ln$ is *strictly* convex, equality holds iff $\frac{q(x)}{p(x)}$ is constant on the support of $P$ (and $\sum q(x) = 1$), i.e., $q(x) = p(x)$ everywhere! $\qquad \blacksquare$
 
 ### 3.2 Mutual Information $I(X; Y)$ & Chain Rules
 **Mutual Information** measures the reduction in uncertainty about $X$ after observing $Y$:
-$$I(X; Y) = D_{\text{KL}}\big(P(X, Y) \,\|\, P(X)P(Y)\big) = H(X) - H(X \mid Y) = H(Y) - H(Y \mid X) = H(X) + H(Y) - H(X, Y)$$
+
+$$
+I(X; Y) = D_{\text{KL}}\big(P(X, Y) \,\|\, P(X)P(Y)\big) = H(X) - H(X \mid Y) = H(Y) - H(Y \mid X) = H(X) + H(Y) - H(X, Y)
+$$
+
 Key properties:
 - **Symmetric:** $I(X; Y) = I(Y; X) \ge 0$, and $I(X; Y) = 0 \iff X \perp Y$ (independent!).
 - **Conditioning Reduces Entropy:** $H(X \mid Y) \le H(X)$ (since $I(X; Y) \ge 0$).
@@ -53,9 +72,17 @@ Key properties:
 ### 3.3 Data Processing Inequality (DPI)
 Suppose $X \to Y \to Z$ forms a **Markov Chain** (i.e., $Z$ is computed purely from $Y$, conditionally independent of $X$ given $Y$: $X \perp Z \mid Y$).
 **Theorem:** Processing $Y$ into $Z$ can **never create new information** about $X$:
-$$I(X; Z) \le I(X; Y)$$
+
+$$
+I(X; Z) \le I(X; Y)
+$$
+
 **Proof:** By the Chain Rule for Mutual Information applied two ways to $I(X; Y, Z)$:
-$$I(X; Y, Z) = I(X; Z) + I(X; Y \mid Z) = I(X; Y) + \underbrace{I(X; Z \mid Y)}_{= 0 \text{ (Markov!)}} = I(X; Y)$$
+
+$$
+I(X; Y, Z) = I(X; Z) + I(X; Y \mid Z) = I(X; Y) + \underbrace{I(X; Z \mid Y)}_{= 0 \text{ (Markov!)}} = I(X; Y)
+$$
+
 Since $I(X; Y \mid Z) \ge 0$, we immediately obtain $I(X; Z) \le I(X; Y)$! $\qquad \blacksquare$
 
 ---
@@ -87,6 +114,24 @@ Let $X \sim \text{Bernoulli}(0.5)$ pass through a channel that flips the bit wit
 1. By symmetry, $Y \sim \text{Bernoulli}(0.5)$, so $H(Y) = 1.0$ bit.
 2. Given $X$, $Y$ has uncertainty $H(Y \mid X) = H(Z) = H_2(0.1) = -0.1\log_2(0.1) - 0.9\log_2(0.9) \approx 0.3322 + 0.1368 = 0.4690$ bits.
 3. $I(X; Y) = H(Y) - H(Y \mid X) = 1.0 - 0.4690 = \mathbf{0.5310\text{ bits}}$.
+
+---
+
+### Numerical 3: Asymmetry of KL Divergence ($D_{\text{KL}}(P \| Q) \neq D_{\text{KL}}(Q \| P)$)
+
+Let $P = [0.9, 0.1]$ and $Q = [0.5, 0.5]$. Compute $D_{\text{KL}}(P \| Q)$ vs. $D_{\text{KL}}(Q \| P)$ in **bits** ($\log_2$).
+
+**Solution:**
+- $D_{\text{KL}}(P \| Q) = 0.9\log_2(1.8) + 0.1\log_2(0.2) \approx 0.9(0.8480) + 0.1(-2.3219) = \mathbf{0.5310\text{ bits}}$.
+- $D_{\text{KL}}(Q \| P) = 0.5\log_2(0.5/0.9) + 0.5\log_2(5) \approx 0.5(-0.8480 + 2.3219) = \mathbf{0.7370\text{ bits}}$.
+
+### Numerical 4: Jensen-Shannon Divergence ($D_{\text{JS}}$)
+
+Using $P = [1, 0]$ and $Q = [0, 1]$ (disjoint supports!), $D_{\text{KL}}(P \| Q) = +\infty$, yet $M = \frac{P + Q}{2} = [0.5, 0.5]$ gives:
+
+$$
+D_{\text{JS}}(P \| Q) = \frac{1}{2}D_{\text{KL}}(P \| M) + \frac{1}{2}D_{\text{KL}}(Q \| M) = \frac{1}{2}(1\text{ bit}) + \frac{1}{2}(1\text{ bit}) = \mathbf{1.0\text{ bit}}
+$$
 
 ---
 

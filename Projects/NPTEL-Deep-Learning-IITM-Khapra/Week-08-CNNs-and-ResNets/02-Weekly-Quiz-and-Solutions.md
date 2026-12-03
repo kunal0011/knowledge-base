@@ -18,7 +18,11 @@ An input image of size $32 \times 32 \times 3$ is passed through a `Conv2d` laye
 **Correct Answer:** **(A)**
 
 **Step-by-Step Explanation:**
-$$H_{\text{out}} = \left\lfloor \frac{32 + 2(1) - 3}{2} \right\rfloor + 1 = \left\lfloor \frac{31}{2} \right\rfloor + 1 = 15 + 1 = 16$$
+
+$$
+H_{\text{out}} = \left\lfloor \frac{32 + 2(1) - 3}{2} \right\rfloor + 1 = \left\lfloor \frac{31}{2} \right\rfloor + 1 = 15 + 1 = 16
+$$
+
 With $64$ output channels, the output shape is $16 \times 16 \times 64$.
 
 </details>
@@ -35,9 +39,17 @@ How many trainable parameters are in a **Depthwise Separable Convolution** layer
 
 **Step-by-Step Explanation:**
 1. **Depthwise stage** ($64$ separate $3 \times 3$ spatial filters):
-   $$64 \times 3 \times 3 = 576$$
+
+$$
+64 \times 3 \times 3 = 576
+$$
+
 2. **Pointwise stage** ($128$ filters of $1 \times 1 \times 64$):
-   $$128 \times 64 \times 1 \times 1 = 8,192$$
+
+$$
+128 \times 64 \times 1 \times 1 = 8,192
+$$
+
 3. **Total Depthwise Separable:** $576 + 8,192 = 8,768$.
 4. **Standard Conv2d:** $128 \times 64 \times 3 \times 3 = 73,728$.
 

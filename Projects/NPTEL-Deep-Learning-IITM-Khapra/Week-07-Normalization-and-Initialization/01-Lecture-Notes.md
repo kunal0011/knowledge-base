@@ -37,38 +37,75 @@ Think of an activation tensor of shape $(B, C, \dots)$ (batch $B$, features/chan
 
 ### 3.1 Xavier / Glorot Initialization Derivation (Glorot & Bengio, 2010)
 Assume linear regime ($\tanh'(0) \approx 1$) with zero-mean, independent inputs $x_j$ and weights $W_{ij}$ (and zero biases $b_i = 0$):
-$$y_i = \sum_{j=1}^{n_{\text{in}}} W_{ij} x_j$$
+
+$$
+y_i = \sum_{j=1}^{n_{\text{in}}} W_{ij} x_j
+$$
+
 Since $\mathbb{E}[W_{ij}] = 0$ and $\mathbb{E}[x_j] = 0$ and they are independent:
-$$\text{Var}(W_{ij} x_j) = \mathbb{E}[W_{ij}^2 x_j^2] - (\mathbb{E}[W_{ij} x_j])^2 = \mathbb{E}[W_{ij}^2]\mathbb{E}[x_j^2] = \text{Var}(W) \text{Var}(x)$$
+
+$$
+\text{Var}(W_{ij} x_j) = \mathbb{E}[W_{ij}^2 x_j^2] - (\mathbb{E}[W_{ij} x_j])^2 = \mathbb{E}[W_{ij}^2]\mathbb{E}[x_j^2] = \text{Var}(W) \text{Var}(x)
+$$
+
 Summing $n_{\text{in}}$ uncorrelated terms:
-$$\text{Var}(y_i) = n_{\text{in}} \, \text{Var}(W) \, \text{Var}(x)$$
+
+$$
+\text{Var}(y_i) = n_{\text{in}} \, \text{Var}(W) \, \text{Var}(x)
+$$
+
 - **Forward preservation:** $\text{Var}(W) = \frac{1}{n_{\text{in}}}$.
 - **Backward preservation:** $\text{Var}(W) = \frac{1}{n_{\text{out}}}$.
 - **Xavier Normal:** $\text{Var}(W) = \frac{2}{n_{\text{in}} + n_{\text{out}}}$.
 - **Xavier Uniform:** Since $\text{Uniform}(-a, a)$ has variance $\frac{a^2}{3}$, setting $\frac{a^2}{3} = \frac{2}{n_{\text{in}} + n_{\text{out}}}$ gives:
-  $$W_{ij} \sim \text{Uniform}\left(-\sqrt{\frac{6}{n_{\text{in}} + n_{\text{out}}}}, \; +\sqrt{\frac{6}{n_{\text{in}} + n_{\text{out}}}}\right)$$
+
+$$
+W_{ij} \sim \text{Uniform}\left(-\sqrt{\frac{6}{n_{\text{in}} + n_{\text{out}}}}, \; +\sqrt{\frac{6}{n_{\text{in}} + n_{\text{out}}}}\right)
+$$
 
 ### 3.2 He / Kaiming Initialization Derivation (He et al., 2015)
 For **ReLU**, $x_j^{(l)} = \max(0, y_j^{(l-1)})$ is **not** zero-mean! If $y^{(l-1)}$ has a symmetric distribution around $0$ with variance $\text{Var}(y^{(l-1)})$, half of its values are zeroed by ReLU, so:
-$$\mathbb{E}\big[(x_j^{(l)})^2\big] = \int_0^\infty y^2 p(y)\, dy = \frac{1}{2} \int_{-\infty}^\infty y^2 p(y)\, dy = \frac{1}{2} \text{Var}(y^{(l-1)})$$
+
+$$
+\mathbb{E}\big[(x_j^{(l)})^2\big] = \int_0^\infty y^2 p(y)\, dy = \frac{1}{2} \int_{-\infty}^\infty y^2 p(y)\, dy = \frac{1}{2} \text{Var}(y^{(l-1)})
+$$
+
 Therefore:
-$$\text{Var}(y_i^{(l)}) = n_{\text{in}} \, \text{Var}(W^{(l)}) \, \mathbb{E}\big[(x_j^{(l)})^2\big] = \frac{1}{2} n_{\text{in}} \, \text{Var}(W^{(l)}) \, \text{Var}(y^{(l-1)})$$
+
+$$
+\text{Var}(y_i^{(l)}) = n_{\text{in}} \, \text{Var}(W^{(l)}) \, \mathbb{E}\big[(x_j^{(l)})^2\big] = \frac{1}{2} n_{\text{in}} \, \text{Var}(W^{(l)}) \, \text{Var}(y^{(l-1)})
+$$
+
 To keep $\text{Var}(y^{(l)}) = \text{Var}(y^{(l-1)})$, we require:
-$$\text{Var}(W) = \frac{2}{n_{\text{in}}} \qquad \Big(\text{or } W_{ij} \sim \text{Uniform}\Big(-\sqrt{\frac{6}{n_{\text{in}}}}, \sqrt{\frac{6}{n_{\text{in}}}}\Big)\Big)$$
+
+$$
+\text{Var}(W) = \frac{2}{n_{\text{in}}} \qquad \Big(\text{or } W_{ij} \sim \text{Uniform}\Big(-\sqrt{\frac{6}{n_{\text{in}}}}, \sqrt{\frac{6}{n_{\text{in}}}}\Big)\Big)
+$$
+
 *(For LeakyReLU with negative slope $\alpha$, $\text{Var}(W) = \frac{2}{(1 + \alpha^2)n_{\text{in}}}$.)*
 
 ### 3.3 BatchNorm, LayerNorm, and RMSNorm Equations
 1. **BatchNorm (Ioffe & Szegedy, 2015):** Given mini-batch $\mathcal{B} = \{x_1, \dots, x_m\}$ for feature $j$:
-   $$\mu_{\mathcal{B}} = \frac{1}{m}\sum_{i=1}^m x_i, \quad \sigma_{\mathcal{B}}^2 = \frac{1}{m}\sum_{i=1}^m (x_i - \mu_{\mathcal{B}})^2, \quad \hat{x}_i = \frac{x_i - \mu_{\mathcal{B}}}{\sqrt{\sigma_{\mathcal{B}}^2 + \epsilon}}, \quad y_i = \gamma \hat{x}_i + \beta$$
+
+$$
+\mu_{\mathcal{B}} = \frac{1}{m}\sum_{i=1}^m x_i, \quad \sigma_{\mathcal{B}}^2 = \frac{1}{m}\sum_{i=1}^m (x_i - \mu_{\mathcal{B}})^2, \quad \hat{x}_i = \frac{x_i - \mu_{\mathcal{B}}}{\sqrt{\sigma_{\mathcal{B}}^2 + \epsilon}}, \quad y_i = \gamma \hat{x}_i + \beta
+$$
+
    - **Train vs. Eval:** During training, BN updates exponential moving averages $\mu_{\text{run}}, \sigma_{\text{run}}^2$. At inference (`model.eval()`), BN uses $\mu_{\text{run}}, \sigma_{\text{run}}^2$ so predictions are deterministic and work for $m=1$.
    - **Why $\gamma, \beta$?** Purely normalizing to $\mathcal{N}(0, 1)$ would restrict activations to the linear regime of sigmoid/tanh; learnable $\gamma, \beta$ restore full representational power (including recovering the identity!).
    - **Why BN Helps (Santurkar et al., 2018):** Rather than just reducing "Internal Covariate Shift," BN makes the loss surface significantly **smoother** (smaller Lipschitz constant of gradients), allowing larger learning rates.
 
 2. **LayerNorm (Ba et al., 2016):** For a single token/sample $\mathbf{x} \in \mathbb{R}^d$:
-   $$\mu = \frac{1}{d}\sum_{j=1}^d x_j, \quad \sigma^2 = \frac{1}{d}\sum_{j=1}^d (x_j - \mu)^2, \quad \mathbf{y} = \boldsymbol{\gamma} \odot \frac{\mathbf{x} - \mu}{\sqrt{\sigma^2 + \epsilon}} + \boldsymbol{\beta}$$
+
+$$
+\mu = \frac{1}{d}\sum_{j=1}^d x_j, \quad \sigma^2 = \frac{1}{d}\sum_{j=1}^d (x_j - \mu)^2, \quad \mathbf{y} = \boldsymbol{\gamma} \odot \frac{\mathbf{x} - \mu}{\sqrt{\sigma^2 + \epsilon}} + \boldsymbol{\beta}
+$$
 
 3. **RMSNorm (Zhang & Sennrich, 2019):**
-   $$\text{RMS}(\mathbf{x}) = \sqrt{\frac{1}{d}\sum_{j=1}^d x_j^2 + \epsilon}, \qquad \mathbf{y} = \boldsymbol{\gamma} \odot \frac{\mathbf{x}}{\text{RMS}(\mathbf{x})}$$
+
+$$
+\text{RMS}(\mathbf{x}) = \sqrt{\frac{1}{d}\sum_{j=1}^d x_j^2 + \epsilon}, \qquad \mathbf{y} = \boldsymbol{\gamma} \odot \frac{\mathbf{x}}{\text{RMS}(\mathbf{x})}
+$$
 
 ---
 
@@ -99,6 +136,26 @@ A Linear layer maps $n_{\text{in}} = 256$ inputs to $n_{\text{out}} = 1024$ outp
 Given activation matrix $X = \begin{bmatrix} 1 & 2 & 3 \\ 5 & 4 & 9 \end{bmatrix}$ (2 samples, 3 features) with $\gamma = 1, \beta = 0, \epsilon = 0$:
 1. **BatchNorm** normalizes column 1 ($[1, 5]^T$): $\mu = 3, \sigma = 2 \implies \hat{X}_{:,1} = [-1, +1]^T$.
 2. **LayerNorm** normalizes row 1 ($[1, 2, 3]$): $\mu = 2, \sigma^2 = \frac{1 + 0 + 1}{3} = \frac{2}{3}, \sigma = \sqrt{2/3} \approx 0.8165 \implies \hat{X}_{1,:} \approx [-1.2247, 0, +1.2247]$.
+
+---
+
+### Numerical 3: BatchNorm Train vs. Eval Mode Output
+
+During training, a channel has running stats $\mu_{\text{run}} = 2.0, \sigma_{\text{run}}^2 = 4.0$, while the current batch of size 2 has $[6.0, 10.0]$. With $\gamma = 1, \beta = 0, \epsilon = 0$, compare the normalized output for $x = 10.0$ in `model.train()` vs. `model.eval()`.
+
+**Solution:**
+- **Train mode:** $\mu_{\mathcal{B}} = 8.0$, $\sigma_{\mathcal{B}}^2 = \frac{(6-8)^2 + (10-8)^2}{2} = 4.0 \implies \sigma_{\mathcal{B}} = 2.0$. Output: $\frac{10 - 8}{2} = \mathbf{1.0}$.
+- **Eval mode:** Uses running stats $\mu_{\text{run}} = 2.0, \sigma_{\text{run}} = \sqrt{4.0} = 2.0$. Output: $\frac{10 - 2}{2} = \mathbf{4.0}$.
+
+### Numerical 4: LeakyReLU He Initialization Variance
+
+For LeakyReLU with negative slope $\alpha = 0.2$ and $n_{\text{in}} = 100$, compute the He Normal weight variance $\text{Var}(W) = \frac{2}{(1 + \alpha^2)n_{\text{in}}}$.
+
+**Solution:**
+
+$$
+\text{Var}(W) = \frac{2}{(1 + 0.04) \times 100} = \frac{2}{104} \approx \mathbf{0.01923} \quad (\sigma_W \approx 0.1387)
+$$
 
 ---
 

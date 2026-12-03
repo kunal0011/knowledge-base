@@ -19,7 +19,11 @@ Using the denominator-layout convention ($\nabla_X f$ has the same shape as $X$)
 
 **Step-by-Step Explanation:**
 Taking the differential:
-$$df = \text{tr}(A\, dX\, B) = \text{tr}(B A\, dX) = \text{tr}\big((A^T B^T)^T dX\big)$$
+
+$$
+df = \text{tr}(A\, dX\, B) = \text{tr}(B A\, dX) = \text{tr}\big((A^T B^T)^T dX\big)
+$$
+
 Comparing with $df = \text{tr}((\nabla_X f)^T dX)$ yields $\nabla_X f = A^T B^T$.
 
 </details>
@@ -57,7 +61,11 @@ Let $X = \begin{bmatrix} 3 & 1 \\ 0 & 2 \end{bmatrix}$. Compute the $(1, 2)$-ent
 1. $\det(X) = 3(2) - 1(0) = 6$.
 2. Inverse $X^{-1} = \frac{1}{6}\begin{bmatrix} 2 & -1 \\ 0 & 3 \end{bmatrix} = \begin{bmatrix} 1/3 & -1/6 \\ 0 & 1/2 \end{bmatrix}$.
 3. Transpose to get $X^{-T}$:
-   $$\nabla_X \log\det(X) = X^{-T} = \begin{bmatrix} 1/3 & 0 \\ -1/6 & 1/2 \end{bmatrix}$$
+
+$$
+\nabla_X \log\det(X) = X^{-T} = \begin{bmatrix} 1/3 & 0 \\ -1/6 & 1/2 \end{bmatrix}
+$$
+
 4. Thus the $(1, 2)$-entry is **`0`**! (Whereas the $(2, 1)$-entry is $-1/6$. This example highlights why remembering the transpose in $X^{-T}$ is critical for asymmetric matrices!)
 
 </details>
@@ -74,7 +82,10 @@ Let $\mathbf{a} = [1, 2]^T$ and $\mathbf{b} = [3, -1]^T$. Compute $\nabla_X (\ma
 
 **Step-by-Step Explanation:**
 Using $\nabla_X (\mathbf{a}^T X \mathbf{b}) = \mathbf{a}\mathbf{b}^T$:
-$$\mathbf{a}\mathbf{b}^T = \begin{bmatrix} 1 \\ 2 \end{bmatrix}\begin{bmatrix} 3 & -1 \end{bmatrix} = \begin{bmatrix} 3 & -1 \\ 6 & -2 \end{bmatrix}$$
+
+$$
+\mathbf{a}\mathbf{b}^T = \begin{bmatrix} 1 \\ 2 \end{bmatrix}\begin{bmatrix} 3 & -1 \end{bmatrix} = \begin{bmatrix} 3 & -1 \\ 6 & -2 \end{bmatrix}
+$$
 
 </details>
 

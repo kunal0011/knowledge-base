@@ -19,7 +19,11 @@ Let $P = A(A^T A)^{-1} A^T \in \mathbb{R}^{m \times m}$ be the orthogonal projec
 
 **Step-by-Step Explanation:**
 Using the cyclic property of trace $\text{tr}(XY) = \text{tr}(YX)$:
-$$\text{tr}(P) = \text{tr}\big(A(A^T A)^{-1} A^T\big) = \text{tr}\big((A^T A)^{-1} A^T A\big) = \text{tr}(I_r) = r$$
+
+$$
+\text{tr}(P) = \text{tr}\big(A(A^T A)^{-1} A^T\big) = \text{tr}\big((A^T A)^{-1} A^T A\big) = \text{tr}(I_r) = r
+$$
+
 Equivalently, $P$ has $r$ eigenvalues equal to $1$ (on $\mathcal{C}(A)$) and $m - r$ eigenvalues equal to $0$ (on $\mathcal{N}(A^T)$), so their sum is $r$.
 
 </details>
@@ -55,8 +59,15 @@ Project the vector $\mathbf{b} = [4, 2, 0]^T$ orthogonally onto the unit vector 
 
 **Step-by-Step Explanation:**
 1. Projection $\hat{\mathbf{b}} = (\mathbf{q}^T \mathbf{b})\mathbf{q}$:
-   $$\mathbf{q}^T \mathbf{b} = \frac{4}{\sqrt{2}} + \frac{2}{\sqrt{2}} + 0 = \frac{6}{\sqrt{2}} = 3\sqrt{2}$$
-   $$\hat{\mathbf{b}} = 3\sqrt{2} \begin{bmatrix} 1/\sqrt{2} \\ 1/\sqrt{2} \\ 0 \end{bmatrix} = \begin{bmatrix} 3 \\ 3 \\ 0 \end{bmatrix}$$
+
+$$
+\mathbf{q}^T \mathbf{b} = \frac{4}{\sqrt{2}} + \frac{2}{\sqrt{2}} + 0 = \frac{6}{\sqrt{2}} = 3\sqrt{2}
+$$
+
+$$
+\hat{\mathbf{b}} = 3\sqrt{2} \begin{bmatrix} 1/\sqrt{2} \\ 1/\sqrt{2} \\ 0 \end{bmatrix} = \begin{bmatrix} 3 \\ 3 \\ 0 \end{bmatrix}
+$$
+
 2. Residual $\mathbf{e} = \mathbf{b} - \hat{\mathbf{b}} = [4 - 3, 2 - 3, 0]^T = [1, -1, 0]^T$.
 3. Squared norm: $\|\mathbf{e}\|_2^2 = 1^2 + (-1)^2 + 0^2 = 2$.
 *(Quick check via Pythagoras: $\|\mathbf{b}\|_2^2 = 16 + 4 = 20$, $\|\hat{\mathbf{b}}\|_2^2 = 9 + 9 = 18$, so $\|\mathbf{e}\|_2^2 = 20 - 18 = 2$!)*

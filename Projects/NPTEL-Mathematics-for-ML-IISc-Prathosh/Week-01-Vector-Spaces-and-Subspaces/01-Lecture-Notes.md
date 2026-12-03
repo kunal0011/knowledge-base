@@ -39,14 +39,26 @@ Understanding linear algebra is not about memorizing determinant formulas—it i
 
 ### 3.1 Proof of Orthogonality: $\mathcal{C}(A^T) \perp \mathcal{N}(A)$
 Let $\mathbf{x} \in \mathcal{N}(A)$, so $A\mathbf{x} = \mathbf{0}$. Writing $A$ by its rows $\mathbf{r}_1^T, \dots, \mathbf{r}_m^T$:
-$$A\mathbf{x} = \begin{bmatrix} \mathbf{r}_1^T \mathbf{x} \\ \vdots \\ \mathbf{r}_m^T \mathbf{x} \end{bmatrix} = \begin{bmatrix} 0 \\ \vdots \\ 0 \end{bmatrix} \implies \mathbf{r}_i^T \mathbf{x} = 0 \quad \forall i$$
+
+$$
+A\mathbf{x} = \begin{bmatrix} \mathbf{r}_1^T \mathbf{x} \\ \vdots \\ \mathbf{r}_m^T \mathbf{x} \end{bmatrix} = \begin{bmatrix} 0 \\ \vdots \\ 0 \end{bmatrix} \implies \mathbf{r}_i^T \mathbf{x} = 0 \quad \forall i
+$$
+
 Now any vector $\mathbf{v} \in \mathcal{C}(A^T)$ is a linear combination of rows: $\mathbf{v} = A^T \mathbf{y} = \sum_{i=1}^m y_i \mathbf{r}_i$. Taking the inner product:
-$$\mathbf{v}^T \mathbf{x} = (A^T \mathbf{y})^T \mathbf{x} = \mathbf{y}^T (A\mathbf{x}) = \mathbf{y}^T \mathbf{0} = 0$$
+
+$$
+\mathbf{v}^T \mathbf{x} = (A^T \mathbf{y})^T \mathbf{x} = \mathbf{y}^T (A\mathbf{x}) = \mathbf{y}^T \mathbf{0} = 0
+$$
+
 Hence every vector in $\mathcal{C}(A^T)$ is orthogonal to every vector in $\mathcal{N}(A)$! Replacing $A$ with $A^T$ simultaneously proves $\mathcal{C}(A) \perp \mathcal{N}(A^T)$.
 
 ### 3.2 Rank-Nullity Theorem
 For any matrix $A \in \mathbb{R}^{m \times n}$:
-$$\text{rank}(A) + \text{nullity}(A) = n \qquad \big(\dim \mathcal{C}(A) + \dim \mathcal{N}(A) = n\big)$$
+
+$$
+\text{rank}(A) + \text{nullity}(A) = n \qquad \big(\dim \mathcal{C}(A) + \dim \mathcal{N}(A) = n\big)
+$$
+
 **Why?** Gaussian elimination to Row Echelon Form (REF) produces $r$ pivot columns (giving $r$ linearly independent columns $\implies \text{rank}(A) = r$) and $n - r$ free columns (each free variable gives one independent special solution to $A\mathbf{x} = \mathbf{0}$, so $\dim \mathcal{N}(A) = n - r$).
 
 ### 3.3 Existence and Uniqueness of $A\mathbf{x} = \mathbf{b}$
@@ -71,7 +83,11 @@ Consider $A = \begin{bmatrix} 1 & 2 & 3 & 1 \\ 2 & 4 & 6 & 2 \\ 1 & 2 & 4 & 2 \e
 
 **Solution:**
 1. Row reduction ($R_2 \leftarrow R_2 - 2R_1$, $R_3 \leftarrow R_3 - R_1$):
-   $$\begin{bmatrix} 1 & 2 & 3 & 1 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 1 & 1 \end{bmatrix} \xrightarrow{\text{swap } R_2, R_3} \begin{bmatrix} \mathbf{1} & 2 & 3 & 1 \\ 0 & 0 & \mathbf{1} & 1 \\ 0 & 0 & 0 & 0 \end{bmatrix}$$
+
+$$
+\begin{bmatrix} 1 & 2 & 3 & 1 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 1 & 1 \end{bmatrix} \xrightarrow{\text{swap } R_2, R_3} \begin{bmatrix} \mathbf{1} & 2 & 3 & 1 \\ 0 & 0 & \mathbf{1} & 1 \\ 0 & 0 & 0 & 0 \end{bmatrix}
+$$
+
 2. Pivots are in columns $1$ and $3$, so $r = \text{rank}(A) = 2$.
    - $\dim \mathcal{C}(A) = \dim \mathcal{C}(A^T) = 2$.
    - $\dim \mathcal{N}(A) = n - r = 4 - 2 = 2$.
@@ -86,6 +102,29 @@ Let $\mathbf{u} = [1, 2, -1]^T$ and $\mathbf{v} = [3, 0, 4, 1]^T$. What is the r
 
 **Solution:**
 Every column of $\mathbf{u}\mathbf{v}^T$ is a scalar multiple $v_j \mathbf{u}$ of the single non-zero vector $\mathbf{u}$. Therefore $\mathcal{C}(A) = \text{span}\{\mathbf{u}\}$, so $\text{rank}(A) = 1$!
+
+---
+
+### Numerical 3: Verifying Orthogonality $\mathcal{C}(A^T) \perp \mathcal{N}(A)$
+
+For $A = \begin{bmatrix} 1 & 2 & -1 \\ 2 & 4 & -2 \end{bmatrix}$, find a basis for Row Space $\mathcal{C}(A^T)$ and Null Space $\mathcal{N}(A)$, and verify every basis pair is orthogonal.
+
+**Solution:**
+- Row 2 $= 2 \times$ Row 1, so $\text{rank}(A) = 1$ and Row Space basis is $\mathbf{r}_1 = [1, 2, -1]^T$.
+- Null space $x_1 + 2x_2 - x_3 = 0 \implies \mathbf{v}_1 = [-2, 1, 0]^T, \mathbf{v}_2 = [1, 0, 1]^T$.
+- Dot products: $\mathbf{r}_1^T \mathbf{v}_1 = -2 + 2 + 0 = \mathbf{0}$, $\mathbf{r}_1^T \mathbf{v}_2 = 1 + 0 - 1 = \mathbf{0}$.
+
+### Numerical 4: Existence & General Solution of $A\mathbf{x} = \mathbf{b}$
+
+Using $A = \begin{bmatrix} 1 & 2 & -1 \\ 2 & 4 & -2 \end{bmatrix}$ and $\mathbf{b} = [3, 6]^T$, write the complete solution set $\mathbf{x} = \mathbf{x}_p + \mathbf{x}_n$.
+
+**Solution:**
+Particular solution (set free vars $x_2 = x_3 = 0$): $\mathbf{x}_p = [3, 0, 0]^T$.
+General solution:
+
+$$
+\mathbf{x} = \begin{bmatrix} 3 \\ 0 \\ 0 \end{bmatrix} + c_1 \begin{bmatrix} -2 \\ 1 \\ 0 \end{bmatrix} + c_2 \begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix}, \qquad c_1, c_2 \in \mathbb{R}
+$$
 
 ---
 

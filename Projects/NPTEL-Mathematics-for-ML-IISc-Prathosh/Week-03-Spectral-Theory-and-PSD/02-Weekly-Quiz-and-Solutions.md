@@ -111,8 +111,15 @@ If $A = Q \Lambda Q^T$ is symmetric positive definite with eigenvalues $\lambda_
 
 **Step-by-Step Explanation:**
 Since $Q$ is orthogonal ($Q^{-1} = Q^T$):
-$$A^{-1} = (Q\Lambda Q^T)^{-1} = (Q^T)^{-1}\Lambda^{-1} Q^{-1} = Q \Lambda^{-1} Q^T$$
-$$A^3 = (Q\Lambda Q^T)(Q\Lambda Q^T)(Q\Lambda Q^T) = Q \Lambda^3 Q^T$$
+
+$$
+A^{-1} = (Q\Lambda Q^T)^{-1} = (Q^T)^{-1}\Lambda^{-1} Q^{-1} = Q \Lambda^{-1} Q^T
+$$
+
+$$
+A^3 = (Q\Lambda Q^T)(Q\Lambda Q^T)(Q\Lambda Q^T) = Q \Lambda^3 Q^T
+$$
+
 Thus both $A^{-1}$ and $A^3$ share the exact same eigenbasis $Q$, with eigenvalues $\lambda_i^{-1}$ and $\lambda_i^3$ respectively.
 
 </details>

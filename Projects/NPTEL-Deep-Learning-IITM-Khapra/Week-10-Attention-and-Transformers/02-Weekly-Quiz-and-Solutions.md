@@ -70,11 +70,22 @@ In Scaled Dot-Product Attention with $d_k = 9$, a query attends to two keys whos
 
 **Step-by-Step Explanation:**
 1. Scale by $\sqrt{d_k} = \sqrt{9} = 3$:
-   $$s_1 = \frac{6.0}{3} = 2.0, \qquad s_2 = \frac{3.0}{3} = 1.0$$
+
+$$
+s_1 = \frac{6.0}{3} = 2.0, \qquad s_2 = \frac{3.0}{3} = 1.0
+$$
+
 2. Softmax:
-   $$\alpha_1 = \frac{e^2}{e^2 + e^1} = \frac{e}{e + 1} = \frac{1}{1 + e^{-1}} \approx 0.7311, \qquad \alpha_2 = 1 - 0.7311 = 0.2689$$
+
+$$
+\alpha_1 = \frac{e^2}{e^2 + e^1} = \frac{e}{e + 1} = \frac{1}{1 + e^{-1}} \approx 0.7311, \qquad \alpha_2 = 1 - 0.7311 = 0.2689
+$$
+
 3. Weighted value:
-   $$\text{Out} = 0.7311(10) + 0.2689(2) = 7.3110 + 0.5378 = 7.8488 \quad (\text{exact: } \approx 7.8485)$$
+
+$$
+\text{Out} = 0.7311(10) + 0.2689(2) = 7.3110 + 0.5378 = 7.8488 \quad (\text{exact: } \approx 7.8485)
+$$
 
 </details>
 

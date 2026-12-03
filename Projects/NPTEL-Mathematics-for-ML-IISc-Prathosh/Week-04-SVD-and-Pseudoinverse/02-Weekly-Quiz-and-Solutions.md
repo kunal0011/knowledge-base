@@ -58,7 +58,10 @@ Find the Moore-Penrose pseudoinverse $A^+$ of the rank-1 matrix $A = \begin{bmat
 Factor $A = \begin{bmatrix} 2 \\ 1 \end{bmatrix} \begin{bmatrix} 1 & 2 \end{bmatrix} = \tilde{\mathbf{u}} \tilde{\mathbf{v}}^T$.
 Here $\|\tilde{\mathbf{u}}\|_2 = \sqrt{2^2 + 1^2} = \sqrt{5}$ and $\|\tilde{\mathbf{v}}\|_2 = \sqrt{1^2 + 2^2} = \sqrt{5}$, so the single non-zero singular value is $\sigma_1 = \|\tilde{\mathbf{u}}\|_2 \|\tilde{\mathbf{v}}\|_2 = \sqrt{5}\sqrt{5} = 5$, with unit vectors $\mathbf{u}_1 = \tilde{\mathbf{u}}/\sqrt{5}$ and $\mathbf{v}_1 = \tilde{\mathbf{v}}/\sqrt{5}$.
 Thus:
-$$A^+ = \frac{1}{\sigma_1}\mathbf{v}_1\mathbf{u}_1^T = \frac{1}{5} \left(\frac{\tilde{\mathbf{v}}}{\sqrt{5}}\right)\left(\frac{\tilde{\mathbf{u}}^T}{\sqrt{5}}\right) = \frac{1}{25} \tilde{\mathbf{v}}\tilde{\mathbf{u}}^T = \frac{1}{25} A^T = \frac{1}{25}\begin{bmatrix} 2 & 1 \\ 4 & 2 \end{bmatrix}$$
+
+$$
+A^+ = \frac{1}{\sigma_1}\mathbf{v}_1\mathbf{u}_1^T = \frac{1}{5} \left(\frac{\tilde{\mathbf{v}}}{\sqrt{5}}\right)\left(\frac{\tilde{\mathbf{u}}^T}{\sqrt{5}}\right) = \frac{1}{25} \tilde{\mathbf{v}}\tilde{\mathbf{u}}^T = \frac{1}{25} A^T = \frac{1}{25}\begin{bmatrix} 2 & 1 \\ 4 & 2 \end{bmatrix}
+$$
 
 </details>
 

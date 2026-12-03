@@ -25,30 +25,51 @@ At every discrete time step $t = 0, 1, 2, \dots$:
 
 ### 1. Problem Setup
 You stand in front of $K$ slot machines ("one-armed bandits"). Each arm $a \in \{1, 2, \dots, K\}$ has an **unknown** reward distribution $P(r \mid a)$ with true expected reward:
-$$q_*(a) \triangleq \mathbb{E}[R_t \mid A_t = a]$$
+
+$$
+q_*(a) \triangleq \mathbb{E}[R_t \mid A_t = a]
+$$
+
 Let the optimal action and optimal value be:
-$$a^* = \arg\max_{a \in \mathcal{A}} q_*(a), \qquad q^* = q_*(a^*) = \max_{a \in \mathcal{A}} q_*(a)$$
+
+$$
+a^* = \arg\max_{a \in \mathcal{A}} q_*(a), \qquad q^* = q_*(a^*) = \max_{a \in \mathcal{A}} q_*(a)
+$$
 
 ### 2. Sample-Average Estimator & Constant-Memory Incremental Update
 If arm $a$ has been pulled $n$ times with rewards $R_1, R_2, \dots, R_n$, its sample-average estimate before the $(n+1)$-th pull is:
-$$Q_{n+1} = \frac{1}{n} \sum_{i=1}^n R_i$$
+
+$$
+Q_{n+1} = \frac{1}{n} \sum_{i=1}^n R_i
+$$
 
 **Derivation of Incremental Update (Zero History Storage):**
-$$\begin{aligned}
+
+$$
+\begin{aligned}
 Q_{n+1} &= \frac{1}{n} \left( R_n + \sum_{i=1}^{n-1} R_i \right) \\
 &= \frac{1}{n} \left( R_n + (n - 1) Q_n \right) \\
 &= \frac{1}{n} \left( R_n + n Q_n - Q_n \right) \\
 &= \mathbf{Q_n + \frac{1}{n} \big(R_n - Q_n\big)}
-\end{aligned}$$
+\end{aligned}
+$$
 
 This follows the universal RL update template:
-$$\text{NewEstimate} \leftarrow \text{OldEstimate} + \alpha_n \cdot \big(\text{Target} - \text{OldEstimate}\big)$$
+
+$$
+\text{NewEstimate} \leftarrow \text{OldEstimate} + \alpha_n \cdot \big(\text{Target} - \text{OldEstimate}\big)
+$$
+
 where $(R_n - Q_n)$ is the **prediction error** and $\alpha_n = \frac{1}{n}$ is the **step size**.
 
 ### 3. Non-Stationary Bandits (Exponential Recency-Weighted Average)
 What if the slot machine payouts drift over time? With $\alpha_n = \frac{1}{n}$, as $n \to \infty$, $\alpha_n \to 0$, so the agent becomes blind to changes!
 Instead, use a **constant step size** $\alpha \in (0, 1]$:
-$$Q_{n+1} = Q_n + \alpha(R_n - Q_n) = (1 - \alpha)^n Q_1 + \sum_{i=1}^n \alpha (1 - \alpha)^{n - i} R_i$$
+
+$$
+Q_{n+1} = Q_n + \alpha(R_n - Q_n) = (1 - \alpha)^n Q_1 + \sum_{i=1}^n \alpha (1 - \alpha)^{n - i} R_i
+$$
+
 Because $\sum_{i=1}^n \alpha(1 - \alpha)^{n-i} + (1 - \alpha)^n = 1$, this is a valid weighted average where older rewards decay **exponentially** at rate $(1 - \alpha)$.
 
 ---
@@ -56,17 +77,29 @@ Because $\sum_{i=1}^n \alpha(1 - \alpha)^{n-i} + (1 - \alpha)^n = 1$, this is a 
 ## Lecture 1.3: $\epsilon$-Greedy, Optimistic Initialization & Regret
 
 ### 1. $\epsilon$-Greedy Action Selection
-$$A_t = \begin{cases} \arg\max_a Q_t(a) & \text{with probability } 1 - \epsilon \quad (\text{Exploit}) \\ \text{UniformRandom}(\mathcal{A}) & \text{with probability } \epsilon \quad (\text{Explore}) \end{cases}$$
+
+$$
+A_t = \begin{cases} \arg\max_a Q_t(a) & \text{with probability } 1 - \epsilon \quad (\text{Exploit}) \\ \text{UniformRandom}(\mathcal{A}) & \text{with probability } \epsilon \quad (\text{Explore}) \end{cases}
+$$
+
 - **Optimistic Initial Values:** Initialize $Q_1(a) = +5$ (above true rewards). Every untried arm looks promising, forcing systematic early exploration even with $\epsilon = 0$! *(Limitation: only helps at the very beginning; fails in non-stationary settings.)*
 
 ### 2. Regret & The Lai–Robbins Lower Bound
 Define the **suboptimality gap** of arm $a$ as $\Delta_a \triangleq q^* - q_*(a) \ge 0$.
 The **expected cumulative regret** after $T$ steps is:
-$$L_T \triangleq \mathbb{E}\left[ \sum_{t=1}^T \big(q^* - q_*(A_t)\big) \right] = \sum_{a=1}^K \Delta_a \, \mathbb{E}[N_T(a)]$$
+
+$$
+L_T \triangleq \mathbb{E}\left[ \sum_{t=1}^T \big(q^* - q_*(A_t)\big) \right] = \sum_{a=1}^K \Delta_a \, \mathbb{E}[N_T(a)]
+$$
 
 > [!IMPORTANT]
 > **Theorem (Lai & Robbins, 1985):** For any consistent bandit algorithm, expected regret grows at least logarithmically:
-> $$\liminf_{T \to \infty} \frac{L_T}{\ln T} \ge \sum_{a : \Delta_a > 0} \frac{\Delta_a}{D_{\text{KL}}(p_a \parallel p^*)}$$
+>
+
+$$
+\liminf_{T \to \infty} \frac{L_T}{\ln T} \ge \sum_{a : \Delta_a > 0} \frac{\Delta_a}{D_{\text{KL}}(p_a \parallel p^*)}
+$$
+
 > - **Constant $\epsilon$-Greedy** suffers **linear regret $\Omega(T)$** because it keeps pulling suboptimal arms with probability $\frac{\epsilon}{K}$ forever.
 > - **UCB1 & Thompson Sampling** achieve optimal **$O(\log T)$** regret!
 
@@ -78,12 +111,23 @@ $$L_T \triangleq \mathbb{E}\left[ \sum_{t=1}^T \big(q^* - q_*(A_t)\big) \right] 
 
 ### First-Principles Proof
 Suppose rewards $R_{a,1}, \dots, R_{a, N_t(a)} \in [0, 1]$ are i.i.d. with mean $q_*(a)$. By **Hoeffding's Inequality**:
-$$\mathbb{P}\Big( q_*(a) - Q_t(a) > U_t(a) \Big) \le \exp\!\left( -2 N_t(a) U_t(a)^2 \right)$$
+
+$$
+\mathbb{P}\Big( q_*(a) - Q_t(a) > U_t(a) \Big) \le \exp\!\left( -2 N_t(a) U_t(a)^2 \right)
+$$
+
 Set the failure probability to decay rapidly with time $t$ as $p = t^{-4}$:
-$$\exp\!\left( -2 N_t(a) U_t(a)^2 \right) = t^{-4} \implies -2 N_t(a) U_t(a)^2 = -4 \ln t \implies U_t(a) = \sqrt{\frac{2 \ln t}{N_t(a)}}$$
+
+$$
+\exp\!\left( -2 N_t(a) U_t(a)^2 \right) = t^{-4} \implies -2 N_t(a) U_t(a)^2 = -4 \ln t \implies U_t(a) = \sqrt{\frac{2 \ln t}{N_t(a)}}
+$$
 
 Thus, the **UCB1 Selection Rule** (Auer et al., 2002) is:
-$$A_t = \arg\max_{a \in \mathcal{A}} \left[ Q_t(a) + c \sqrt{\frac{\ln t}{N_t(a)}} \right] \qquad (\text{theoretically } c = \sqrt{2})$$
+
+$$
+A_t = \arg\max_{a \in \mathcal{A}} \left[ Q_t(a) + c \sqrt{\frac{\ln t}{N_t(a)}} \right] \qquad (\text{theoretically } c = \sqrt{2})
+$$
+
 - If $N_t(a) = 0$, arm $a$ has infinite bonus and is pulled first.
 - As $t$ grows, the $\ln t$ numerator ensures even rarely pulled arms are eventually re-checked, while $N_t(a)$ in the denominator shrinks the uncertainty of well-tested arms.
 
@@ -95,15 +139,29 @@ $$A_t = \arg\max_{a \in \mathcal{A}} \left[ Q_t(a) + c \sqrt{\frac{\ln t}{N_t(a)
 Instead of a point estimate $Q_t(a)$, maintain a **posterior belief distribution** over $q_*(a)$.
 For **Bernoulli rewards** $R_t \in \{0, 1\}$, place a conjugate **Beta prior** $\text{Beta}(\alpha_a, \beta_a)$ (start with uniform $\alpha_a = 1, \beta_a = 1$).
 After observing reward $r \in \{0, 1\}$ on arm $a$:
-$$\alpha_a \leftarrow \alpha_a + r, \qquad \beta_a \leftarrow \beta_a + (1 - r)$$
+
+$$
+\alpha_a \leftarrow \alpha_a + r, \qquad \beta_a \leftarrow \beta_a + (1 - r)
+$$
+
 At each step $t$: sample $\tilde{\theta}_a \sim \text{Beta}(\alpha_a, \beta_a)$ for every arm $a$, and pick $A_t = \arg\max_a \tilde{\theta}_a$.
 
 ### 2. Gradient Bandits (Softmax Preferences + Baseline)
 Maintain numerical preferences $H_t(a) \in \mathbb{R}$ (not value estimates!) and sample via Softmax:
-$$\pi_t(a) = \frac{e^{H_t(a)}}{\sum_{b=1}^K e^{H_t(b)}}$$
+
+$$
+\pi_t(a) = \frac{e^{H_t(a)}}{\sum_{b=1}^K e^{H_t(b)}}
+$$
+
 Using stochastic gradient ascent on $\mathbb{E}[R_t]$ with baseline $\bar{R}_t$ (running average of all rewards):
-$$H_{t+1}(A_t) = H_t(A_t) + \alpha (R_t - \bar{R}_t)(1 - \pi_t(A_t))$$
-$$H_{t+1}(a) = H_t(a) - \alpha (R_t - \bar{R}_t)\pi_t(a) \qquad \forall a \ne A_t$$
+
+$$
+H_{t+1}(A_t) = H_t(A_t) + \alpha (R_t - \bar{R}_t)(1 - \pi_t(A_t))
+$$
+
+$$
+H_{t+1}(a) = H_t(a) - \alpha (R_t - \bar{R}_t)\pi_t(a) \qquad \forall a \ne A_t
+$$
 
 ---
 
@@ -148,3 +206,15 @@ Arm $a$ starts with prior $\text{Beta}(\alpha=1, \beta=1)$. It is pulled 5 times
 - Update selected arm $1$: $H_2(1) = 0 + 0.1(2.0)(1 - 0.5) = \mathbf{+0.10}$.
 - Update unselected arm $2$: $H_2(2) = 0 - 0.1(2.0)(0.5) = \mathbf{-0.10}$.
 - New probabilities: $\pi_2(1) = \frac{e^{0.1}}{e^{0.1} + e^{-0.1}} \approx \mathbf{0.5498}$, $\pi_2(2) \approx \mathbf{0.4502}$.
+
+### Numerical 5: Bandit Regret Calculation Over $T = 100$ Steps
+
+A 2-armed bandit has true mean rewards $\mu_1 = 0.8$ and $\mu_2 = 0.5$. An $\epsilon$-greedy agent ($\epsilon = 0.1$) pulls Arm 1 $85$ times and Arm 2 $15$ times over $T = 100$ steps. Compute the expected cumulative regret $\mathbb{E}[\text{Regret}(100)]$.
+
+**Solution:**
+1. Optimal arm is Arm 1 with $\mu^* = 0.8$. Suboptimality gaps are $\Delta_1 = 0$ and $\Delta_2 = 0.8 - 0.5 = 0.3$.
+2. Expected regret:
+
+$$
+\mathbb{E}[\text{Regret}(100)] = \Delta_2 \cdot \mathbb{E}[N_{100}(2)] = 0.3 \times 15 = \mathbf{4.5}
+$$

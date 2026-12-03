@@ -41,7 +41,11 @@ In Soft Actor-Critic (SAC), why must we subtract $\sum_i \log(1 - \tanh^2(u_i))$
 
 **Step-by-Step Explanation:**
 If $u \sim p_U(u)$ and $a = f(u)$ is an invertible smooth transformation, probability mass conservation $p_A(a)\, da = p_U(u)\, du$ gives:
-$$p_A(a) = p_U(u) \left|\det \frac{df(u)}{du}\right|^{-1}$$
+
+$$
+p_A(a) = p_U(u) \left|\det \frac{df(u)}{du}\right|^{-1}
+$$
+
 Taking logs: $\log p_A(a) = \log p_U(u) - \log \left|\det \frac{df(u)}{du}\right|$. Since $f(u)_i = \tanh(u_i)$ is elementwise, its Jacobian is diagonal with entries $\frac{d\tanh(u_i)}{du_i} = 1 - \tanh^2(u_i)$, yielding $-\sum_i \log(1 - \tanh^2(u_i))$.
 
 </details>
@@ -58,7 +62,10 @@ In TD3, the two target critics evaluate $(s', \tilde{a}')$ as $Q_{\phi_1'}(s', \
 
 **Step-by-Step Explanation:**
 TD3 uses the minimum of the two target critics to prevent overestimation bias:
-$$y = r + \gamma \min\big(Q_{\phi_1'}(s', \tilde{a}'),\, Q_{\phi_2'}(s', \tilde{a}')\big) = 1.5 + 0.99 \times \min(14.2, 12.8) = 1.5 + 0.99(12.8) = 1.5 + 12.672 = 14.172 \approx 14.17$$
+
+$$
+y = r + \gamma \min\big(Q_{\phi_1'}(s', \tilde{a}'),\, Q_{\phi_2'}(s', \tilde{a}')\big) = 1.5 + 0.99 \times \min(14.2, 12.8) = 1.5 + 0.99(12.8) = 1.5 + 12.672 = 14.172 \approx 14.17
+$$
 
 </details>
 
@@ -74,9 +81,17 @@ In SAC, suppose $r = 2.0$, $\gamma = 0.95$, $\alpha = 0.2$, $\min_{i=1,2} Q_{\ph
 
 **Step-by-Step Explanation:**
 The SAC soft Bellman target adds the entropy bonus $-\alpha \log \pi_\theta(\tilde{a}' \mid s')$:
-$$y = r + \gamma \Big(\min_{i=1,2} Q_{\phi_i'}(s', \tilde{a}') - \alpha \log \pi_\theta(\tilde{a}' \mid s')\Big)$$
+
+$$
+y = r + \gamma \Big(\min_{i=1,2} Q_{\phi_i'}(s', \tilde{a}') - \alpha \log \pi_\theta(\tilde{a}' \mid s')\Big)
+$$
+
 Substituting the numbers:
-$$y = 2.0 + 0.95 \Big(10.0 - 0.2 \times (-1.5)\Big) = 2.0 + 0.95(10.0 + 0.3) = 2.0 + 0.95(10.3) = 2.0 + 9.785 = 11.785$$
+
+$$
+y = 2.0 + 0.95 \Big(10.0 - 0.2 \times (-1.5)\Big) = 2.0 + 0.95(10.0 + 0.3) = 2.0 + 0.95(10.3) = 2.0 + 9.785 = 11.785
+$$
+
 Note how negative log-probability ($\log \pi = -1.5$) yields a *positive* entropy bonus $+0.3$, encouraging policies that retain uncertainty when optimal.
 
 </details>
@@ -93,9 +108,16 @@ In AlphaZero's PUCT formula $Q(s, a) + c_{\text{puct}} P(s, a) \frac{\sqrt{\sum_
 
 **Step-by-Step Explanation:**
 1. Compute the exploration term $U(s, a)$:
-   $$U(s, a) = c_{\text{puct}} \cdot P(s, a) \cdot \frac{\sqrt{\sum_b N(s, b)}}{1 + N(s, a)} = 2.0 \times 0.25 \times \frac{\sqrt{16}}{1 + 3} = 0.5 \times \frac{4}{4} = 0.5$$
+
+$$
+U(s, a) = c_{\text{puct}} \cdot P(s, a) \cdot \frac{\sqrt{\sum_b N(s, b)}}{1 + N(s, a)} = 2.0 \times 0.25 \times \frac{\sqrt{16}}{1 + 3} = 0.5 \times \frac{4}{4} = 0.5
+$$
+
 2. Add the exploitation term $Q(s, a)$:
-   $$\text{Score}(s, a) = Q(s, a) + U(s, a) = 0.5 + 0.5 = 1.0$$
+
+$$
+\text{Score}(s, a) = Q(s, a) + U(s, a) = 0.5 + 0.5 = 1.0
+$$
 
 </details>
 

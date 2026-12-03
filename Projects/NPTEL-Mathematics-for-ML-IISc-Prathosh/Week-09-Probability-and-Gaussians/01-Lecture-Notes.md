@@ -20,10 +20,18 @@ The **Multivariate Gaussian Distribution** $\mathcal{N}(\boldsymbol{\mu}, \Sigma
 
 ### 2.1 Mahalanobis Distance & Contours of $\mathcal{N}(\boldsymbol{\mu}, \Sigma)$
 The density of $\mathbf{x} \sim \mathcal{N}(\boldsymbol{\mu}, \Sigma)$ ($\Sigma \succ 0$ in $\mathbb{R}^d$) is:
-$$p(\mathbf{x}) = \frac{1}{(2\pi)^{d/2} |\Sigma|^{1/2}} \exp\left(-\frac{1}{2}(\mathbf{x} - \boldsymbol{\mu})^T \Sigma^{-1} (\mathbf{x} - \boldsymbol{\mu})\right)$$
+
+$$
+p(\mathbf{x}) = \frac{1}{(2\pi)^{d/2} |\Sigma|^{1/2}} \exp\left(-\frac{1}{2}(\mathbf{x} - \boldsymbol{\mu})^T \Sigma^{-1} (\mathbf{x} - \boldsymbol{\mu})\right)
+$$
+
 The quadratic form $d_M(\mathbf{x}, \boldsymbol{\mu}) = \sqrt{(\mathbf{x} - \boldsymbol{\mu})^T \Sigma^{-1} (\mathbf{x} - \boldsymbol{\mu})}$ is the **Mahalanobis distance**.
 Factor $\Sigma = Q \Lambda Q^T$ (Week 03). Setting $\mathbf{z} = Q^T(\mathbf{x} - \boldsymbol{\mu})$:
-$$(\mathbf{x} - \boldsymbol{\mu})^T \Sigma^{-1} (\mathbf{x} - \boldsymbol{\mu}) = \mathbf{z}^T \Lambda^{-1} \mathbf{z} = \sum_{i=1}^d \frac{z_i^2}{\lambda_i}$$
+
+$$
+(\mathbf{x} - \boldsymbol{\mu})^T \Sigma^{-1} (\mathbf{x} - \boldsymbol{\mu}) = \mathbf{z}^T \Lambda^{-1} \mathbf{z} = \sum_{i=1}^d \frac{z_i^2}{\lambda_i}
+$$
+
 Thus, constant-density contours $d_M^2 = c^2$ are **ellipsoids** centered at $\boldsymbol{\mu}$ whose principal axes align with the eigenvectors $\mathbf{q}_i$ of $\Sigma$, with semi-axis lengths $c\sqrt{\lambda_i}$! Moving 1 unit along a narrow direction ($\lambda_i = 0.01$) incurs $100\times$ larger Mahalanobis penalty than moving 1 unit along a wide direction ($\lambda_i = 1$).
 
 ### 2.2 Marginalization & Conditioning (The Gaussian Superpower)
@@ -45,16 +53,28 @@ Thus $\mathbf{y} \sim \mathcal{N}(A\boldsymbol{\mu} + \mathbf{b},\; A \Sigma A^T
 ### 3.2 Complete Derivation of Gaussian Conditioning ($\mathbf{x}_1 \mid \mathbf{x}_2$)
 Define the precision matrix $\Lambda = \Sigma^{-1} = \begin{bmatrix} \Lambda_{11} & \Lambda_{12} \\ \Lambda_{21} & \Lambda_{22} \end{bmatrix}$.
 Fixing $\mathbf{x}_2$ and viewing $\log p(\mathbf{x}_1, \mathbf{x}_2)$ as a quadratic function of $\mathbf{x}_1$ alone:
-$$\begin{aligned}
+
+$$
+\begin{aligned}
 -\frac{1}{2}(\mathbf{x} - \boldsymbol{\mu})^T \Lambda (\mathbf{x} - \boldsymbol{\mu})
 &= -\frac{1}{2}(\mathbf{x}_1 - \boldsymbol{\mu}_1)^T \Lambda_{11} (\mathbf{x}_1 - \boldsymbol{\mu}_1) - (\mathbf{x}_1 - \boldsymbol{\mu}_1)^T \Lambda_{12}(\mathbf{x}_2 - \boldsymbol{\mu}_2) + \text{const}(\mathbf{x}_2)
-\end{aligned}$$
+\end{aligned}
+$$
+
 Complete the square in $\mathbf{x}_1$! Comparing with $-\frac{1}{2}(\mathbf{x}_1 - \boldsymbol{\mu}_{1\mid 2})^T \Sigma_{1\mid 2}^{-1}(\mathbf{x}_1 - \boldsymbol{\mu}_{1\mid 2})$:
 1. Quadratic term coefficient gives the conditional covariance:
-   $$\Sigma_{1\mid 2} = \Lambda_{11}^{-1} = \Sigma_{11} - \Sigma_{12}\Sigma_{22}^{-1}\Sigma_{21}$$
+
+$$
+\Sigma_{1\mid 2} = \Lambda_{11}^{-1} = \Sigma_{11} - \Sigma_{12}\Sigma_{22}^{-1}\Sigma_{21}
+$$
+
    (by the block-matrix inverse Schur complement identity!).
 2. Linear term coefficient gives $\Sigma_{1\mid 2}^{-1} \boldsymbol{\mu}_{1\mid 2} = \Lambda_{11}\boldsymbol{\mu}_1 - \Lambda_{12}(\mathbf{x}_2 - \boldsymbol{\mu}_2)$, and using $\Lambda_{11}^{-1}\Lambda_{12} = -\Sigma_{12}\Sigma_{22}^{-1}$:
-   $$\boldsymbol{\mu}_{1\mid 2} = \boldsymbol{\mu}_1 + \Sigma_{12}\Sigma_{22}^{-1}(\mathbf{x}_2 - \boldsymbol{\mu}_2)$$
+
+$$
+\boldsymbol{\mu}_{1\mid 2} = \boldsymbol{\mu}_1 + \Sigma_{12}\Sigma_{22}^{-1}(\mathbf{x}_2 - \boldsymbol{\mu}_2)
+$$
+
 **Key insight:** Conditioning *never increases* uncertainty ($\Sigma_{1\mid 2} \preceq \Sigma_{11}$ because $\Sigma_{12}\Sigma_{22}^{-1}\Sigma_{21} \succeq 0$), and $\Sigma_{1\mid 2}$ does **not** depend on the observed value $\mathbf{x}_2$!
 
 ### 3.3 Bayes' Theorem & Uncorrelated vs. Independent
@@ -79,16 +99,48 @@ Let $\begin{bmatrix} X_1 \\ X_2 \end{bmatrix} \sim \mathcal{N}\left(\begin{bmatr
 
 **Solution:**
 1. Conditional mean:
-   $$\mu_{1\mid 2} = \mu_1 + \Sigma_{12}\Sigma_{22}^{-1}(x_2 - \mu_2) = 2 + 3 \cdot \frac{1}{4}(6 - 4) = 2 + 1.5 = 3.5$$
+
+$$
+\mu_{1\mid 2} = \mu_1 + \Sigma_{12}\Sigma_{22}^{-1}(x_2 - \mu_2) = 2 + 3 \cdot \frac{1}{4}(6 - 4) = 2 + 1.5 = 3.5
+$$
+
 2. Conditional variance:
-   $$\sigma_{1\mid 2}^2 = \Sigma_{11} - \Sigma_{12}\Sigma_{22}^{-1}\Sigma_{21} = 5 - 3 \cdot \frac{1}{4} \cdot 3 = 5 - \frac{9}{4} = 2.75$$
+
+$$
+\sigma_{1\mid 2}^2 = \Sigma_{11} - \Sigma_{12}\Sigma_{22}^{-1}\Sigma_{21} = 5 - 3 \cdot \frac{1}{4} \cdot 3 = 5 - \frac{9}{4} = 2.75
+$$
+
 Thus $X_1 \mid (X_2 = 6) \sim \mathcal{N}(3.5,\; 2.75)$.
 
 ### Numerical 2: Mahalanobis Distance
 Using $\boldsymbol{\mu} = [0, 0]^T$ and $\Sigma = \begin{bmatrix} 4 & 0 \\ 0 & 1 \end{bmatrix}$, compute the Mahalanobis distance of $\mathbf{x} = [2, 2]^T$ from $\boldsymbol{\mu}$.
 
 **Solution:**
-$$d_M(\mathbf{x}, \boldsymbol{\mu}) = \sqrt{\frac{2^2}{4} + \frac{2^2}{1}} = \sqrt{1 + 4} = \sqrt{5} \approx 2.236$$
+
+$$
+d_M(\mathbf{x}, \boldsymbol{\mu}) = \sqrt{\frac{2^2}{4} + \frac{2^2}{1}} = \sqrt{1 + 4} = \sqrt{5} \approx 2.236
+$$
+
+---
+
+### Numerical 3: Affine Transformation of a Multivariate Gaussian
+
+Let $\mathbf{x} \sim \mathcal{N}\left(\begin{bmatrix} 1 \\ 2 \end{bmatrix}, \begin{bmatrix} 4 & 0 \\ 0 & 1 \end{bmatrix}\right)$ and $y = [2, -1]\mathbf{x} + 3$. Find the distribution of $y$.
+
+**Solution:**
+- Mean: $\mu_y = 2(1) - 1(2) + 3 = \mathbf{3}$.
+- Variance: $\sigma_y^2 = A\Sigma A^T = [2, -1]\begin{bmatrix} 4 & 0 \\ 0 & 1 \end{bmatrix}\begin{bmatrix} 2 \\ -1 \end{bmatrix} = 4(4) + 1(1) = \mathbf{17}$.
+Thus $y \sim \mathcal{N}(3, 17)$.
+
+### Numerical 4: Cholesky Sampling Factorization
+
+Find lower-triangular $L$ ($L L^T = \Sigma$) for $\Sigma = \begin{bmatrix} 4 & 2 \\ 2 & 5 \end{bmatrix}$.
+
+**Solution:**
+- $L_{11} = \sqrt{4} = 2$.
+- $L_{21} = \frac{2}{2} = 1$.
+- $L_{22} = \sqrt{5 - 1^2} = \sqrt{4} = 2$.
+Thus $L = \begin{bmatrix} 2 & 0 \\ 1 & 2 \end{bmatrix}$ (check: $L L^T = \begin{bmatrix} 4 & 2 \\ 2 & 5 \end{bmatrix}$).
 
 ---
 

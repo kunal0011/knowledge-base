@@ -35,11 +35,18 @@ In a plain network, learning the identity function $H(\mathbf{x}) = \mathbf{x}$ 
 
 ### 3.1 Output Spatial Dimension & Parameter Count Formulas
 For an input of size $H_{\text{in}} \times W_{\text{in}} \times C_{\text{in}}$, $C_{\text{out}}$ kernels of spatial size $K_h \times K_w$, padding $P$, stride $S$, and dilation $D$:
-$$H_{\text{out}} = \left\lfloor \frac{H_{\text{in}} + 2P - D(K_h - 1) - 1}{S} \right\rfloor + 1$$
+
+$$
+H_{\text{out}} = \left\lfloor \frac{H_{\text{in}} + 2P - D(K_h - 1) - 1}{S} \right\rfloor + 1
+$$
+
 (When $D = 1$, standard convolution: $H_{\text{out}} = \lfloor \frac{H_{\text{in}} + 2P - K_h}{S} \rfloor + 1$.)
 
 **Parameter Count:** Each of the $C_{\text{out}}$ filters spans **all** $C_{\text{in}}$ input channels:
-$$\text{Params} = C_{\text{out}} \times (K_h \times K_w \times C_{\text{in}} + 1) \quad (\text{or without }+1 \text{ if } \texttt{bias=False})$$
+
+$$
+\text{Params} = C_{\text{out}} \times (K_h \times K_w \times C_{\text{in}} + 1) \quad (\text{or without }+1 \text{ if } \texttt{bias=False})
+$$
 
 **$1 \times 1$ Convolutions (Network-in-Network / Bottleneck):** A $1 \times 1$ conv acts as a per-pixel MLP across channels, projecting $C_{\text{in}} \to C_{\text{out}}$ with $C_{\text{in}} C_{\text{out}}$ parameters to reduce channel dimensionality before expensive $3 \times 3$ convolutions (e.g., ResNet-50 bottleneck: $1\times 1$ reduce $\to 3\times 3 \to 1\times 1$ expand).
 
@@ -50,13 +57,24 @@ Compute/parameter reduction ratio: $\frac{K^2 C_{\text{in}} + C_{\text{in}} C_{\
 
 ### 3.2 Effective Receptive Field Recursion
 Let $r_l$ be the receptive field size after layer $l$, and $j_l = \prod_{i=1}^l S_i$ be the cumulative stride ("jump") up to layer $l$ (with $r_0 = 1, j_0 = 1$):
-$$r_l = r_{l-1} + (K_l - 1) \cdot j_{l-1}, \qquad j_l = j_{l-1} \cdot S_l$$
+
+$$
+r_l = r_{l-1} + (K_l - 1) \cdot j_{l-1}, \qquad j_l = j_{l-1} \cdot S_l
+$$
 
 ### 3.3 Exact Gradient Flow in ResNets
 Consider $L$ stacked residual blocks: $\mathbf{x}_{l+1} = \mathbf{x}_l + \mathcal{F}(\mathbf{x}_l, W_l)$. Unrolling from $l$ to $L$:
-$$\mathbf{x}_L = \mathbf{x}_l + \sum_{i=l}^{L-1} \mathcal{F}(\mathbf{x}_i, W_i)$$
+
+$$
+\mathbf{x}_L = \mathbf{x}_l + \sum_{i=l}^{L-1} \mathcal{F}(\mathbf{x}_i, W_i)
+$$
+
 Differentiating the loss $\mathcal{L}$ with respect to $\mathbf{x}_l$:
-$$\frac{\partial \mathcal{L}}{\partial \mathbf{x}_l} = \frac{\partial \mathcal{L}}{\partial \mathbf{x}_L} \frac{\partial \mathbf{x}_L}{\partial \mathbf{x}_l} = \frac{\partial \mathcal{L}}{\partial \mathbf{x}_L} \left(I + \frac{\partial}{\partial \mathbf{x}_l} \sum_{i=l}^{L-1} \mathcal{F}(\mathbf{x}_i, W_i)\right)$$
+
+$$
+\frac{\partial \mathcal{L}}{\partial \mathbf{x}_l} = \frac{\partial \mathcal{L}}{\partial \mathbf{x}_L} \frac{\partial \mathbf{x}_L}{\partial \mathbf{x}_l} = \frac{\partial \mathcal{L}}{\partial \mathbf{x}_L} \left(I + \frac{\partial}{\partial \mathbf{x}_l} \sum_{i=l}^{L-1} \mathcal{F}(\mathbf{x}_i, W_i)\right)
+$$
+
 Even if the weight-path Jacobian $\frac{\partial}{\partial \mathbf{x}_l}\sum \mathcal{F}$ is tiny or badly conditioned, the **$I$ (identity)** term guarantees that $\frac{\partial \mathcal{L}}{\partial \mathbf{x}_L}$ flows directly back to **every** earlier layer $\mathbf{x}_l$ undiminished!
 
 ---
@@ -92,6 +110,28 @@ Compute the receptive field $r_3$ after:
 - Layer 1: $r_1 = 1 + (3 - 1)(1) = 3$, $j_1 = 1 \times 1 = 1$.
 - Layer 2: $r_2 = 3 + (2 - 1)(1) = 4$, $j_2 = 1 \times 2 = 2$.
 - Layer 3: $r_3 = 4 + (3 - 1)(2) = 4 + 4 = 8$, $j_3 = 2 \times 1 = 2$.
+
+---
+
+### Numerical 3: Dilated Convolution Output Shape & Receptive Field
+
+An input of size $32 \times 32$ passes through `Conv2d(kernel_size=3, padding=2, dilation=2, stride=1)`. Compute $H_{\text{out}}$ and the effective kernel footprint.
+
+**Solution:**
+- Effective dilated kernel span: $D(K - 1) + 1 = 2(3 - 1) + 1 = \mathbf{5}$.
+- Output height:
+
+$$
+H_{\text{out}} = \left\lfloor \frac{32 + 2(2) - 2(3 - 1) - 1}{1} \right\rfloor + 1 = 32 + 4 - 4 - 1 + 1 = \mathbf{32}
+$$
+
+### Numerical 4: ResNet-50 Bottleneck FLOPs Savings
+
+Compare MACs (multiply-accumulates per pixel) of a standard $3 \times 3$ conv ($256 \to 256$) vs. a ResNet Bottleneck ($1\times 1: 256 \to 64$, $3\times 3: 64 \to 64$, $1\times 1: 64 \to 256$).
+
+**Solution:**
+- **Standard $3\times 3$:** $9 \times 256 \times 256 = \mathbf{589{,}824}$.
+- **Bottleneck:** $(256 \times 64) + (9 \times 64 \times 64) + (64 \times 256) = 16{,}384 + 36{,}864 + 16{,}384 = \mathbf{69{,}632}$ (**$8.47\times$ fewer MACs**!).
 
 ---
 

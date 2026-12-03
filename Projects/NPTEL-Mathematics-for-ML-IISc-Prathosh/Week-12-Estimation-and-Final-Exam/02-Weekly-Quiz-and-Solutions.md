@@ -72,7 +72,10 @@ You flip a coin $N = 8$ times and observe $k = 6$ Heads and $2$ Tails. Using a u
 **Step-by-Step Explanation:**
 - **MLE** (and MAP under uniform $\text{Beta}(1, 1)$): $\hat{\theta}_{\text{MLE}} = \frac{k}{N} = \frac{6}{8} = 0.75$.
 - **MAP** under $\text{Beta}(3, 3)$: Posterior is $\text{Beta}(3 + 6, 3 + 2) = \text{Beta}(9, 5)$. Its mode is:
-  $$\hat{\theta}_{\text{MAP}} = \frac{9 - 1}{9 + 5 - 2} = \frac{8}{12} = \frac{2}{3} \approx 0.6667$$
+
+$$
+\hat{\theta}_{\text{MAP}} = \frac{9 - 1}{9 + 5 - 2} = \frac{8}{12} = \frac{2}{3} \approx 0.6667
+$$
 
 </details>
 

@@ -14,9 +14,16 @@ An episode visits state $A$ twice: $A \xrightarrow{r=2} B \xrightarrow{r=4} A \x
    - 2nd visit ($t = 2$): $G_2 = 6.0$
    - 1st visit ($t = 0$): $G_0 = 2 + 0.5(4) + 0.5^2(6) = 2 + 2 + 1.5 = 5.5$
 2. **First-Visit MC** (updates only on $t = 0$):
-   $$V(A) \leftarrow 0 + 0.5(5.5 - 0) = \mathbf{2.75}$$
+
+$$
+V(A) \leftarrow 0 + 0.5(5.5 - 0) = \mathbf{2.75}
+$$
+
 3. **Every-Visit MC** (updates at $t = 2$, then $t = 0$):
-   $$V(A) \leftarrow 0 + 0.5(6.0 - 0) = 3.0 \implies V(A) \leftarrow 3.0 + 0.5(5.5 - 3.0) = \mathbf{4.25}$$
+
+$$
+V(A) \leftarrow 0 + 0.5(6.0 - 0) = 3.0 \implies V(A) \leftarrow 3.0 + 0.5(5.5 - 3.0) = \mathbf{4.25}
+$$
 
 </details>
 
@@ -28,7 +35,9 @@ A trajectory of 2 steps has $(s_0, a_0), (s_1, a_1)$ with $\pi(a_0\mid s_0) = 0.
 <details>
 <summary>Reveal Detailed Solution</summary>
 
-$$\rho_{0:1} = \prod_{k=0}^1 \frac{\pi(a_k \mid s_k)}{b(a_k \mid s_k)} = \frac{0.8}{0.5} \times \frac{0.9}{0.3} = 1.6 \times 3.0 = \mathbf{4.8}$$
+$$
+\rho_{0:1} = \prod_{k=0}^1 \frac{\pi(a_k \mid s_k)}{b(a_k \mid s_k)} = \frac{0.8}{0.5} \times \frac{0.9}{0.3} = 1.6 \times 3.0 = \mathbf{4.8}
+$$
 
 </details>
 
@@ -57,6 +66,9 @@ In an $\epsilon$-soft policy with $\epsilon = 0.2$ and $|\mathcal{A}| = 4$ actio
 <summary>Reveal Detailed Solution</summary>
 
 The greedy action is chosen both when exploiting ($1 - \epsilon$) and with probability $1/|\mathcal{A}|$ when exploring ($\epsilon$):
-$$\pi(a^* \mid s) = (1 - \epsilon) + \frac{\epsilon}{|\mathcal{A}|} = 0.80 + \frac{0.20}{4} = 0.80 + 0.05 = \mathbf{0.85}$$
+
+$$
+\pi(a^* \mid s) = (1 - \epsilon) + \frac{\epsilon}{|\mathcal{A}|} = 0.80 + \frac{0.20}{4} = 0.80 + 0.05 = \mathbf{0.85}
+$$
 
 </details>

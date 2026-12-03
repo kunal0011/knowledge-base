@@ -53,7 +53,11 @@ In **Inverted Dropout** with drop probability $p = 0.25$, an activation value be
 
 **Step-by-Step Explanation:**
 During training, kept units are scaled by $\frac{1}{1 - p} = \frac{1}{1 - 0.25} = \frac{1}{0.75} = \frac{4}{3}$:
-$$\tilde{h} = \frac{6.0}{0.75} = 8.0$$
+
+$$
+\tilde{h} = \frac{6.0}{0.75} = 8.0
+$$
+
 Expectation: $\mathbb{E}[\tilde{h}] = (1 - p)(8.0) + p(0) = 0.75 \times 8.0 = 6.0 = h$. At test time, no scaling is needed!
 
 </details>
@@ -87,7 +91,10 @@ At a test point $\mathbf{x}$, a regression model has $\text{Bias}[\hat{f}(\mathb
 **Correct Answer:** **`0.77`**
 
 **Step-by-Step Explanation:**
-$$\text{MSE} = \text{Bias}^2 + \text{Var} + \sigma^2 = (0.6)^2 + 0.25 + (0.4)^2 = 0.36 + 0.25 + 0.16 = 0.77$$
+
+$$
+\text{MSE} = \text{Bias}^2 + \text{Var} + \sigma^2 = (0.6)^2 + 0.25 + (0.4)^2 = 0.36 + 0.25 + 0.16 = 0.77
+$$
 
 </details>
 

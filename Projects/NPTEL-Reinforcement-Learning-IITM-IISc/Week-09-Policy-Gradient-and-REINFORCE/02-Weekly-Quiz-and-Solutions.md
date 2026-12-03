@@ -11,9 +11,16 @@ A 2-action softmax policy has logits $\theta = [0, 0]$ so $\pi(a_0) = \pi(a_1) =
 <summary>Reveal Detailed Solution</summary>
 
 1. Derivative of log-softmax for chosen index $k = 0$:
-   $$\nabla_\theta \log \pi_\theta(a_0) = \mathbf{e}_0 - \pi_\theta = \begin{bmatrix} 1 - 0.5 \\ 0 - 0.5 \end{bmatrix} = \mathbf{\begin{bmatrix} 0.5 \\ -0.5 \end{bmatrix}}$$
+
+$$
+\nabla_\theta \log \pi_\theta(a_0) = \mathbf{e}_0 - \pi_\theta = \begin{bmatrix} 1 - 0.5 \\ 0 - 0.5 \end{bmatrix} = \mathbf{\begin{bmatrix} 0.5 \\ -0.5 \end{bmatrix}}
+$$
+
 2. Gradient ascent update $\theta_{\text{new}} = \theta + \alpha (G_t - b)\nabla_\theta \log \pi_\theta(a_0)$:
-   $$\Delta \theta = 0.1(6.0)\begin{bmatrix} 0.5 \\ -0.5 \end{bmatrix} = \mathbf{\begin{bmatrix} 0.3 \\ -0.3 \end{bmatrix}}$$
+
+$$
+\Delta \theta = 0.1(6.0)\begin{bmatrix} 0.5 \\ -0.5 \end{bmatrix} = \mathbf{\begin{bmatrix} 0.3 \\ -0.3 \end{bmatrix}}
+$$
 
 </details>
 

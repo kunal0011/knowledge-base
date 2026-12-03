@@ -57,11 +57,21 @@ A Perceptron with $\mathbf{w} = [1.0, -2.0]^T$ and bias $b = 0.5$ predicts $\hat
 
 **Step-by-Step Explanation:**
 1. Compute pre-activation:
-   $$z = \mathbf{w}^T\mathbf{x} + b = (1.0)(2.0) + (-2.0)(1.5) + 0.5 = 2.0 - 3.0 + 0.5 = -0.5 < 0$$
+
+$$
+z = \mathbf{w}^T\mathbf{x} + b = (1.0)(2.0) + (-2.0)(1.5) + 0.5 = 2.0 - 3.0 + 0.5 = -0.5 < 0
+$$
+
 2. Since $z < 0$, the prediction is $\hat{y} = 0$, whereas $y = 1$ (error $y - \hat{y} = 1 - 0 = 1$).
 3. Apply Perceptron update:
-   $$\mathbf{w}_{\text{new}} = \mathbf{w} + \eta(y - \hat{y})\mathbf{x} = \begin{bmatrix} 1.0 \\ -2.0 \end{bmatrix} + 0.5(1)\begin{bmatrix} 2.0 \\ 1.5 \end{bmatrix} = \begin{bmatrix} 2.0 \\ -1.25 \end{bmatrix}$$
-   $$b_{\text{new}} = 0.5 + 0.5(1) = 1.0$$
+
+$$
+\mathbf{w}_{\text{new}} = \mathbf{w} + \eta(y - \hat{y})\mathbf{x} = \begin{bmatrix} 1.0 \\ -2.0 \end{bmatrix} + 0.5(1)\begin{bmatrix} 2.0 \\ 1.5 \end{bmatrix} = \begin{bmatrix} 2.0 \\ -1.25 \end{bmatrix}
+$$
+
+$$
+b_{\text{new}} = 0.5 + 0.5(1) = 1.0
+$$
 
 </details>
 
@@ -77,7 +87,10 @@ In the Perceptron Convergence Theorem, a linearly separable dataset has augmente
 
 **Step-by-Step Explanation:**
 By Novikoff's theorem, starting from $\mathbf{w}_0 = \mathbf{0}$, the maximum number of mistakes $k$ satisfies:
-$$k \le \left(\frac{R}{\gamma}\right)^2 = \left(\frac{6}{0.3}\right)^2 = 20^2 = 400$$
+
+$$
+k \le \left(\frac{R}{\gamma}\right)^2 = \left(\frac{6}{0.3}\right)^2 = 20^2 = 400
+$$
 
 </details>
 
@@ -117,7 +130,11 @@ If we scale all input vectors $\mathbf{x}^{(i)}$ in a linearly separable dataset
 
 **Step-by-Step Explanation:**
 Scaling every augmented vector by $c > 0$ multiplies the maximum norm $R$ by $c$ ($R' = cR$) and simultaneously multiplies the margin $\gamma = \min_i y^{(i)}({\mathbf{w}^*}^T \tilde{\mathbf{x}}^{(i)})$ by $c$ ($\gamma' = c\gamma$). Therefore:
-$$\left(\frac{R'}{\gamma'}\right)^2 = \left(\frac{cR}{c\gamma}\right)^2 = \left(\frac{R}{\gamma}\right)^2$$
+
+$$
+\left(\frac{R'}{\gamma'}\right)^2 = \left(\frac{cR}{c\gamma}\right)^2 = \left(\frac{R}{\gamma}\right)^2
+$$
+
 The mistake bound is scale-invariant!
 
 </details>

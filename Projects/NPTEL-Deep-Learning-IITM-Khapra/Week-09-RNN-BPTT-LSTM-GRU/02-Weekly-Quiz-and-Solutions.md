@@ -34,7 +34,11 @@ A 1-layer **LSTM** takes input dimension $d = 50$ and has hidden state dimension
 
 **Step-by-Step Explanation:**
 An LSTM has 4 gates/candidates ($f, i, c, o$), each with a weight matrix of size $h \times (h + d)$ and bias of size $h$:
-$$\text{Params} = 4 \times h(h + d + 1) = 4 \times 100 \times (100 + 50 + 1) = 400 \times 151 = 60,400$$
+
+$$
+\text{Params} = 4 \times h(h + d + 1) = 4 \times 100 \times (100 + 50 + 1) = 400 \times 151 = 60,400
+$$
+
 *(Note: PyTorch `nn.LSTM` actually stores two bias vectors `bias_ih` and `bias_hh` per gate for cuDNN compatibility, which adds $4h = 400$ redundant bias parameters, giving $60,800$ in `nn.LSTM`; mathematically only $4h$ biases are needed.)*
 
 </details>

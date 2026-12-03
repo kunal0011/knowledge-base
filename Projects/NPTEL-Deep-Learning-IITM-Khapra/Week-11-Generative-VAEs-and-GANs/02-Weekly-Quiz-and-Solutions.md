@@ -19,7 +19,11 @@ In a **Variational Autoencoder (VAE)**, what is the exact gap $\log p_\theta(\ma
 
 **Step-by-Step Explanation:**
 From the ELBO identity:
-$$\log p_\theta(\mathbf{x}) = \text{ELBO}(\theta, \phi; \mathbf{x}) + D_{\text{KL}}\big(q_\phi(\mathbf{z} \mid \mathbf{x}) \,\|\, p_\theta(\mathbf{z} \mid \mathbf{x})\big)$$
+
+$$
+\log p_\theta(\mathbf{x}) = \text{ELBO}(\theta, \phi; \mathbf{x}) + D_{\text{KL}}\big(q_\phi(\mathbf{z} \mid \mathbf{x}) \,\|\, p_\theta(\mathbf{z} \mid \mathbf{x})\big)
+$$
+
 Thus, maximizing the ELBO with respect to $\phi$ simultaneously pushes the variational posterior $q_\phi(\mathbf{z} \mid \mathbf{x})$ closer to the intractable true posterior $p_\theta(\mathbf{z} \mid \mathbf{x})$!
 
 </details>
@@ -55,7 +59,10 @@ A 1D VAE encoder predicts $\mu = 2.0$ and $\sigma = 1.0$ for a sample $\mathbf{x
 
 **Step-by-Step Explanation:**
 Using $D_{\text{KL}} = \frac{1}{2}(\mu^2 + \sigma^2 - \ln(\sigma^2) - 1)$:
-$$D_{\text{KL}} = \frac{1}{2}\big(2.0^2 + 1.0^2 - \ln(1.0) - 1\big) = \frac{1}{2}(4 + 1 - 0 - 1) = \frac{4}{2} = 2.0 \text{ nats}$$
+
+$$
+D_{\text{KL}} = \frac{1}{2}\big(2.0^2 + 1.0^2 - \ln(1.0) - 1\big) = \frac{1}{2}(4 + 1 - 0 - 1) = \frac{4}{2} = 2.0 \text{ nats}
+$$
 
 </details>
 
@@ -70,7 +77,11 @@ In a GAN, at a point $\mathbf{x}$ we have $p_{\text{data}}(\mathbf{x}) = 0.2$ an
 **Correct Answer:** **`0.2`**
 
 **Step-by-Step Explanation:**
-$$D_G^*(\mathbf{x}) = \frac{p_{\text{data}}(\mathbf{x})}{p_{\text{data}}(\mathbf{x}) + p_g(\mathbf{x})} = \frac{0.2}{0.2 + 0.8} = \frac{0.2}{1.0} = 0.2$$
+
+$$
+D_G^*(\mathbf{x}) = \frac{p_{\text{data}}(\mathbf{x})}{p_{\text{data}}(\mathbf{x}) + p_g(\mathbf{x})} = \frac{0.2}{0.2 + 0.8} = \frac{0.2}{1.0} = 0.2
+$$
+
 Because $p_g(\mathbf{x})$ is $4\times$ higher than $p_{\text{data}}(\mathbf{x})$, the optimal detective assigns only $20\%$ probability that $\mathbf{x}$ is real.
 
 </details>

@@ -77,6 +77,19 @@ knowledge-base/
 │   │   ├── Part-2-Distributed-Data/           # Replication, Partitioning, ACID & Consensus
 │   │   └── Part-3-Derived-Data/               # Batch, Stream Processing & Unbundled Databases
 │   │
+│   ├── Database-Internals/                    # Alex Petrov's Database Internals + DBMS Engine Extras (19 Chapters)
+│   │   ├── README.md                          # Master Portal, Sitemap & Textbook Bibliography
+│   │   ├── Part-1-Storage-Engines/            # B-Trees, Slotted Pages, Splits/Merges, CoW/B-Link & LSM-Trees (Ch 01-07)
+│   │   ├── Part-2-Distributed-Systems/        # Clocks, SWIM/Phi Accrual, Election, Quorums, 2PC/Spanner & Raft/Paxos (Ch 08-14)
+│   │   └── Part-3-DBMS-Engine-Extras/         # Buffer Pool, Latching/MVCC, ARIES, Query Optimizer/Executor & PAX/Cloud (Ch 15-19)
+│   │
+│   ├── PostgreSQL-Internals/                  # PostgreSQL Internals (Official Docs + Suzuki, Rogov & O'Reilly — 16 Chapters)
+│   │   ├── README.md                          # Master Portal, Sitemap & PostgreSQL Bibliography
+│   │   ├── Part-1-Architecture-and-Storage/   # Postmaster, PGDATA/Heap/TOAST, Buffer Manager & MVCC (Ch 01-04)
+│   │   ├── Part-2-Concurrency-Recovery-and-Maintenance/ # Locks/SSI, pg_wal/FPW, Checkpoints & VACUUM/HOT (Ch 05-08)
+│   │   ├── Part-3-Query-Engine-and-Indexing/  # Parser/Rewriter, Planner/Stats, Execution & nbtree/GIN/GiST/BRIN (Ch 09-12)
+│   │   └── Part-4-Replication-Partitioning-and-Operations/ # Physical/Logical Replication, Partitioning & PgBouncer (Ch 13-16)
+│   │
 │   ├── Microservices-Architecture-and-Design/ # Polyglot Microservices Patterns & Blueprints
 │   │   ├── README.md                          # Master Architecture Portal & Pattern Taxonomy
 │   │   ├── 01-10. Core Architectural Patterns (Saga, Outbox, CQRS, Resilience, OTel)

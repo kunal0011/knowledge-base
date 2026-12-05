@@ -34,9 +34,10 @@ flowchart TD
     A --> C{"Values in [1..N] or<br/>2D Matrix?"}
     C -- "Missing/duplicate in [1..N], O(1) space" --> P4["Pattern 4: In-Place Index-as-Hash (Cyclic Sort)"]
     C -- "2D Grid rotation / spiral / Sudoku" --> P5["Pattern 5: Matrix Coordinate & Boundary Simulation"]
-    A --> D{"Intervals, Top-K,<br/>or Custom Order?"}
+    A --> D{"Ordering or<br/>Data Structure?"}
+    D -- "Top-K by frequency" --> P2
     D -- "Overlapping intervals" --> P6["Pattern 6: Sorting & Interval Sweep"]
-    D -- "Top-K / Design O(1) / Serialization" --> P7["Pattern 7: Bucket Sort & Structure Design"]
+    D -- "O(1) insert/delete or Serialization" --> P7["Pattern 7: Bucket Sort & Structure Design"]
 ```
 
 ---
@@ -49,7 +50,7 @@ flowchart TD
   - **One-Pass Complement (`a + b = target`):** Check `target - x in seen` *before* inserting `seen[x] = i` so an element is never paired with itself.
   - **Sequence-Start Detection (`O(N)` Consecutive Run):** Put all numbers in a `set`. Only start counting upward (`while curr + 1 in s`) when `x - 1 not in s`. Each number is visited at most twice $\implies O(N)$ total!
   - **Early-Exit Membership:** For duplicate detection, `len(set(nums)) < len(nums)` or incremental `if x in seen: return True` avoids sorting ($O(N \log N)$).
-- **Common Pitfalls:** Inserting into `seen` before checking `target - x` (fails on `[3, 3], target=6` or `[3], target=6`); forgetting to deduplicate inputs in *Longest Consecutive Sequence*.
+- **Common Pitfalls:** Inserting into `seen` before checking `target - x` can pair an element with itself (for example, `[3], target=6` should not return `[0, 0]`); each value only needs to seed a sequence once in *Longest Consecutive Sequence*, which is naturally handled by using a set.
 - **Template:**
   ```python
   seen = {}
@@ -123,7 +124,7 @@ flowchart TD
 - **Short Notes & Techniques by Variety:**
   - **Cyclic Placement (`while` not `if`):** Keep swapping `nums[i]` with `nums[nums[i] - 1]` *while* `1 <= nums[i] <= n` and `nums[nums[i] - 1] != nums[i]`. Use `while` because the newly arrived element at `i` might also belong elsewhere!
   - **Sign-Flipping Alternative (Read-Only Values):** If values are all in $[1, N]$ and you just need duplicates/missing, negate `nums[abs(x) - 1]` to mark presence. Cyclic sort is more general because it ignores $\le 0$ and $> N$.
-- **Common Pitfalls:** Writing `nums[i], nums[nums[i] - 1] = ...` in Python (left-to-right target evaluation mutates `nums[i]` before indexing `nums[nums[i] - 1]`! Always assign `j = nums[i] - 1` first); infinite loop if `nums[j] == nums[i]` isn't checked.
+- **Common Pitfalls:** Avoid `nums[i], nums[nums[i] - 1] = ...` in Python because the assignment targets are evaluated after the RHS, and `nums[i]` can change before `nums[nums[i] - 1]` is resolved. Always assign `j = nums[i] - 1` first; the swap also needs `nums[j] != nums[i]` to prevent an infinite loop.
 - **Template:**
   ```python
   n = len(nums)
@@ -160,9 +161,9 @@ flowchart TD
 - **Short Notes & Techniques by Variety:**
   - **Merge Overlapping Intervals:** Sort by `start`. If `curr.start <= merged[-1].end`, extend `merged[-1].end = max(merged[-1].end, curr.end)`; else append `curr`.
   - **Peak Concurrency (Meeting Rooms II):** Either (a) sort by `start`, keep a min-heap of active `end` times (`if heap[0] <= start: heappop`), or (b) split into `(start, +1)` and `(end, -1)` events (sort ties with `-1` before `+1` so back-to-back meetings don't overlap) and track max running sum.
-  - **k-Sum via Sort + Converging Pointers:** Fix outer elements, run `l, r` inward, and **skip duplicates** at both outer loop (`if i > 0 and nums[i] == nums[i-1]: continue`) and inner `l` (`while l < r and nums[l] == nums[l-1]: l += 1`).
+  - **k-Sum via Sort + Converging Pointers:** Fix outer elements, run `l, r` inward, and **skip duplicates** at all applicable loop levels: the outer index (`if i > 0 and nums[i] == nums[i-1]: continue`) and both converging pointers (`while l < r and nums[l] == nums[l-1]: l += 1`; `while l < r and nums[r] == nums[r+1]: r -= 1` after moving either pointer).
   - **Custom Tuple Sort Keys:** Return a tuple `(priority_tier, secondary_key, tiebreaker)` from `key=lambda x: ...` instead of writing fragile `cmp_to_key` comparators.
-- **Common Pitfalls:** In *Meeting Rooms II*, processing `(t, +1)` before `(t, -1)` at the same timestamp `t` overcounts by 1; in *3Sum*, forgetting to skip duplicate `nums[i]` or `nums[l]`.
+- **Common Pitfalls:** In *Meeting Rooms II*, processing `(t, +1)` before `(t, -1)` at the same timestamp `t` overcounts by 1; in *3Sum*, forgetting to skip duplicate `nums[i]`, `nums[l]`, or `nums[r]` can return repeated triples.
 - **Problems:**
   - [LeetCode 15 - 3Sum](./LeetCode%2015%20-%203Sum.md) *(Medium)* — Sort + fix one element + two-pointer sweep with duplicate skipping.
   - [LeetCode 56 - Merge Intervals](./LeetCode%2056%20-%20Merge%20Intervals.md) *(Medium)* — Sort by start time + greedy overlap merge.
@@ -177,7 +178,7 @@ flowchart TD
   - **$O(1)$ RandomizedSet (Array + HashMap):** Arrays give $O(1)$ random access (`random.choice`), HashMaps give $O(1)$ lookup. To delete in $O(1)$ from the array, **swap the target element with the last element**, update the swapped element's index in the map, and `pop()` the tail!
   - **Delimiter-Free Serialization:** Never join with a raw character like `","` (which can appear in data). Use **length-prefixed framing** `f"{len(s)}#{s}"` — the decoder reads digits until `#`, then slices exactly `length` characters.
   - **Greedy Line Packing:** Accumulate words while `line_len + spaces + len(word) <= maxWidth`. Distribute `extra_spaces // gaps` evenly and give `+1` extra space to the leftmost `extra_spaces % gaps` gaps; left-justify the last line or single-word lines.
-- **Common Pitfalls:** In *RandomizedSet*, deleting when the target *is already* the last element (update map *before* `del pos[val]`, or guard `if idx != last_idx`); in *Text Justification*, dividing by `gaps == 0` when a line has 1 word.
+- **Common Pitfalls:** In *RandomizedSet*, deleting the last element requires no swap: update the map for a moved last element, then `del pos[val]` and `pop()` the tail; the swap branch is only needed when `idx != last_idx`. In *Text Justification*, a single-word or final line has `gaps == 0`, so handle it separately instead of dividing by zero.
 - **Problems:**
   - [LeetCode 380 - Insert Delete GetRandom O(1)](./LeetCode%20380%20-%20Insert%20Delete%20GetRandom%20O%281%29.md) *(Medium)* — Array + `val -> index` map with swap-with-tail removal.
   - [LeetCode 271 - Encode and Decode Strings](./LeetCode%20271%20-%20Encode%20and%20Decode%20Strings.md) *(Medium)* — Length-prefixed framing (`len#payload`).

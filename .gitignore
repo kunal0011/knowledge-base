@@ -18,6 +18,7 @@ venv/
 # IDE & Editor Configurations
 .idea/
 .vscode/
+.agent/
 *.sublime-project
 *.sublime-workspace
 

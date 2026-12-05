@@ -12,8 +12,8 @@ Layer 2: $\mathbf{W}^{(2)} = [2.0, -1.0]$, $b^{(2)} = 0.5$, linear output.
 2. **Backward:**
    - $\delta^{(2)} = y - t = -1.0$.
    - $\nabla_{\mathbf{W}^{(2)}} E = \delta^{(2)} (\mathbf{z}^{(1)})^\top = [-2.0, -0.5]$, $\frac{\partial E}{\partial b^{(2)}} = -1.0$.
-   - $\boldsymbol{\delta}^{(1)} = ((\mathbf{W}^{(2)})^\top \delta^{(2)}) \odot \mathbb{I}(\mathbf{a}^{(1)} > 0) = [-2.0, 1.0]^\top \odot [1, 1]^\top = [-2.0, 1.0]^\top$.
-   - $\nabla_{\mathbf{W}^{(1)}} E = \boldsymbol{\delta}^{(1)} x = [-4.0, 2.0]^\top$, $\nabla_{\mathbf{b}^{(1)}} E = [-2.0, 1.0]^\top$.
+   - $\mathbf{\delta}^{(1)} = ((\mathbf{W}^{(2)})^\top \delta^{(2)}) \odot \mathbb{I}(\mathbf{a}^{(1)} > 0) = [-2.0, 1.0]^\top \odot [1, 1]^\top = [-2.0, 1.0]^\top$.
+   - $\nabla_{\mathbf{W}^{(1)}} E = \mathbf{\delta}^{(1)} x = [-4.0, 2.0]^\top$, $\nabla_{\mathbf{b}^{(1)}} E = [-2.0, 1.0]^\top$.
 
 ## Numerical 2: One Step of Adam
 Suppose at $t=1$, scalar gradient $g_1 = 2.0$, $\eta = 0.1$, $\beta_1 = 0.9$, $\beta_2 = 0.999$, $\epsilon = 10^{-8}$, $m_0 = v_0 = 0$:

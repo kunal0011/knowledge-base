@@ -4,13 +4,22 @@
 
 ---
 
-## 1. Core Intuition & When to Reach for This Chapter
+## 1. Core Intuition & Complexity Cheat Sheet
 
 Dynamic Programming solves optimization and counting problems with **Overlapping Subproblems** and **Optimal Substructure** by caching subproblem states (`dp[state]`). Every DP problem is defined by three choices: **(1) State representation, (2) Transition recurrence, (3) Base cases & iteration order (for space optimization)**.
 
 **Reach for DP when you see:**
 - *"Count total number of ways"*, *"minimum/maximum cost"*, *"is it possible to partition/reach"*.
 - Choices at step $i$ affect future feasibility or conflict with neighbors (unlike Greedy, local choices aren't provably safe).
+
+| DP Variety | Typical State | Loop Direction / Space Opt |
+| :--- | :--- | :--- |
+| 1D Linear / Kadane | `dp[i]` | $O(1)$ rolling variables |
+| Finite State Machine | `(hold, sold, rest)` | $O(1)$ or $O(K)$ rolling |
+| 0/1 Knapsack | `dp[w]` | **Backward** `w = W .. item` |
+| Unbounded Knapsack | `dp[w]` | **Forward** `w = item .. W` |
+| 2D Grid / 2-String | `dp[i][j]` | Rolling 1D row (`O(N)`) |
+| Interval DP | `dp[i][j]` on `[i..j]` | Outer loop: **length `L = 2..N`** |
 
 ---
 
@@ -34,10 +43,14 @@ flowchart TD
 
 ---
 
-## 3. Sub-Patterns, Templates & Chapter Problems
+## 3. Sub-Patterns, Short Notes, Techniques & Chapter Problems
 
 ### Pattern 1: 1D Linear, Kadane's & Jump / Staircase DP
-- **Core Idea:** `dp[i]` depends on a fixed window of prior states (`dp[i-1]`, `dp[i-2]`, etc.), allowing $O(1)$ space rolling variables. Kadane's tracks `curr = max(x, curr + x)` (and `min_curr` when products can flip signs).
+- **Core Idea:** `dp[i]` depends on a fixed window of prior states (`dp[i-1]`, `dp[i-2]`, etc.), allowing $O(1)$ space rolling variables.
+- **Short Notes & Techniques by Variety:**
+  - **Circular Array Trick (LC 213):** Break the circle by taking `max(rob(nums[:-1]), rob(nums[1:]))` (first and last cannot both be robbed!). Guard `if len(nums) == 1: return nums[0]`.
+  - **Kadane's w/ Sign Flips (LC 152):** Maintain **both** `curr_max` and `curr_min` because multiplying by a negative number swaps max and min!
+  - **Decode Ways (LC 91):** `'0'` cannot start a 1-digit decode (`s[i] != '0' -> dp[i] += dp[i-1]`); 2-digit decode is valid iff `10 <= int(s[i-2:i]) <= 26`.
 - **Problems:**
   - [LeetCode 509 - Fibonacci Number](./LeetCode%20509%20-%20Fibonacci%20Number.md) *(Easy)* — Base rolling-variable recurrence.
   - [LeetCode 70 - Climbing Stairs](./LeetCode%2070%20-%20Climbing%20Stairs.md) *(Easy)* — `dp[i] = dp[i-1] + dp[i-2]`.
@@ -55,8 +68,13 @@ flowchart TD
   - [LeetCode 32 - Longest Valid Parentheses](./LeetCode%2032%20-%20Longest%20Valid%20Parentheses.md) *(Hard)* — `dp[i]` ending at `)`.
   - [LeetCode 413 - Arithmetic Slices](./LeetCode%20413%20-%20Arithmetic%20Slices.md) *(Medium)* — Contiguous difference recurrence.
 
+---
+
 ### Pattern 2: Finite State Machine DP (Stock Trading)
 - **Core Idea:** Model explicit states like `(held, not_held, cooldown)` or `k` transactions (`buy[j], sell[j]`) and transition across days in $O(1)$ or $O(K)$ space.
+- **Short Notes & Techniques:**
+  - **Cooldown FSM (LC 309):** `hold = max(hold, rest - p)`, `sold = hold + p`, `rest = max(rest, sold)` (use simultaneous/saved `prev_sold`!).
+  - **$K$ Transactions (LC 188):** If `k >= len(prices) // 2`, it reduces to unlimited transactions (LC 122) in $O(N)$! Otherwise track `buy[j] = max(buy[j], sell[j-1] - p)` and `sell[j] = max(sell[j], buy[j] + p)`.
 - **Problems:**
   - [LeetCode 121 - Best Time to Buy and Sell Stock](./LeetCode%20121%20-%20Best%20Time%20to%20Buy%20and%20Sell%20Stock.md) *(Easy)* — 1 transaction (`min_price, max_profit`).
   - [LeetCode 122 - Best Time to Buy and Sell Stock II](./LeetCode%20122%20-%20Best%20Time%20to%20Buy%20and%20Sell%20Stock%20II.md) *(Medium)* — Unlimited transactions.
@@ -64,8 +82,16 @@ flowchart TD
   - [LeetCode 188 - Best Time to Buy and Sell Stock IV](./LeetCode%20188%20-%20Best%20Time%20to%20Buy%20and%20Sell%20Stock%20IV.md) *(Hard)* — Generalized $K$ transactions.
   - [LeetCode 309 - Best Time to Buy and Sell Stock with Cooldown](./LeetCode%20309%20-%20Best%20Time%20to%20Buy%20and%20Sell%20Stock%20with%20Cooldown.md) *(Medium)* — 3-state FSM (`hold, sold, rest`).
 
+---
+
 ### Pattern 3: 0/1 & Unbounded Knapsack
-- **Core Idea:** For **0/1 Knapsack** (each item once), iterate capacity `w` **backwards** (`target` down to `item`) in 1D DP. For **Unbounded Knapsack** (unlimited reuse), iterate capacity **forwards**. Watch loop order: `coins outer` counts **combinations** (LC 518); `target outer` counts **permutations** (LC 377).
+- **Core Idea:** Loop direction and loop nesting control reuse and order-sensitivity!
+- **Short Notes & Techniques by Variety:**
+  - **0/1 Knapsack (Backward `w`):** `for item in nums: for w in range(target, item - 1, -1):` ensures each item is used at most once.
+  - **Unbounded Knapsack — Combinations vs. Permutations:**
+    - `coins` **outer**, `w` **inner (forward)** $\implies$ **Combinations** (`1+2` and `2+1` counted once, LC 518).
+    - `w` **outer**, `nums` **inner** $\implies$ **Permutations** (`1+2` and `2+1` counted separately, LC 377).
+  - **Algebraic Reduction (LC 494 Target Sum):** Partition into $+P$ and $-N$: $P - N = \text{target}$ and $P + N = \text{total} \implies P = (\text{total} + \text{target}) // 2$. Guard `(total + target) % 2 != 0` or `abs(target) > total`.
 - **Problems:**
   - [LeetCode 416 - Partition Equal Subset Sum](./LeetCode%20416%20-%20Partition%20Equal%20Subset%20Sum.md) *(Medium)* — 0/1 Knapsack boolean reachability.
   - [LeetCode 494 - Target Sum](./LeetCode%20494%20-%20Target%20Sum.md) *(Medium)* — Algebraic reduction to subset sum `(total + target) // 2`.
@@ -75,8 +101,13 @@ flowchart TD
   - [LeetCode 279 - Perfect Squares](./LeetCode%20279%20-%20Perfect%20Squares.md) *(Medium)* — Unbounded Knapsack with squares (or BFS).
   - [LeetCode 638 - Shopping Offers](./LeetCode%20638%20-%20Shopping%20Offers.md) *(Medium)* — Multi-dimensional unbounded knapsack with tuple memoization.
 
+---
+
 ### Pattern 4: 2D Grid & Matrix DP
-- **Core Idea:** `dp[r][c]` combines top `(r-1, c)` and left `(r, c-1)` (or bottom-up from destination for Dungeon Game). Rolling 1D row reduces space from $O(MN)$ to $O(N)$.
+- **Core Idea:** `dp[r][c]` combines top `(r-1, c)` and left `(r, c-1)` (or bottom-up from destination for Dungeon Game).
+- **Short Notes & Techniques by Variety:**
+  - **Forward vs. Reverse Grid DP (LC 174 Dungeon Game):** Forward DP fails because a path with higher current HP might have lower max-min-HP later. Compute **backward** from `(m-1, n-1)`: `need = min(dp[r+1][c], dp[r][c+1]) - dungeon[r][c]`; `dp[r][c] = max(1, need)`.
+  - **Maximal Square (LC 221):** `dp[r][c]` = side length of largest all-`1` square ending at `(r, c)` as bottom-right corner: `1 + min(top, left, top_left)`.
 - **Problems:**
   - [LeetCode 62 - Unique Paths](./LeetCode%2062%20-%20Unique%20Paths.md) *(Medium)* — Grid path counting.
   - [LeetCode 63 - Unique Paths II](./LeetCode%2063%20-%20Unique%20Paths%20II.md) *(Medium)* — Grid paths with obstacles.
@@ -88,8 +119,13 @@ flowchart TD
   - [LeetCode 542 - 01 Matrix](./LeetCode%20542%20-%2001%20Matrix.md) *(Medium)* — 2-pass grid DP (top-left then bottom-right) or Multi-Source BFS.
   - [LeetCode 118 - Pascal’s Triangle](./LeetCode%20118%20-%20Pascal%E2%80%99s%20Triangle.md) *(Easy)* & [LeetCode 119 - Pascal’s Triangle II](./LeetCode%20119%20-%20Pascal%E2%80%99s%20Triangle%20II.md) *(Easy)* — Binomial recurrence.
 
+---
+
 ### Pattern 5: Two-String Alignment DP
-- **Core Idea:** `dp[i][j]` compares prefixes `s1[:i]` and `s2[:j]`. Match `s1[i-1] == s2[j-1]` transitions from `dp[i-1][j-1]`; mismatch transitions from insert/delete/replace (`dp[i-1][j]`, `dp[i][j-1]`, `dp[i-1][j-1]`).
+- **Core Idea:** `dp[i][j]` compares prefixes `s1[:i]` and `s2[:j]`.
+- **Short Notes & Techniques by Variety:**
+  - **Base Cases Matter:** In *Edit Distance* (LC 72), `dp[i][0] = i` and `dp[0][j] = j`. In *Regex Matching* (LC 10), `dp[0][j]` can be `True` for patterns like `"a*b*"` (`dp[0][j] = dp[0][j-2]` when `p[j-1] == '*'`)!
+  - **Regex `*` vs. Wildcard `*`:** In LC 10, `*` matches 0 (`dp[i][j-2]`) or $\ge 1$ (`first_match and dp[i-1][j]`) of `p[j-2]`. In LC 44, `*` matches empty (`dp[i][j-1]`) or $\ge 1$ char (`dp[i-1][j]`).
 - **Problems:**
   - [LeetCode 1143 - Longest Common Subsequence](./LeetCode%201143%20-%20Longest%20Common%20Subsequence.md) *(Medium)* — Foundational 2-string DP.
   - [LeetCode 72 - Edit Distance](./LeetCode%2072%20-%20Edit%20Distance.md) *(Medium)* — Wagner-Fischer insert/delete/replace.
@@ -99,8 +135,13 @@ flowchart TD
   - [LeetCode 44 - Wildcard Matching](./LeetCode%2044%20-%20Wildcard%20Matching.md) *(Hard)* — `?` and `*` (matches any sequence).
   - [LeetCode 392 - Is Subsequence](./LeetCode%20392%20-%20Is%20Subsequence.md) *(Easy)* — Two pointers (or DP / follow-up binary search).
 
+---
+
 ### Pattern 6: LIS, Subsequences & Job Scheduling
-- **Core Idea:** `dp[i]` stores best subsequence ending at `i` (or use Patience Sorting + Binary Search for $O(N \log N)$). For weighted intervals, sort by end time and binary search the latest non-overlapping job.
+- **Core Idea:** `dp[i]` stores best subsequence ending at `i` (or Patience Sorting + Binary Search for $O(N \log N)$).
+- **Short Notes & Techniques:**
+  - **2D Envelope Trick (LC 354):** Sort by `(width ASC, height DESC)`! Sorting `height` descending for equal widths prevents two envelopes of the *same* width from both being picked in 1D LIS on `height`.
+  - **Weighted Job Scheduling (LC 1235):** Sort by `end_time`. For job `i`, binary search `bisect_right(ends, start_i) - 1` for the latest non-overlapping job `p`, and set `dp[i] = max(dp[i-1], profit_i + dp[p])`.
 - **Problems:**
   - [LeetCode 354 - Russian Doll Envelopes](./LeetCode%20354%20-%20Russian%20Doll%20Envelopes.md) *(Hard)* — Sort `(w asc, h desc)` + 1D LIS on `h`.
   - [LeetCode 368 - Largest Divisible Subset](./LeetCode%20368%20-%20Largest%20Divisible%20Subset.md) *(Medium)* — Sort + LIS divisibility + parent reconstruction.
@@ -110,8 +151,13 @@ flowchart TD
   - [LeetCode 446 - Arithmetic Slices II (Subsequence)](./LeetCode%20446%20-%20Arithmetic%20Slices%20II%20%28Subsequence%29.md) *(Hard)* — `dp[i][diff]` hash map per index.
   - [LeetCode 403 - Frog Jump](./LeetCode%20403%20-%20Frog%20Jump.md) *(Hard)* — `stone -> set(valid_last_jumps)`.
 
+---
+
 ### Pattern 7: Interval DP, Palindromes & Minimax Game Theory
-- **Core Idea:** `dp[i][j]` solves subproblem on `[i..j]` by iterating length `L` from `2` to `N` (or split point `k` in `[i..j]`). For *Burst Balloons*, think of `k` as the **last** balloon burst in `(i, j)`.
+- **Core Idea:** `dp[i][j]` solves subproblem on `[i..j]` by iterating length `L` from `2` to `N`.
+- **Short Notes & Techniques:**
+  - **Think "Last Action" (LC 312 Burst Balloons):** Bursting `k` *first* makes `[i..k-1]` and `[k+1..j]` dependent. Choosing `k` as the **last** balloon burst in `(i, j)` makes them completely independent, with neighbors `nums[i]` and `nums[j]`!
+  - **Zero-Sum Game DP (LC 486):** `dp[l][r]` = current player's net score advantage over opponent: `max(nums[l] - dp[l+1][r], nums[r] - dp[l][r-1])`.
 - **Problems:**
   - [LeetCode 5 - Longest Palindromic Substring](./LeetCode%205%20-%20Longest%20Palindromic%20Substring.md) *(Medium)* — Interval DP / Expand Around Center.
   - [LeetCode 647 - Palindromic Substrings](./LeetCode%20647%20-%20Palindromic%20Substrings.md) *(Medium)* — Expand Around Center / Interval DP.
@@ -123,7 +169,10 @@ flowchart TD
   - [LeetCode 486 - Predict the Winner](./LeetCode%20486%20-%20Predict%20the%20Winner.md) *(Medium)* — Relative score difference `max(nums[l] - dp[l+1][r], nums[r] - dp[l][r-1])`.
   - [LeetCode 553 - Optimal Division](./LeetCode%20553%20-%20Optimal%20Division.md) *(Medium)* — Interval DP vs. Greedy `a0 / (a1 / a2 / ...)`.
 
+---
+
 ### Pattern 8: Tree DP, Partition, Bitwise & Math DP
+- **Core Idea:** Postorder DP on trees returning `(rob, skip)` tuples, Catalan counts $G(n) = \sum G(i-1)G(n-i)$, and bit/algebraic recurrences.
 - **Problems:**
   - [LeetCode 337 - House Robber III (DP on Trees)](./LeetCode%20337%20-%20House%20Robber%20III%20%28DP%20on%20Trees%29.md) *(Medium)* — Postorder returning `(rob_node, skip_node)`.
   - [LeetCode 124 - Binary Tree Maximum Path Sum](./LeetCode%20124%20-%20Binary%20Tree%20Maximum%20Path%20Sum.md) *(Hard)* — Tree DP inverted-V path.
@@ -137,5 +186,16 @@ flowchart TD
 
 ---
 
-## 4. Cross-Chapter Bridges & Tradeoffs
+## 4. Quick-Reference Variety Matrix
+
+| If You See... | Use This Technique | Key Detail |
+| :--- | :--- | :--- |
+| 0/1 Subset Sum | 1D Knapsack (backward `w`) | Avoids reusing same item twice |
+| Coin combinations vs permutations | Unbounded Knapsack | `coins` outer = combos; `target` outer = perms |
+| 2D Envelopes / Weighted Jobs | Sort + LIS / `bisect_right` | Sort `(w asc, h desc)` for 2D LIS |
+| Burst Balloons / Palindromes | Interval DP (`L = 2..N`) | Split on **last** action `k` |
+
+---
+
+## 5. Cross-Chapter Bridges & Tradeoffs
 - **DP vs. Greedy:** Greedy ([13. Greedy](../13.%20Greedy/pattern.md)) works when a local choice never needs undoing (e.g., LC 55, LC 435); DP is required when weights/values create trade-offs (e.g., LC 1235 vs LC 435).

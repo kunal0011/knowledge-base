@@ -4,9 +4,19 @@
 
 ---
 
-## 1. Core Intuition & When to Reach for This Chapter
+## 1. Core Intuition & Complexity Cheat Sheet
 
 A Greedy algorithm makes the **locally optimal choice** at each step and never backtracks. It only works when an **Exchange Argument** or **Greedy Stays Ahead** proof guarantees that local optimality leads to global optimality.
+
+**How to Sanity-Check Greedy vs. DP in 15 Seconds:**
+Try a small 3–4 element adversarial counterexample (e.g., Coin Change `[1, 3, 4]`, target `6`: greedy picks `4+1+1=3`, DP picks `3+3=2`). If a counterexample breaks local optimality, switch to [12. Dynamic Programming](../12.%20Dynamic%20Programming/pattern.md).
+
+| Variety | Typical Preprocessing | Time |
+| :--- | :--- | :--- |
+| Interval Scheduling / Arrows | Sort by `end` ascending | $O(N \log N)$ |
+| Reachability Frontier (Jump Game) | None (1-pass `curr_end, farthest`) | $O(N)$ |
+| Two-Pointer / Custom Sort Pairing | Sort by value or `a+b > b+a` | $O(N \log N)$ |
+| Two-Pass Slope / Gas Reset | None (1 or 2 linear passes) | $O(N)$ |
 
 ---
 
@@ -26,10 +36,16 @@ flowchart TD
 
 ---
 
-## 3. Sub-Patterns, Templates & Chapter Problems
+## 3. Sub-Patterns, Short Notes, Techniques & Chapter Problems
 
 ### Pattern 1: Interval Scheduling, Merging & Reachability Frontier
-- **Core Idea:** To maximize non-overlapping intervals, **sort by end time** (earliest finish leaves maximum room for the rest). For *Jump Game / Video Stitching*, track the **farthest reachable right boundary** `farthest` within the current step range.
+- **Core Idea:** Sort by `end` for non-overlapping maximization, or track the **farthest reachable boundary** for jump/stitching problems.
+- **Short Notes & Techniques by Variety:**
+  - **Sort by `end` vs. Sort by `start`:**
+    - **Sort by `end`:** *Non-overlapping Intervals* (LC 435), *Burst Balloons* (LC 452), *Pair Chain* (LC 646) — finishing earliest maximizes remaining room!
+    - **Sort by `start`:** *Merge Intervals* (LC 56), *Meeting Rooms* (LC 252), *Video Stitching* (LC 1024).
+  - **Jump Game II / Video Stitching (LC 45, LC 1024):** Implicit BFS on `[0..curr_end]`: update `farthest = max(farthest, i + nums[i])`; whenever `i == curr_end`, increment `jumps += 1` and set `curr_end = farthest`!
+  - **Patching Array (LC 330):** Maintain `miss = 1` (can form `[1, miss)`). If `i < len(nums) and nums[i] <= miss`, extend `miss += nums[i]`; else patch with `miss` itself (`miss += miss`, `patches += 1`).
 - **Problems:**
   - [LeetCode 435 - Non-overlapping Intervals](./LeetCode%20435%20-%20Non-overlapping%20Intervals.md) *(Medium)* — Sort by `end` time, count overlaps to remove.
   - [LeetCode 452 - Minimum Number of Arrows to Burst Balloons](./LeetCode%20452%20-%20Minimum%20Number%20of%20Arrows%20to%20Burst%20Balloons.md) *(Medium)* — Sort by `end`, shoot at `end`.
@@ -44,8 +60,14 @@ flowchart TD
   - [LeetCode 769 - Max Chunks To Make Sorted](./LeetCode%20769%20-%20Max%20Chunks%20To%20Make%20Sorted.md) *(Medium)* — Cut whenever `running_max == i`.
   - [LeetCode 330 - Patching Array](./LeetCode%20330%20-%20Patching%20Array.md) *(Hard)* — Double coverage `[1, miss)` when `nums[i] > miss`.
 
+---
+
 ### Pattern 2: Greedy Sorting, Custom Comparators & Two-Pointer Pairing
-- **Core Idea:** Sort so extreme elements pair optimally (heaviest + lightest in Boats, largest digits first via string comparator `a + b > b + a`, or height desc + `k` asc for Queue Reconstruction).
+- **Core Idea:** Sort so extreme elements pair optimally or order-independent comparisons become transitive.
+- **Short Notes & Techniques by Variety:**
+  - **Queue Reconstruction (LC 406):** Sort tallest first `(-h, k)` and insert at index `k`. Shorter people inserted later never affect the `k`-count of taller people already placed!
+  - **Largest Number (LC 179):** Sort strings using `cmp_to_key` on `a + b` vs `b + a` (handle all-zeros edge case `if res[0] == '0': return '0'`).
+  - **Container With Most Water (LC 11):** Always move the **shorter** wall inward — moving the taller wall can only decrease width without ever increasing `min(h_l, h_r)`.
 - **Problems:**
   - [LeetCode 11 - Container With Most Water](./LeetCode%2011%20-%20Container%20With%20Most%20Water.md) *(Medium)* — Always move the shorter wall inward.
   - [LeetCode 881 - Boats to Save People](./LeetCode%20881%20-%20Boats%20to%20Save%20People.md) *(Medium)* — Pair heaviest with lightest if `<= limit`.
@@ -60,8 +82,13 @@ flowchart TD
   - [LeetCode 1090 - Largest Values From Labels](./LeetCode%201090%20-%20Largest%20Values%20From%20Labels.md) *(Medium)* — Sort by value desc, respect `useLimit`.
   - [LeetCode 410 - Split Array Largest Sum](./LeetCode%20410%20-%20Split%20Array%20Largest%20Sum.md) *(Hard)* — Binary search on answer + greedy partition check.
 
+---
+
 ### Pattern 3: Greedy Monotonic Stack & Digit Optimization
-- **Core Idea:** Maintain the lexicographically smallest/largest prefix by popping worse elements while budget (`k` or remaining counts) allows, or scan right-to-left to swap/decrement digits.
+- **Core Idea:** Maintain the lexicographically optimal prefix or track feasible open-bracket ranges `[low, high]`.
+- **Short Notes & Techniques by Variety:**
+  - **Valid Parenthesis String w/ `*` (LC 678):** Track `[low, high]` possible open-paren counts: `(` increments both, `)` decrements both, `*` does `low -= 1, high += 1`. Clamp `low = max(low, 0)`. If `high < 0`, return `False`; at end check `low == 0`.
+  - **Maximum Swap (LC 670):** Record `last[digit]` (0–9). Scan left-to-right; for each `d`, check `9` down to `d + 1` — if `last[cand] > i`, swap and return immediately!
 - **Problems:**
   - [LeetCode 316 - Remove Duplicate Letters](./LeetCode%20316%20-%20Remove%20Duplicate%20Letters.md) *(Medium)* — Monotonic stack + `last_idx`.
   - [LeetCode 402 - Remove K Digits](./LeetCode%20402%20-%20Remove%20K%20Digits.md) *(Medium)* — Pop larger preceding digits while `k > 0`.
@@ -71,8 +98,14 @@ flowchart TD
   - [LeetCode 921 - Minimum Add to Make Parentheses Valid](./LeetCode%20921%20-%20Minimum%20Add%20to%20Make%20Parentheses%20Valid.md) *(Medium)* — Track unmatched `open` and `needed_open`.
   - [LeetCode 678 - Valid Parenthesis String](./LeetCode%20678%20-%20Valid%20Parenthesis%20String.md) *(Medium)* — Track feasible `[low, high]` open-bracket range.
 
+---
+
 ### Pattern 4: Two-Pass Slope, Prefix Reset, Counting & Heap Scheduling
-- **Core Idea:** Handle left and right constraints in two passes (Candy), reset start when prefix sum dips below 0 (Gas Station), or greedily pair/schedule by frequency.
+- **Core Idea:** Decouple left/right constraints into two linear passes, reset prefix starts on negative dips, or use frequency/bitmask counting.
+- **Short Notes & Techniques by Variety:**
+  - **Two-Pass Candy (LC 135):** Initialize `candies = [1] * n`. Pass 1 (left-to-right): `if r[i] > r[i-1]: c[i] = c[i-1] + 1`. Pass 2 (right-to-left): `if r[i] > r[i+1]: c[i] = max(c[i], c[i+1] + 1)`.
+  - **Gas Station (LC 134):** If `sum(gas) < sum(cost)`, return `-1`. Otherwise a unique start exists: track `tank += gas[i] - cost[i]`; whenever `tank < 0`, reset `start = i + 1; tank = 0`.
+  - **Increasing Triplet in $O(1)$ Space (LC 334):** Keep `first = second = inf`. For `x`: `if x <= first: first = x`, `elif x <= second: second = x`, `else: return True` (`<=` is critical so duplicates don't trigger!).
 - **Problems:**
   - [LeetCode 135 - Candy](./LeetCode%20135%20-%20Candy.md) *(Hard)* — Left-to-right + right-to-left slope passes.
   - [LeetCode 134 - Gas Station](./LeetCode%20134%20-%20Gas%20Station.md) *(Medium)* — If `tank < 0`, reset `start = i + 1` (if `total >= 0`, unique solution exists).
@@ -94,5 +127,16 @@ flowchart TD
 
 ---
 
-## 4. Cross-Chapter Bridges & Tradeoffs
+## 4. Quick-Reference Variety Matrix
+
+| If You See... | Use This Technique | Key Detail |
+| :--- | :--- | :--- |
+| Max non-overlapping intervals | Sort by `end` | Greedy earliest finish |
+| Min jumps / clips to cover `[0, T]` | Implicit BFS (`curr_end, farthest`) | Increment step when `i == curr_end` |
+| Left & right neighbor constraints | 2-pass slope (`L->R`, `R->L`) | Take `max` on second pass |
+| Circular tour (`gas - cost`) | Prefix reset `start = i + 1` | Guaranteed unique if `total >= 0` |
+
+---
+
+## 5. Cross-Chapter Bridges & Tradeoffs
 - **Greedy vs. DP:** Always verify with a counterexample (e.g., Coin Change `[1, 3, 4]` for target `6`: greedy picks `4+1+1=3`, optimal DP picks `3+3=2`).

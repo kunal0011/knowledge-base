@@ -25,7 +25,7 @@ It is anchored on **all 14 chapters of Alex Petrov's *Database Internals*** (O'R
 2. **Complete End-to-End DBMS Coverage (+Extra)**: Cover the critical single-node and cloud-native DBMS internals not covered in depth by Petrov (Buffer Pool Management, Concurrency Control & Latching, ARIES Crash Recovery, Query Parsing/Optimization/Execution, and Columnar/HTAP/Cloud-Native Storage) in dedicated Part III chapters (Ch 15–19).
 3. **Deep Conceptual Rigor**: Each chapter explains *why* mechanisms exist, *how* bytes/pages/messages are laid out, *what* invariants must hold, failure modes, asymptotic/I/O trade-offs (e.g., RUM conjecture, Write/Read/Space amplification), and how real systems (InnoDB, PostgreSQL, SQLite, RocksDB, Cassandra, CockroachDB, Spanner, DuckDB) implement them.
 4. **Visual & Structural Clarity**: Every chapter includes Mermaid architecture/sequence/state diagrams and ASCII byte/page/tree layout diagrams where structural layout aids understanding.
-5. **Repo Integration**: Follow existing `Projects/Designing-Data-Intensive-Applications/` and `Projects/operating-system/` conventions (`README.md` portal with Mermaid sitemap, bibliography table, and chapter index) and update the root `README.md` if appropriate.
+5. **Repo Integration**: Follow existing `Projects/Distributed-Designing-Data-Intensive-Applications/` and `Projects/Systems-Operating-System/` conventions (`README.md` portal with Mermaid sitemap, bibliography table, and chapter index) and update the root `README.md` if appropriate.
 
 ### Non-Goals
 - **No Runnable Simulation Labs / Toy DB Implementations**: The user explicitly requested a **conceptual deep dive** (not Python/C++ simulation engines or coding exercises). Pseudocode/C-like struct layouts for on-disk formats or algorithms (e.g., ARIES, Raft RPCs, B-Tree split) are included only for conceptual clarity.
@@ -42,8 +42,8 @@ It is anchored on **all 14 chapters of Alex Petrov's *Database Internals*** (O'R
 
 - **Workspace**: `/Users/kunalkumar/Desktop/knowledge-base`
 - **Format**: GitHub-Flavored Markdown (`.md`) with Mermaid diagrams (`flowchart`, `sequenceDiagram`, `stateDiagram-v2`, etc.) and LaTeX math where appropriate.
-- **Consistency**: Must match the visual polish, heading hierarchy, and navigational conventions of `Projects/Designing-Data-Intensive-Applications/` and `Projects/operating-system/`.
-- **Accuracy**: Only cite real systems, papers, and mechanisms accurately; cross-reference `Projects/Designing-Data-Intensive-Applications/` where topics overlap (e.g., LSM-Trees, Raft) while maintaining `Database-Internals` as a self-contained, lower-level systems reference.
+- **Consistency**: Must match the visual polish, heading hierarchy, and navigational conventions of `Projects/Distributed-Designing-Data-Intensive-Applications/` and `Projects/Systems-Operating-System/`.
+- **Accuracy**: Only cite real systems, papers, and mechanisms accurately; cross-reference `Projects/Distributed-Designing-Data-Intensive-Applications/` where topics overlap (e.g., LSM-Trees, Raft) while maintaining `Database-Internals` as a self-contained, lower-level systems reference.
 
 ---
 
@@ -53,7 +53,7 @@ It is anchored on **all 14 chapters of Alex Petrov's *Database Internals*** (O'R
    - `Part-1-Storage-Engines/` (Ch 01–07: Petrov Part I)
    - `Part-2-Distributed-Systems/` (Ch 08–14: Petrov Part II)
    - `Part-3-DBMS-Engine-Extras/` (Ch 15–19: +Extra DBMS subsystems)
-   - *Trade-off*: Preserves 1:1 chapter numbering with Petrov's 14 chapters while giving every major extra DBMS subsystem its own full-length deep dive. Mirrors `Projects/Designing-Data-Intensive-Applications/`.
+   - *Trade-off*: Preserves 1:1 chapter numbering with Petrov's 14 chapters while giving every major extra DBMS subsystem its own full-length deep dive. Mirrors `Projects/Distributed-Designing-Data-Intensive-Applications/`.
 2. **Approach B — Flat Sequential Bottom-Up Curriculum (19 Chapters)**
    - All 19 chapters in one folder, interleaving extra chapters between Part I and Part II.
    - *Trade-off*: Single linear reading path, but breaks 1:1 chapter numbering with Petrov's book.

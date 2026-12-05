@@ -4,7 +4,7 @@
 
 **Goal:** Audit all 25 AI/ML, Math/Stats, Production AI, and NPTEL modules under `Projects/` (~455 `.md` files), validate a standardized chapter/reference template on one pilot module, and roll out upgrades wave-by-wave with verified links, Mermaid diagrams, and prose quality.
 
-**Architecture:** Three-phase execution: (1) automated read-only Python audit + `writing-guidelines` prose spot-check producing a scored gap matrix (`docs/superpowers/specs/2026-12-05-ai-ml-audit-report.md`); (2) lock the Textbook Chapter Template and Adapted Reference Template on one Tier 1 pilot module with fresh-reader verification; (3) four parallelized Tier waves (Core 8 Books → Math/Stats/Info Theory + `ai_math` → Production AI/Systems → NPTEL) with link/Mermaid verification and a brief user sign-off after each wave.
+**Architecture:** Three-phase execution: (1) automated read-only Python audit + `writing-guidelines` prose spot-check producing a scored gap matrix (`docs/superpowers/specs/2026-12-05-ai-ml-audit-report.md`); (2) lock the Textbook Chapter Template and Adapted Reference Template on one Tier 1 pilot module with fresh-reader verification; (3) four parallelized Tier waves (Core 8 Books → Math/Stats/Info Theory + `AI-Math` → Production AI/Systems → NPTEL) with link/Mermaid verification and a brief user sign-off after each wave.
 
 **Tech Stack:** Python 3 (audit & link/Mermaid verification script), GitHub-Flavored Markdown, Mermaid diagrams, KaTeX LaTeX math, `doc-coauthoring`, `writing-guidelines`, `superpowers:dispatching-parallel-agents`.
 
@@ -12,9 +12,9 @@
 
 ## Global Constraints
 
-- Scope is strictly the 25 AI/ML-related modules under `Projects/` (`Data-and-AI-Frameworks` and non-AI/ML systems modules are excluded).
+- Scope is strictly the 25 AI/ML-related modules under `Projects/` (`AI-Data-and-AI-Frameworks` and non-AI/ML systems modules are excluded).
 - Preserve existing folder/chapter groupings (`Ch01-04-.../01-Chapter-Notes.md` + `02-Solved-Numericals.md`) and existing `.py` lab scripts; apply the 7-section chapter template to `01-Chapter-Notes.md` and standalone chapter files, keeping `02-Solved-Numericals.md` intact.
-- Catalog (`Open-Weight-Models`) and large-curriculum (`ai_math`, 128 `.md` files) modules use the Adapted Reference/Curriculum Template rather than forcing the 7-section textbook template onto every file.
+- Catalog (`AI-Open-Weight-Models`) and large-curriculum (`AI-Math`, 128 `.md` files) modules use the Adapted Reference/Curriculum Template rather than forcing the 7-section textbook template onto every file.
 - Format: GitHub-Flavored Markdown with Mermaid diagrams (`flowchart`, `sequenceDiagram`, `stateDiagram-v2`, etc.) and KaTeX-compatible LaTeX math (`$...$`, `$$...$$`).
 - Only cite real theorems, papers, architectures, and verified repository file paths.
 - Pause for user sign-off after Phase 1 (audit & stub disposition), Phase 2 (pilot), and each Phase 3 wave (Waves 1–4).
@@ -24,8 +24,8 @@
 - **Broken relative links across prerequisite modules & `.py` labs:** Upgrading `README.md` or chapter files must not leave dead `../Module/README.md` or lab links; verified by an automated relative-link checker on every wave.
 - **Unclosed or invalid Mermaid / LaTeX blocks:** Adding Mermaid diagrams and multi-line `$$...$$` math can break GitHub/KaTeX rendering if fences or `$` delimiters are unbalanced; verified by a fenced-block & delimiter sanity check.
 - **Overwriting `02-Solved-Numericals.md` or `.py` labs:** Automated or subagent edits must skip `02-Solved-Numericals.md` and `.py` files unless fixing a broken link; enforced in task file filters.
-- **Empty/stub module handling (`Information-Theory-Cover-and-Source-Coding`, `NPTEL-Deep-Learning-IITM-IISc`):** Stubs must not be silently deleted or left empty without explicit user disposition in Phase 1.
-- **Inconsistent `ai_math` / `Open-Weight-Models` formatting:** Applying the 7-section textbook template to a 128-file curriculum or model catalog would break navigation; enforced by separate template selection in Phase 2/3.
+- **Empty/stub module handling (`AI-Information-Theory-Cover-and-Source-Coding`, `AI-NPTEL-Deep-Learning-IITM-IISc`):** Stubs must not be silently deleted or left empty without explicit user disposition in Phase 1.
+- **Inconsistent `AI-Math` / `AI-Open-Weight-Models` formatting:** Applying the 7-section textbook template to a 128-file curriculum or model catalog would break navigation; enforced by separate template selection in Phase 2/3.
 
 ---
 
@@ -50,7 +50,7 @@ Expected: Exit `0`, `audit_results.json` written with exactly `25` module entrie
 
 - [ ] **Step 3: Verify Review Focus edge cases on audit output**
 
-Confirm `Information-Theory-Cover-and-Source-Coding` reports `md_count == 0`, `NPTEL-Deep-Learning-IITM-IISc` reports `md_count == 1`, and `ai_math` reports `md_count == 128` without crashing on nested directories.
+Confirm `AI-Information-Theory-Cover-and-Source-Coding` reports `md_count == 0`, `AI-NPTEL-Deep-Learning-IITM-IISc` reports `md_count == 1`, and `AI-Math` reports `md_count == 128` without crashing on nested directories.
 
 ---
 
@@ -62,7 +62,7 @@ Confirm `Information-Theory-Cover-and-Source-Coding` reports `md_count == 0`, `N
 
 **Interfaces:**
 - Consumes: `audit_results.json` from Task 1.
-- Produces: `docs/superpowers/specs/2026-12-05-ai-ml-audit-report.md` with per-module 5-dimension scores (Completeness, Depth, Visuals, Navigation/Cross-Links, Prose), broken-link list, recommended Phase 2 pilot module, and stub disposition options for `Information-Theory-Cover-and-Source-Coding` and `NPTEL-Deep-Learning-IITM-IISc`.
+- Produces: `docs/superpowers/specs/2026-12-05-ai-ml-audit-report.md` with per-module 5-dimension scores (Completeness, Depth, Visuals, Navigation/Cross-Links, Prose), broken-link list, recommended Phase 2 pilot module, and stub disposition options for `AI-Information-Theory-Cover-and-Source-Coding` and `AI-NPTEL-Deep-Learning-IITM-IISc`.
 
 - [ ] **Step 1: Spot-check prose quality across 1 sample file per tier**
 
@@ -70,7 +70,7 @@ Apply `.agent/skills/vercel-agent-skills/skills/writing-guidelines/SKILL.md` rul
 
 - [ ] **Step 2: Write `docs/superpowers/specs/2026-12-05-ai-ml-audit-report.md`**
 
-Include: (a) Tier 1–4 scored tables using exact counts from `audit_results.json`, (b) broken relative links list, (c) recommended pilot module (e.g., `Deep-Learning-Bishop-Foundations-2024` or highest-gap Tier 1 book), and (d) explicit expand-vs-consolidate options for the 2 stub modules.
+Include: (a) Tier 1–4 scored tables using exact counts from `audit_results.json`, (b) broken relative links list, (c) recommended pilot module (e.g., `AI-Deep-Learning-Bishop-Foundations-2024` or highest-gap Tier 1 book), and (d) explicit expand-vs-consolidate options for the 2 stub modules.
 
 - [ ] **Step 3: Commit audit report & pause for Phase 1 User Sign-off**
 
@@ -139,13 +139,13 @@ git commit -m "docs(ai-ml): upgrade Tier 1 core AI/ML book modules (Wave 1)"
 
 ---
 
-### Task 5: Phase 3 — Wave 2: Tier 2 Math, Stats, Info Theory & `ai_math`
+### Task 5: Phase 3 — Wave 2: Tier 2 Math, Stats, Info Theory & `AI-Math`
 
 **Files:**
-- Modify: `Linear-Algebra-Gilbert-Strang`, `Mathematics-for-Machine-Learning`, `Convex-Optimization-Boyd-Vandenberghe`, `Probability-Blitzstein-Hwang-Stat110`, `Statistics-Wasserman-All-of-Statistics`, `Information-Theory-Cover-and-Thomas`, `DL-RL-Mathematical-Analysis-Books`, `ai_math` (Adapted Curriculum Template), plus approved stub resolution for `Information-Theory-Cover-and-Source-Coding`
+- Modify: `AI-Linear-Algebra-Gilbert-Strang`, `AI-Mathematics-for-Machine-Learning`, `AI-Convex-Optimization-Boyd-Vandenberghe`, `AI-Probability-Blitzstein-Hwang-Stat110`, `AI-Statistics-Wasserman-All-of-Statistics`, `AI-Information-Theory-Cover-and-Thomas`, `AI-DL-RL-Mathematical-Analysis-Books`, `AI-Math` (Adapted Curriculum Template), plus approved stub resolution for `AI-Information-Theory-Cover-and-Source-Coding`
 
-- [ ] **Step 1: Execute approved stub action for `Information-Theory-Cover-and-Source-Coding`**
-- [ ] **Step 2: Dispatch parallel subagents per Tier 2 module (using Adapted Template for `ai_math`)**
+- [ ] **Step 1: Execute approved stub action for `AI-Information-Theory-Cover-and-Source-Coding`**
+- [ ] **Step 2: Dispatch parallel subagents per Tier 2 module (using Adapted Template for `AI-Math`)**
 - [ ] **Step 3: Verify links, Mermaid fences, and LaTeX balance across Tier 2**
 - [ ] **Step 4: Commit Wave 2 & pause for Wave 2 User Sign-off**
 
@@ -154,7 +154,7 @@ git commit -m "docs(ai-ml): upgrade Tier 1 core AI/ML book modules (Wave 1)"
 ### Task 6: Phase 3 — Wave 3: Tier 3 Production AI/ML & Systems (4 Modules)
 
 **Files:**
-- Modify: `Multimodal-Deep-Learning-and-Production-MLLM-Systems`, `Open-Weight-Models` (Adapted Reference Template), `PyTorch-and-JAX-Zero-to-Production`, `gpu-tpu-architecture-and-distributed-llm-training`
+- Modify: `AI-Multimodal-Deep-Learning-and-Production-MLLM-Systems`, `AI-Open-Weight-Models` (Adapted Reference Template), `AI-PyTorch-and-JAX-Zero-to-Production`, `AI-GPU-TPU-Architecture-and-Distributed-LLM-Training`
 
 - [ ] **Step 1: Dispatch parallel subagents per Tier 3 module**
 - [ ] **Step 2: Verify links, Mermaid fences, and LaTeX balance across Tier 3**
@@ -165,10 +165,10 @@ git commit -m "docs(ai-ml): upgrade Tier 1 core AI/ML book modules (Wave 1)"
 ### Task 7: Phase 3 — Wave 4: Tier 4 NPTEL Courses & Root Index Sync (4 Modules)
 
 **Files:**
-- Modify: `NPTEL-Deep-Learning-IITM-Khapra`, `NPTEL-Mathematics-for-ML-IISc-Prathosh`, `NPTEL-Reinforcement-Learning-IITM-IISc`, plus approved stub resolution for `NPTEL-Deep-Learning-IITM-IISc`
+- Modify: `AI-NPTEL-Deep-Learning-IITM-Khapra`, `AI-NPTEL-Mathematics-for-ML-IISc-Prathosh`, `AI-NPTEL-Reinforcement-Learning-IITM-IISc`, plus approved stub resolution for `AI-NPTEL-Deep-Learning-IITM-IISc`
 - Modify (if titles/counts changed): `README.md`, `INDEX.md`
 
-- [ ] **Step 1: Execute approved stub action for `NPTEL-Deep-Learning-IITM-IISc`**
+- [ ] **Step 1: Execute approved stub action for `AI-NPTEL-Deep-Learning-IITM-IISc`**
 - [ ] **Step 2: Dispatch parallel subagents per Tier 4 module**
 - [ ] **Step 3: Re-run `audit_ai_ml_modules.py` across all 25 modules & update root `README.md` if needed**
 

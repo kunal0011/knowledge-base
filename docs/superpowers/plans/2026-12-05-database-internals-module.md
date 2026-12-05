@@ -43,7 +43,7 @@
   - Mermaid `flowchart TD` sitemap showing Part I (Ch 01–07), Part II (Ch 08–14), and Part III (Ch 15–19) and how they connect in a DBMS stack.
   - Core Textbooks Referenced table (*Database Internals* — Petrov; *Architecture of a Database System* — Hellerstein/Stonebraker/Hamilton; *The Red Book*; *Database System Concepts*; *Principles of Distributed Database Systems* — Özsu/Valduriez).
   - Complete Chapter Index tables for Part I, Part II, and Part III with exact relative links to all 19 `.md` files from the spec.
-  - Cross-reference section linking to `../Designing-Data-Intensive-Applications/README.md` and `../operating-system/README.md`.
+  - Cross-reference section linking to `../Distributed-Designing-Data-Intensive-Applications/README.md` and `../Systems-Operating-System/README.md`.
 
 - [ ] **Step 2: Verify `README.md` structure and Mermaid syntax**
   Run: `rg -n "flowchart|Part-1-Storage-Engines|Part-2-Distributed-Systems|Part-3-DBMS-Engine-Extras" Projects/Database-Internals/README.md`

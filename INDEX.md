@@ -1,1 +1,1 @@
-Projects/Open-Weight-Models/INDEX.md
+Projects/AI-Open-Weight-Models/INDEX.md

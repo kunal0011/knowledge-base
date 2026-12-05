@@ -1,11 +1,11 @@
-# Design Specification: PostgreSQL Internals Master Module (`Projects/PostgreSQL-Internals/`)
+# Design Specification: PostgreSQL Internals Master Module (`Projects/Database-PostgreSQL-Internals/`)
 
 **Date:** 2026-12-05
 **Status:** Approved
-**Target Directory:** `Projects/PostgreSQL-Internals/`
+**Target Directory:** `Projects/Database-PostgreSQL-Internals/`
 
 ## 1. Intent & Sources
-Create a 16-chapter conceptual deep-dive module into PostgreSQL internals under `Projects/PostgreSQL-Internals/`, anchored on:
+Create a 16-chapter conceptual deep-dive module into PostgreSQL internals under `Projects/Database-PostgreSQL-Internals/`, anchored on:
 - **Official PostgreSQL Documentation** (Internals, MVCC, WAL, Planner/Statistics, Indexes, Logical/Physical Replication)
 - ***The Internals of PostgreSQL*** — Hironobu Suzuki
 - ***PostgreSQL 14 Internals*** — Egor Rogov

@@ -31,7 +31,7 @@ This document is the definitive master bibliography and canonical reading syllab
 ---
 
 ## 1. System Design & Large-Scale Distributed Architecture
-*Anchors: `Projects/System-Design-Alex-Xu/`*
+*Anchors: `Projects/Distributed-System-Design-Alex-Xu/`*
 
 1. **System Design Interview – An Insider's Guide (Volume 1)** — Alex Xu
 2. **System Design Interview – An Insider's Guide (Volume 2)** — Alex Xu & Sahn Lam
@@ -46,7 +46,7 @@ This document is the definitive master bibliography and canonical reading syllab
 ---
 
 ## 2. Data-Intensive Applications & Database Storage Engines
-*Anchors: `Projects/Designing-Data-Intensive-Applications/`*
+*Anchors: `Projects/Distributed-Designing-Data-Intensive-Applications/`*
 
 1. **Designing Data-Intensive Applications: The Big Ideas Behind Reliable, Scalable, and Maintainable Systems** — Martin Kleppmann (O'Reilly)
 2. **Database Internals: A Deep Dive into How Distributed Data Systems Work** — Alex Petrov (O'Reilly)
@@ -62,7 +62,7 @@ This document is the definitive master bibliography and canonical reading syllab
 ---
 
 ## 3. Microservices Architecture & Distributed Patterns
-*Anchors: `Projects/Microservices-Architecture-and-Design/`*
+*Anchors: `Projects/Distributed-Microservices-Architecture-and-Design/`*
 
 1. **Building Microservices: Designing Fine-Grained Systems (2nd Edition)** — Sam Newman (O'Reilly)
 2. **Microservices Patterns: With examples in Java** — Chris Richardson (Manning)
@@ -76,7 +76,7 @@ This document is the definitive master bibliography and canonical reading syllab
 ---
 
 ## 4. Enterprise Microservice Frameworks (Spring, FastAPI, Go)
-*Anchors: `Projects/Microservices-Architecture-and-Design/Spring-and-Spring-Cloud/`, `FastAPI-Microservices/`, `Golang-Microservices/`*
+*Anchors: `Projects/Distributed-Microservices-Architecture-and-Design/Spring-and-Spring-Cloud/`, `FastAPI-Microservices/`, `Golang-Microservices/`*
 
 ### Spring Boot 3 & Spring Cloud
 1. **Spring Microservices in Action (2nd Edition)** — John Carnell & Illary Huaylupo Sánchez (Manning)
@@ -102,7 +102,7 @@ This document is the definitive master bibliography and canonical reading syllab
 ---
 
 ## 5. Distributed Data, Streaming Engines & Lakehouse Architecture
-*Anchors: `Projects/Distributed-Data-and-Streaming-Engines/`, `Designing-Cloud-Data-Lake-and-Lakehouse/`, `big-data/`*
+*Anchors: `Projects/Distributed-Data-and-Streaming-Engines/`, `Database-Cloud-Data-Lake-and-Lakehouse/`, `Distributed-Big-Data/`*
 
 1. **Kafka: The Definitive Guide: Real-Time Data and Stream Processing at Scale (2nd Edition)** — Gwen Shapira, Todd Palino, Rajini Sivaram, Krit Petty (O'Reilly)
 2. **Stream Processing with Apache Flink: Fundamentals, Implementation, and Operation of Streaming Applications** — Fabian Hüske & Vasiliki Kalavri (O'Reilly)
@@ -118,7 +118,7 @@ This document is the definitive master bibliography and canonical reading syllab
 ---
 
 ## 6. Kubernetes & Cloud-Native Infrastructure
-*Anchors: `Projects/k8s/`, `cloud/`*
+*Anchors: `Projects/Systems-K8s/`, `Systems-Cloud/`*
 
 1. **Kubernetes: Up and Running: Dive into the Future of Infrastructure (3rd Edition)** — Brendan Burns, Joe Beda, Kelsey Hightower, Lachlan Evenson (O'Reilly)
 2. **Kubernetes in Action (2nd Edition)** — Marko Lukša (Manning)
@@ -133,7 +133,7 @@ This document is the definitive master bibliography and canonical reading syllab
 ---
 
 ## 7. Operating Systems, Linux Kernel & Systems Programming
-*Anchors: `Projects/operating-system/`*
+*Anchors: `Projects/Systems-Operating-System/`*
 
 1. **Operating Systems: Three Easy Pieces (OSTEP)** — Remzi H. Arpaci-Dusseau and Andrea C. Arpaci-Dusseau (Arpaci-Dusseau Books)
 2. **Modern Operating Systems (4th/5th Edition)** — Andrew S. Tanenbaum & Herbert Bos (Pearson)
@@ -148,7 +148,7 @@ This document is the definitive master bibliography and canonical reading syllab
 ---
 
 ## 8. Computer Networking & Distributed Protocols
-*Anchors: `Projects/networking/`*
+*Anchors: `Projects/Systems-Networking/`*
 
 1. **Computer Networking: A Top-Down Approach (8th Edition)** — James F. Kurose & Keith W. Ross (Pearson)
 2. **Computer Networks (5th/6th Edition)** — Andrew S. Tanenbaum & David J. Wetherall (Pearson)
@@ -161,7 +161,7 @@ This document is the definitive master bibliography and canonical reading syllab
 ---
 
 ## 9. Cryptography, Security Engineering & Identity
-*Anchors: `Projects/cryptography/`*
+*Anchors: `Projects/Systems-Cryptography/`*
 
 1. **Applied Cryptography: Protocols, Algorithms, and Source Code in C (20th Anniversary Edition)** — Bruce Schneier (Wiley)
 2. **Cryptography Engineering: Design Principles and Practical Applications** — Niels Ferguson, Bruce Schneier, Tadayoshi Kohno (Wiley)
@@ -175,7 +175,7 @@ This document is the definitive master bibliography and canonical reading syllab
 ---
 
 ## 10. Hardware, Embedded Systems & Microcontrollers
-*Anchors: `Projects/embedded-systems/`*
+*Anchors: `Projects/Systems-Embedded-Systems/`*
 
 1. **Making Embedded Systems: Design Patterns for Great Software** — Elecia White (O'Reilly)
 2. **The Art of Designing Embedded Systems (2nd Edition)** — Jack Ganssle (Newnes)
@@ -190,7 +190,7 @@ This document is the definitive master bibliography and canonical reading syllab
 ---
 
 ## 11. GPU/TPU Architecture & Distributed LLM Training
-*Anchors: `Projects/gpu-tpu-architecture-and-distributed-llm-training/`*
+*Anchors: `Projects/AI-GPU-TPU-Architecture-and-Distributed-LLM-Training/`*
 
 1. **Programming Massively Parallel Processors: A Hands-on Approach (4th Edition)** — David B. Kirk & Wen-mei W. Hwu (Morgan Kaufmann)
 2. **Computer Architecture: A Quantitative Approach (6th Edition)** — John L. Hennessy & David A. Patterson (Morgan Kaufmann)
@@ -205,7 +205,7 @@ This document is the definitive master bibliography and canonical reading syllab
 ---
 
 ## 12. Artificial Intelligence, Deep Learning & Mathematical Foundations
-*Anchors: `Projects/ai_math/`, `Data-and-AI-Frameworks/`*
+*Anchors: `Projects/AI-Math/`, `AI-Data-and-AI-Frameworks/`*
 
 ### Core Deep Learning & Mathematical Foundations
 1. **Deep Learning** — Ian Goodfellow, Yoshua Bengio, Aaron Courville (MIT Press)
@@ -303,7 +303,7 @@ This document is the definitive master bibliography and canonical reading syllab
 ---
 
 ## 18. Low-Level Design (LLD), Object-Oriented Design & Clean Code
-*Anchors: `Projects/LLD/`, `Projects/Coding/`*
+*Anchors: `Projects/Coding-LLD/`, `Projects/Coding/`*
 
 1. **Design Patterns: Elements of Reusable Object-Oriented Software (Gang of Four)** — Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides (Addison-Wesley)
 2. **Clean Code: A Handbook of Agile Software Craftsmanship** — Robert C. Martin (Prentice Hall)
@@ -317,7 +317,7 @@ This document is the definitive master bibliography and canonical reading syllab
 ---
 
 ## 19. Multimodal Large Language Models (MLLMs), Video Deep Learning & Real-Time Live Systems
-*Anchors: `Projects/Multimodal-Deep-Learning-and-Production-MLLM-Systems/`*
+*Anchors: `Projects/AI-Multimodal-Deep-Learning-and-Production-MLLM-Systems/`*
 
 ### Foundational Textbooks & Monographs
 1. **Deep Learning: Foundations and Concepts** — Christopher M. Bishop & Hugh Bishop (Springer, 2024, Ch. 19 & 20)

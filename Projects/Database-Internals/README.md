@@ -108,5 +108,5 @@ Buffer pool management, fine-grained latching/MVCC, ARIES crash recovery, query 
 
 ## 🔗 Related Modules in This Knowledge Base
 
-- [**Designing Data-Intensive Applications (DDIA)**](../Designing-Data-Intensive-Applications/README.md) — Higher-level distributed data systems architecture, stream processing, and unbundled databases.
-- [**Operating Systems Engineering**](../operating-system/README.md) — OS virtual memory, I/O hardware, `io_uring`, file systems, and crash consistency foundations.
+- [**Designing Data-Intensive Applications (DDIA)**](../Distributed-Designing-Data-Intensive-Applications/README.md) — Higher-level distributed data systems architecture, stream processing, and unbundled databases.
+- [**Operating Systems Engineering**](../Systems-Operating-System/README.md) — OS virtual memory, I/O hardware, `io_uring`, file systems, and crash consistency foundations.
